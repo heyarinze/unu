@@ -946,3 +946,7 @@ footer,:root:not(.dk) footer{--ground:#1c1631;--ink:#f8f1e6;--soft:#c8bfd9;--lin
 /* the address people paste into their AI app */
 .mcpa{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:18px 0 6px}.mcpa code{font:600 15px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;padding:13px 16px;background:var(--patch);border-radius:14px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 #use-ai ol{max-width:700px;margin:8px 0 0;padding-left:22px}#use-ai li{margin:0 0 6px}
+/* the credits stay within three lines */
+.fby{font-size:15px;line-height:1.5;max-width:540px}
+@media(min-width:721px) and (max-width:1023px){.fby{grid-row:2;grid-column:1/-1;max-width:none}}
+@media(max-width:720px){.fby{max-width:none;font-size:min(calc((100vw - 32px)*.0293),12px);line-height:1.6;letter-spacing:-.025em}}
