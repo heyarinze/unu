@@ -996,3 +996,5 @@ main>[data-room=game]:not(.page){--c1:#1c1631}.dk main>[data-room=game]:not(.pag
 /* the tagline sits over the credits, as it does on a shared picture */
 .ftl{margin:0 0 7px;font:700 17px/1.3 var(--disp);color:var(--ink)}
 @media(max-width:720px){.ftl{font-size:15px;margin-bottom:5px}}
+.abf{margin:4px 0 22px}.abf .wfilm{display:inline-flex;align-items:center;min-height:44px;padding:0 18px 0 14px;gap:8px;font-size:15px;text-decoration:none}
+#same-word{scroll-margin-top:170px}
