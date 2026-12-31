@@ -977,3 +977,19 @@ section.block.conf{padding-top:36px}.conf>h2{font-size:24px;margin-bottom:6px}ma
 [data-room=game]>.roomhead{background:none;color:var(--ink)}
 .game .small{color:var(--ink)}
 #play #oby{color:var(--ink)!important}
+/* the game sits on a black stage, day or night */
+.game{--ground:#100d18;--ink:#f8f1e6;--soft:#bdb5cb;--line:#4a4360;background:var(--ground);color:var(--ink);padding:44px 0 40px}
+[data-room=game]>.roomhead{padding-bottom:0}
+.game .chip{color:var(--ink);border-color:var(--line)}.game .chip[aria-pressed=true]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+@media(hover:hover){.game .chip:hover{background:var(--ink);color:var(--ground);border-color:var(--ink)}}
+.game :focus-visible{outline-color:#f7c62f}
+.rls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1080px;margin:22px 0 26px}
+.rl{display:flex;flex-direction:column;padding:0;border:0;border-radius:14px;overflow:hidden;text-align:left;background:#221c33;color:var(--ink);font:inherit;box-shadow:inset 0 0 0 1px #3a3350;cursor:inherit;transition:background .2s,color .2s,transform .2s}
+.rc{position:relative;display:block;height:26px;overflow:hidden;flex:none}.rc svg{position:absolute;left:0;top:0;height:100%;width:auto;min-width:100%;max-width:none}
+.rt{display:flex;flex-direction:column;padding:13px 16px 16px}.rt i{font:600 14px/1.2 var(--body);color:var(--soft)}.rt b{font:800 27px/1.1 var(--disp);margin:3px 0 7px}.rt em{font:500 14px/1.38 var(--body);color:var(--soft)}
+.rl[aria-pressed=true]{background:#f7c62f;color:#1c1631;box-shadow:none}.rl[aria-pressed=true] i,.rl[aria-pressed=true] em{color:#3b3150}
+@media(hover:hover){.rl:hover{transform:translateY(-3px)}}
+@media(max-width:820px){.rls{grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 18px}.rc{height:18px}.rt{padding:10px 12px 12px}.rt b{font-size:21px;margin:2px 0 4px}.rt i{font-size:13px}.rt em{font-size:13px}}
+.calm .rl{transition:none}
+/* and the games' own pages are navy, not blue */
+main>[data-room=game]:not(.page){--c1:#1c1631}.dk main>[data-room=game]:not(.page){--c1:#2a2344}
