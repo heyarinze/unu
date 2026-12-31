@@ -940,3 +940,6 @@ section.block{padding-top:68px}.brow{padding-top:36px!important}
 @media(min-width:821px) and (hover:hover){.ties .hp:hover{background:none}.ties .hp:hover::before{background:#f7c62f}.ties .shr:hover{background:none}.ties .shr:hover::before{background:var(--ink)}}
 @media(min-width:1000px){.ties{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(min-width:1240px){.ties{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* the footer: the logo's navy, so the page has a clear end */
+footer,:root:not(.dk) footer{--ground:#1c1631;--ink:#f8f1e6;--soft:#c8bfd9;--line:#4b4269;--patch:#2a2244;--link:#f7c62f;background:var(--ground);color:var(--soft);border-top:0;box-shadow:0 160px 0 var(--ground)}
+.dk footer,:root:not(.dk) .wallp+footer{--ground:#2a2344;--line:#51487a}
