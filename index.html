@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNU: A Gallery of Shared Blackness</title>
+<meta name="description" content="A digital gallery of what different Black cultures around the world have in common: 768 shared words, dishes, songs, faiths, games and stories, each with its sources.">
+<meta property="og:title" content="UNU: A Gallery of Shared Blackness">
+<meta property="og:description" content="In Igbo and in Jamaican Patois, unu means “all of you”. A gallery of what Black cultures share.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..700&family=Mona+Sans:wdth,wght@100..125,500..900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem('unu-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light') } catch { document.documentElement.dataset.theme = 'light' }
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-skip>Skip to the gallery</a>
+<header class="bar" id="bar"></header>
+<main id="main" tabindex="-1"><noscript><p class="wrap">UNU needs JavaScript to show its cards.</p></noscript></main>
+<footer class="foot" id="foot"></footer>
+<div class="player" id="player" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/places.js"></script>
+<script src="data/cards.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/cloth.js"></script>
+<script src="js/map.js"></script>
+<script src="js/listen.js"></script>
+<script src="js/oware.js"></script>
+<script src="js/weave.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
