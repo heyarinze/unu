@@ -766,7 +766,6 @@ html{scroll-padding-top:88px}
 /* family trees */
 .tree.grown .tw li:not(.gap){animation:none}
 @media(max-width:560px){.tree{gap:70px;padding:84px 4px 108px}.tw{gap:0 18px}.tw li{border-width:2px;border-radius:13px}}
-.fams .gt{display:block;width:calc(100% + 32px);height:220px;margin:-14px -16px 14px}.fams a{overflow:hidden}.grove{margin-top:10px;max-width:640px}
 /* phones: small cards, two across, so about four show at once */
 @media(max-width:620px){
 .set{padding-top:22px}.set h2{margin-bottom:10px;font-size:20px}
@@ -780,6 +779,6 @@ html{scroll-padding-top:88px}
 .tc .lt{font-size:11.5px}.tc .sr{gap:3px 7px;flex-wrap:nowrap}.tc .meter{gap:2px}.tc .meter i{width:9px;height:9px;border-width:1.5px}
 .ties .hp,.ties .hpx{top:0;left:0;background:none;box-shadow:none}.ties .hp::before,.ties .hpx::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#1c1631;box-shadow:0 0 0 1.5px #fff}.ties .hp svg,.ties .hpx svg{position:relative;width:17px;height:17px}.ties .pgb::before{background:#c9301c}.ties .pgb.two{left:38px}.ties .pgb svg{width:19px!important;height:19px!important}
 .fams{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fams a{padding:10px 11px 12px}
-.fams .gt{height:136px;width:calc(100% + 22px);margin:-10px -11px 8px}.fams b{font-size:15.5px;line-height:1.15}
-.fams a>span:not(.go2){font-size:13.5px;line-height:1.35;margin-bottom:0}.fams .go2,.fams .nm{display:none}
+.fams b{font-size:15.5px;line-height:1.15}
+.fams a>span:not(.go2){font-size:13.5px;line-height:1.35;margin-bottom:10px}.fams .nm{display:none}.fams .go2{padding:0 10px;font-size:13.5px;white-space:nowrap}.famband .fams>li:last-child:nth-child(odd){grid-column:1/-1}
 }
