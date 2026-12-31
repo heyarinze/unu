@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>UNU: A Gallery of Shared Blackness</title>
-<meta name="description" content="UNU is a digital gallery of more than 700 cultural artifacts Black cultures share, across Africa, the Caribbean, the Americas, Europe and Asia: words, food, faith, music, games, dress and stories. Tap a culture to see what it shares, or filter by category, region, country, period and confidence, then open a card to see the countries, a map and the source. Swipe a row of small cards, or compare two places on their own page. A Family Trees page shows Black figures from different places who were related.">
+<meta name="description" content="A digital gallery of what Black cultures around the world share. A holiday passion project created by Arinze Obiezue, built with Claude.">
 <meta property="og:title" content="UNU: A Gallery of Shared Blackness">
 <meta property="og:type" content="website">
-<meta property="og:image" content="thumbnail.png">
+<meta property="og:description" content="A digital gallery of what Black cultures around the world share. A holiday passion project created by Arinze Obiezue, built with Claude.">
+<meta property="og:url" content="https://unu-lemon.vercel.app/">
+<meta property="og:image" content="https://unu-lemon.vercel.app/thumbnail.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The UNU logo in patterned cloth, wooden icons, and cards pairing words such as shuruba in Ethiopia and canerows in Jamaica">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -28,6 +33,7 @@
 <form class="search" role="search"><input id="sq" type="search" placeholder="Search the gallery" aria-label="Search the gallery" autocomplete="off" enterkeyhint="search"><button type="button" class="dm" id="dm" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.500a8.800 8.800 0 1 0 11.100 11.100Z"/></svg><svg class="su" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.600" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.200" d="M12 1.800v2.800M12 19.400v2.800M1.800 12h2.800M19.400 12h2.800M4.800 4.800l2 2M17.200 17.200l2 2M19.200 4.800l-2 2M6.800 17.200l-2 2"/></svg></button></form>
 <main id="main" tabindex="-1"><p class="wait">Unfolding the cloth…</p></main>
 <div id="player" hidden></div>
+<script src="trees.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
