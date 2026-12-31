@@ -32,3 +32,6 @@
 .has-lp #tg{--up:66px}
 /* the About page explains the voice agent only where it is switched on */
 .vg{display:none}.has-vg .vg{display:block;margin-top:14px}
+/* keeps its shape over the navy footer; the outline matches the page everywhere else */
+.tg-go{border:2px solid var(--ground)!important}
+@media(max-width:1400px){footer>.wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
