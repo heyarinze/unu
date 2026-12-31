@@ -21,9 +21,9 @@ To put it online, serve this folder from any static host, such as GitHub Pages (
 | `data/museum.json` | All the content: cards, pieces, family trees, sources, picture credits, About and For Historians |
 | `data/contact.json` | Where contributions go. Add an address in `to` or a form link in `form`, and the Contribute page appears |
 | `trees.js` | Draws and grows the family trees |
-| `app.js`, `style.css` | The site itself, including the moving cloth, the thread map, the Wall and the oware game |
+| `app.js`, `style.css` | The site itself, including the moving cloth, the thread map, the Culture Wall and the oware game |
 | `img/cards/` | Card pictures, named by card id |
-| `img/wall/` | Smaller copies of the same pictures, for the Wall. When you add or change a card picture, add a 480px-wide copy here too |
+| `img/wall/` | Smaller copies of the same pictures, for the Culture Wall. When you add or change a card picture, add a 480px-wide copy here too |
 | `img/` | Pictures for the pieces, the game board, the broom and the logo sketch |
 | `audio/` | Recordings for 391 of the cards, in AI voices from ElevenLabs |
 | `fonts/` | Mona Sans. Inter, the body font, loads from Google Fonts |
