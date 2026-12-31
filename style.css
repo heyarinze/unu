@@ -833,3 +833,54 @@ body:has(.fpanel:not([hidden]))::after{opacity:.55;visibility:visible}
 .rgs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.rgs .opt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;text-align:left}
 .og h3 button:focus-visible,.og .opt:focus-visible{outline-offset:-3px}
 @media(max-width:720px){.rgs{grid-template-columns:repeat(2,minmax(0,1fr))}.rgs .opt{min-height:44px}.og h3 button{min-height:42px}}
+/* ---- phones: one compact scale. 15px to read, 13 to 14px for support, nothing to read under 13 ---- */
+.cutp{display:none}
+@media(max-width:720px){
+body{font-size:15px;line-height:1.5}
+main h1{font-size:25px}main h2{font-size:18.5px}
+main .lead,main .lead.long,main .roomhead p,.page[data-room=game]>.lead{font-size:15px;line-height:1.5}
+main .small{font-size:13px;line-height:1.45}
+.page{padding-top:20px}.page h1+.lead{margin-top:8px}.page section{padding-top:26px}
+section.block{padding-top:28px}.block>h2{margin-bottom:9px}main .read{font-size:15px;line-height:1.5}
+.btn{min-height:42px;padding:0 16px;font-size:14.5px}.wrow .btn{min-height:42px}
+main .chips{gap:6px;margin:12px 0 14px}main .chip{min-height:38px;padding:0 11px;border-width:1.5px;font-size:13.5px}
+.set .wrap p{font-size:14.5px;line-height:1.45;margin-bottom:11px}.more{margin-top:12px}
+.seams{gap:14px 20px;margin-top:14px}.seams b{font-size:15.5px;margin:5px 0 2px}.seams p{font-size:14px;line-height:1.45}
+.ctry summary{min-height:40px;font-size:14px}.ctry a{min-height:38px;font-size:14px}
+.navpair .bk{height:42px;padding:0 13px 0 9px;font-size:14.5px}.navpair .fwb{padding:0 9px 0 13px}.has-bk body{padding-bottom:64px}
+footer{margin-top:32px;padding:22px 0 26px}.fgr{gap:12px}.fby{font-size:14px;line-height:1.5}.fnv a,.fnv a:first-child{font-size:14px;padding:7px 0}.fbs{margin-top:8px;font-size:13px}
+/* cards */
+.ties>li .tc .cx{font-size:14.5px}.ties>li .tc .th{font-size:13px}.fams b{font-size:14.5px}.fams a>span:not(.go2){font-size:13px}.fams .go2{min-height:34px;font-size:13px}
+.pieces,.pieces.pieces{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}.pieces li,.pieces li.w{grid-column:auto}
+.pc .tx{padding:9px 11px 12px}.pc h2,.pc h3{font-size:14.5px}.pc p{margin-top:3px;font-size:13px;line-height:1.35}.pc .big{font-size:clamp(17px,5.2vw,23px)}
+.roomhead .ribbon{height:34px}.roomhead .wrap{padding-top:14px;padding-bottom:16px}.roomhead p{margin-top:6px}
+/* one card's page */
+.tiehead{gap:12px;padding-bottom:16px}.tieline{margin-bottom:10px;font-size:17px;line-height:1.35}.tiehead .lead{margin:9px 0 12px}.tiehead .sure{margin-bottom:12px;font-size:14px}.tiehead .cx{margin-bottom:8px}main .sure .bc{font-size:13px;line-height:1.4}
+.hear{margin-bottom:10px}.hear .listen{min-height:42px;font-size:14.5px}
+.rel{padding-top:22px}.link{padding:11px 0 10px}.link p,.join p{margin-top:5px;font-size:14px;line-height:1.48}.link .small{font-size:13px}.ends2{font-size:14.5px}
+.srcs{margin-top:16px}.srcs h2{font-size:17px}.srcs li,.srcs summary{padding:4px 0;font-size:14px;line-height:1.4}
+.lands .tx{padding:9px 10px 11px}.lands h2{font-size:17px}.lands p{margin-top:5px;font-size:13.5px;line-height:1.42}.lands .who{font-size:13px}.lands .nm{font-size:14.5px}.lands .go{font-size:13.5px}
+.bgrp{padding:14px 0;gap:10px}.bhd h3{font-size:16.5px}.bhd p{font-size:14px;line-height:1.45}.bgrp ul{gap:8px}.bgrp li{padding:8px 11px 10px}.bgrp li p{font-size:14px;line-height:1.42}.bgrp .gn{margin-bottom:3px;font-size:17px}.bgrp .wh2,.bgrp .go{font-size:13.5px}
+/* one piece's page */
+.piece{padding-top:16px}.piece h1{font-size:23px}.label{font-size:16px;line-height:1.45}.piece .pic img{max-height:62vh;object-fit:contain}
+.facts{margin:14px 0}.facts div{padding:7px 0;font-size:14px;line-height:1.4}.sources{font-size:13.5px}.sources li{padding:5px 0 5px 28px}
+.open{margin-top:22px;padding:14px 16px}.open p{font-size:15px}.nextp{margin-top:26px}.nextp a{min-height:64px;padding:11px;font-size:14px}.nextp a small{font-size:13px}main .ends .to b{font-size:15px}
+/* about */
+.ab .say{margin:2px 0 18px;font-size:21px;line-height:1.28}.page .ab section{gap:2px;padding:12px 0 14px}.page .ab h2{margin:0;font-size:14px}.ab section p{font-size:15px;line-height:1.5}.ab section p+p{margin-top:8px}
+.hwi{width:min(200px,54%);margin:8px 0 12px}.ab .who td,.ab .who th{font-size:14px;line-height:1.45}.ab details{margin:0}.ab details ul{font-size:14px;line-height:1.5}.page .ab .credits li{margin-bottom:4px;font-size:13px;line-height:1.4}summary{min-height:44px}
+.brm img{width:88px;height:88px}
+/* listen */
+.lk:has([data-lpk]){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px!important;padding-right:16px}.lk:has([data-lpk])::-webkit-scrollbar{display:none}.lk .chip{flex:none;white-space:nowrap}
+.lpw{margin-bottom:12px}.lpn{margin:8px 0 10px;font-size:14px}.page .lpl li{margin:0}.lpl button{gap:11px;padding:7px 2px}.lpl .lpi{width:46px;height:46px}.lpl .lpt b{font-size:14.5px}.lpl .lpt>span{font-size:13px;line-height:1.35}.lpd{font-size:13px}
+/* for historians and the bibliography */
+.page[data-room=game]{padding-top:20px}.page[data-room=game]>h1{margin-bottom:8px}.page[data-room=game]>.lead{margin-bottom:12px}.page[data-room=game]>p,.page[data-room=game]>section>p{font-size:15px;line-height:1.5;margin-bottom:.8em}
+.page[data-room=game]>.toc{margin-top:16px;padding:4px 0;gap:0 20px}.page[data-room=game]>.toc a{font-size:14px}
+.page[data-room=game]>section{padding-top:32px}.page[data-room=game]>section>h2{margin-bottom:9px}.page[data-room=game]>section>h3{margin:18px 0 5px;font-size:15.5px}.page[data-room=game]>section li{margin-bottom:7px;font-size:14.5px;line-height:1.45}
+.page[data-room=game] .chips{gap:6px;margin:14px 0}.page[data-room=game] .row{padding:12px 0 13px}.page[data-room=game] .row h3{font-size:15px}.page[data-room=game] .row p{margin-top:4px;font-size:14px;line-height:1.48}.page[data-room=game] .row .small{font-size:13px}
+.page[data-room=game] .verse{padding:9px 0}.verse a{font-size:13.5px}.verse q{font-size:15px}main .page td,main .page th{font-size:14px;line-height:1.4}
+.page .cites li{margin-bottom:0;padding-top:9px;padding-bottom:9px;font-size:14px;line-height:1.42}.cites .bc{font-size:13px;margin-top:2px;gap:2px 12px}
+.trd .fl{font-size:14.5px;line-height:1.45}.trd h2{font-size:19px}
+/* long lists, a batch at a time */
+.past{display:none!important}.cutp:not([hidden]){display:flex;align-items:center;gap:12px;margin:12px 0;font-size:13px;color:var(--soft)}
+.hunt .cites li.past:not([hidden]){display:list-item!important}.hunt .cutp{display:none!important}
+}
