@@ -719,7 +719,7 @@ html{scroll-padding-top:88px}
 /* home: cloth */
 .intro h1{position:relative}#lgc{position:absolute;left:0;top:0;width:min(100%,clamp(300px,27vw,370px));aspect-ratio:500/240;touch-action:pan-y}h1.clo .logo path:nth-child(-n+3){opacity:0}
 @media(max-width:820px){#lgc{width:min(62vw,270px)}}
-.pkw{position:relative}#pkc{position:absolute;left:0;top:-16px;width:100%;height:calc(100% + 32px);pointer-events:none}.pkw .picker{position:relative}.pkw.clo .picker,.pkw.clo .pk,.pkw.clo .pn{background:none}.pkw.clo .pk>svg{opacity:0}
+.pkw{position:relative}#pkc{position:absolute;left:0;top:-16px;width:100%;height:calc(100% + 32px);pointer-events:none}.pkw .picker{position:relative}.pkw.clo .picker,.pkw.clo .pk,.pkw.clo .pn{background:none}.pkw.clo .pk>svg{opacity:0}.pkw.clo .pn{will-change:transform}
 @media(min-width:821px){.pk{height:128px}.pk>svg,.pk[aria-pressed=true] svg{height:46%}.pn{height:54%}}
 .brow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}.towall{padding:0 18px}.dk .btn.ink{color:var(--ground)}
 /* Compare: threads */
