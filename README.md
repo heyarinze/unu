@@ -26,7 +26,7 @@ To put it online, serve this folder from any static host, such as GitHub Pages (
 | `img/wall/` | Smaller copies of the same pictures, for the Wall. When you add or change a card picture, add a 480px-wide copy here too |
 | `img/nav-wood.webp` | The carved-wood menu icons: 24 frames each, one row per icon |
 | `img/` | Pictures for the pieces, the game board, the broom and the logo sketch |
-| `audio/` | Recordings for 348 of the cards, in AI voices from ElevenLabs |
+| `audio/` | Recordings for 390 of the cards, in AI voices from ElevenLabs |
 | `fonts/` | Mona Sans. Inter, the body font, loads from Google Fonts |
 
 ## Credits
