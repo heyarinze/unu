@@ -713,7 +713,7 @@ html{scroll-padding-top:88px}
 .ic{display:grid;place-items:center;width:46px;height:44px;flex:none;transition:transform .25s ease-out}.ic svg{width:34px;height:34px}
 .ic .f{fill:currentColor}.ic .s{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.ic .c{fill:var(--ground)}.ic .k{fill:none;stroke:var(--ground);stroke-linecap:round;stroke-linejoin:round}
 /* 3D: the front face takes the label's colour, the layers behind it make the edge */
-.ic{perspective:260px;--t:.72px;--ed:#f7c62f}.i3{position:relative;width:34px;height:34px;transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(-28deg)}.i3 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateZ(calc(var(--z)*var(--t)))}.i3 .sd{color:var(--ed)}.i3 mask *,.i3 mask .c{fill:#000}.i3 mask>path:first-child{fill:#fff}.i3 mask .k{fill:none;stroke:#000}
+.ic{perspective:260px;--t:.72px;--ed:#e2452a}.i3{position:relative;width:34px;height:34px;transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(-28deg)}.i3 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateZ(calc(var(--z)*var(--t)))}.i3 .sd{color:var(--ed)}.i3 mask *,.i3 mask .c{fill:#000}.i3 mask>path:first-child{fill:#fff}.i3 mask .k{fill:none;stroke:#000}
 /* edges come from the logo: its gold, and for the page you're on, the shaded side of its red (gold in the dark) */
 .bar nav a[aria-current] .ic{--ed:#7c190c}.dk .bar nav a[aria-current] .ic{--ed:#a87f0c}
 .bar nav a:focus-visible .ic{transform:translateY(-2px) scale(1.06)}@media(hover:hover){.bar nav a:hover .ic{transform:translateY(-2px) scale(1.06)}}.bar nav a:active .ic{transform:scale(.94)}
