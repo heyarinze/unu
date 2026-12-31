@@ -1,6 +1,6 @@
 /* Family trees, drawn as trees on a canvas.
-   The oldest generation stands at the roots. A branch is parent and child, two trunks that join are a couple,
-   one trunk that forks is brothers and sisters, and a vine marks any other kind of kin. */
+   The oldest generation is at the top and the branches grow down. A branch is parent and child, a branch between two
+   people is a couple, one that forks over them is brothers and sisters, and a vine marks any other kind of kin. */
 window.TREES=(function(){
 "use strict";
 var KIND={
@@ -14,40 +14,31 @@ function kind(f){var r=f.tree.split("|")[0].split(" ").filter(function(x){return
 function seed(s){var h=2166136261;for(var i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return function(){h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
 var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))},out=function(t){return 1-Math.pow(1-t,3)},pop=function(t){t-=1;return 1+2.2*t*t*t+1.2*t*t};
 
-/* a way up from (x0,y0) to (x1,y1), round any people in between */
-function curve(P,w0,w1,R){var a=[],n=26,bend=(R()-.5)*(P.length>3?5:13);for(var s=0;s<P.length-1;s++){var p=P[s],q=P[s+1],m=(p[1]+q[1])/2;for(var i=s?1:0;i<=n;i++){var t=i/n,u=1-t;a.push([u*u*u*p[0]+3*u*u*t*p[0]+3*u*t*t*q[0]+t*t*t*q[0]+Math.sin(t*Math.PI)*bend,u*u*u*p[1]+3*u*u*t*m+3*u*t*t*m+t*t*t*q[1]])}}
+/* a way down from (x0,y0) to (x1,y1), round any people in between */
+function curve(P,w0,w1,R){var a=[],n=26,bend=(R()-.5)*6;for(var s=0;s<P.length-1;s++){var p=P[s],q=P[s+1],m=(p[1]+q[1])/2;for(var i=s?1:0;i<=n;i++){var t=i/n,u=1-t;a.push([u*u*u*p[0]+3*u*u*t*p[0]+3*u*t*t*q[0]+t*t*t*q[0]+Math.sin(t*Math.PI)*bend,u*u*u*p[1]+3*u*u*t*m+3*u*t*t*m+t*t*t*q[1]])}}
  a.forEach(function(v,i){v[2]=w0+(w1-w0)*i/(a.length-1)});return a}
-function plan(f,S){var R=seed(f.id),K=KIND[kind(f)],B=S.box,W=S.w,z=S.z,G=S.ground,limbs=[],vines=[],leafy=[],arrive={},rows=[],held={},links=f.tree.split(" :: ")[1].split(" "),step=.62;
- Object.keys(B).forEach(function(k){var b=B[k];b.id=k;(rows[b.row]=rows[b.row]||[]).push(b)});
- function clear(x,row){var bad=function(v){return rows[row].some(function(b){return v>b.l-15*z&&v<b.r+15*z})};if(!bad(x))return x;var c=[];rows[row].forEach(function(b){c.push(b.l-20*z,b.r+20*z)});c=c.filter(function(v){return!bad(v)});if(!c.length)c=[x<W/2?8*z:W-8*z];return clamp(c.sort(function(a,b){return Math.abs(a-x)-Math.abs(b-x)})[0],7*z,W-7*z)}
- function via(from,to,x0,x1){var P=[],x=x1;for(var i=to-1;i>from;i--){x=clear(x,i);var r=rows[i],t=Math.min.apply(0,r.map(function(b){return b.t})),b=Math.max.apply(0,r.map(function(b){return b.b}));P.unshift([x,b],[x,t])}return P}
+function plan(f,S){var R=seed(f.id),K=KIND[kind(f)],B=S.box,W=S.w,z=S.z,limbs=[],vines=[],leafy=[],fr=[],arrive={},rows=[],into={},has={},pairs={},links=f.tree.split(" :: ")[1].split(" "),step=.6,thick=Math.min(K.w,1.25);
+ Object.keys(B).forEach(function(k){var b=B[k];b.id=k;(rows[b.row]=rows[b.row]||[]).push(b);arrive[k]=.1+b.row*step});
+ var low=rows.map(function(r){return Math.max.apply(0,r.map(function(b){return b.b}))}),high=rows.map(function(r){return Math.min.apply(0,r.map(function(b){return b.t}))});
+ function clear(x,row){var bad=function(v){return rows[row].some(function(b){return v>b.l-9*z&&v<b.r+9*z})};if(!bad(x))return x;var c=[];rows[row].forEach(function(b){c.push(b.l-13*z,b.r+13*z)});c=c.filter(function(v){return!bad(v)&&v>5*z&&v<W-5*z});if(!c.length)c=[x<W/2?6*z:W-6*z];return c.sort(function(a,b){return Math.abs(a-x)-Math.abs(b-x)})[0]}
  function add(P,w0,w1,at,d,o){var L={p:curve(P,w0*z,w1*z,R),at:at,d:d,s:R()*9};for(var k in o||{})L[k]=o[k];limbs.push(L);return L}
- function trunk(x,y,row){var P=[[x,y]],w=(row?20:34)*K.w,v=via(-1,row,x,x);P=v.concat(P);var gx=v.length?v[0][0]:x+(R()-.5)*14*z;P.unshift([gx,G+6*z]);
-  var L=add(P,w*1.25,w*.8,0,.55+row*step,{trunk:true}),n=L.p.length;L.p.forEach(function(q){var h=clamp((G-q[1])/(46*z),0,1);q[2]*=1+.85*Math.pow(1-h,2.4)});
-  [-1,1].forEach(function(s){add([[gx+s*w*.3*z,G-20*z],[gx+s*(w*.75+18+R()*16)*z,G+9*z]],w*.42,3,.05,.4,{root:true})});return L}
- var into={},pairs={};links.forEach(function(l){var m=/[-~](\d)$/.exec(l);if(m&&B[m[1]].row>B[l[0]].row)into[m[1]]=(into[m[1]]||0)+1});
- /* brothers and sisters: one trunk that forks under them */
- links.forEach(function(l){if(!/^\d(=\d)+$/.test(l))return;var k=l.split("=").map(function(x){return B[x]}),r=k[0].row,x=k.reduce(function(s,b){return s+b.x},0)/k.length,y=Math.max.apply(0,k.map(function(b){return b.b}))+(r?34:50)*z,t=trunk(x,y,r);
-  k.forEach(function(b){held[b.id]=1;add([[x,y+10*z],[b.x,b.b-14*z]],24*Math.min(K.w,1.4),15,t.at+t.d-.1,.4);arrive[b.id]=t.at+t.d+.3})});
- Object.keys(B).forEach(function(k){var b=B[k];if(held[k]||into[k])return;var t=trunk(b.x,b.b-14*z,b.row);arrive[k]=t.d});
- function up(px,py,a,c,dx,vine,t0){var row=c.row-a.row,w=clamp(21-a.row*3,11,21),P=[[px,py]].concat(via(a.row,c.row,px,c.x),[[c.x+dx,c.b-14*z]]);var L=add(P,w,w*.62,t0,step*Math.max(1,row*.8),{vine:vine});arrive[c.id]=Math.max(arrive[c.id]||0,L.at+L.d-.05);return L}
- function join(a,b){var k=[a.id,b.id].sort().join();if(pairs[k])return pairs[k];var x=(a.x+b.x)/2,y=Math.min(a.t,b.t)-24*z,t0=Math.max(arrive[a.id]||0,arrive[b.id]||0)-.05;[a,b].forEach(function(q){var s=q.x+(x-q.x)*.35;add([[s,q.t+14*z],[x+(q.x<x?-3:3)*z,y-7*z]],17,12,t0,.36)});return pairs[k]={x:x,y:y,t:t0+.3}}
- var order=links.slice().sort(function(a,b){var r=function(l){return B[l[0]].row};return r(a)-r(b)||(/\+/.test(a)?1:0)-(/\+/.test(b)?1:0)});
- order.forEach(function(l){var m,j;if(m=/^(\d)\+(\d)([-~])(\d)$/.exec(l)){j=join(B[m[1]],B[m[2]]);up(j.x,j.y,B[m[1]],B[m[4]],0,m[3]=="~",j.t)}
-  else if(/\+/.test(l)){j=join(B[l[0]],B[l[2]]);if(!links.some(function(o){return o!=l&&o.indexOf(l)==0})){add([[j.x,j.y+4*z],[j.x+(R()-.5)*30*z,j.y-30*z]],13,4,j.t,.3);leafy.push([j.x,j.y-34*z,1,j.t+.2])}}
-  else if(!/=/.test(l)){var a=B[l[0]],c=B[l[2]],v=l[1]=="~";if(a.row==c.row){var p=a.x<c.x?a:c,q=p==a?c:a;vines.push({a:[p.r-22*z,p.t+8*z],b:[q.l+22*z,q.t+8*z],at:Math.max(arrive[p.id]||.5,arrive[q.id]||.5)});return}
-   var dx=into[c.id]>1&&Math.abs(a.x-c.x)>1?(a.x<c.x?-16:16)*z:0;up(a.x,a.t+14*z,a,c,dx,v,(arrive[a.id]||.5)-.02)}});
- /* leaves: round everyone up in the branches, and on twigs along the way */
- var last=rows.length-1,busy={};limbs.forEach(function(L){if(L.root||L.trunk)return;[.45,.72].forEach(function(u,i){if(R()<.25)return;var q=L.p[Math.floor(u*(L.p.length-1))],s=(i+(R()>.5))%2?1:-1,x=q[0]+s*(26+R()*26)*z,y=q[1]-(10+R()*18)*z;if(x<16*z||x>W-16*z)return;add([[q[0],q[1]],[x,y]],7,2.5,L.at+L.d*u,.28,{twig:1});leafy.push([x,y,.78+R()*.22,L.at+L.d*u+.2])})});
- Object.keys(B).forEach(function(k){var b=B[k],t=arrive[k]||.5,bw=b.r-b.l;if(b.row<last&&b.row==0)return;var topmost=b.row==last,n=Math.max(2,Math.round(bw/(46*z)));
-  for(var i=0;i<=n;i++){var u=i/n,h=Math.sin(u*Math.PI);if(topmost){leafy.push([b.l+bw*u,b.t-(2+h*20)*z,1.15+R()*.25,t+.1+R()*.35]);if(h>.4)leafy.push([b.l+bw*u+(R()-.5)*30*z,b.t-(34+h*14)*z,1+R()*.25,t+.3+R()*.3])}else if(i==0||i==n)leafy.push([b.l+bw*u,b.t+4*z,1,t+.1+R()*.3],[b.l+bw*u+(i?6:-6)*z,(b.t+b.b)/2,.8,t+.1+R()*.3])}
-  if(topmost){leafy.push([b.x+(R()-.5)*bw*.4,b.t-44*z,1.05,t+.4]);[0,1].forEach(function(s){leafy.push([s?b.r+6*z:b.l-6*z,b.t+(b.b-b.t)*.3,1.15,t+.15+R()*.2],[s?b.r+2*z:b.l-2*z,b.t+(b.b-b.t)*.7,1.05,t+.15+R()*.2],[s?b.r-8*z:b.l+8*z,b.b,.9,t+.05+R()*.2])})}});
- leafy.forEach(function(q){q[0]=clamp(q[0],20*z,W-20*z);q[4]=Math.floor(R()*4);q[5]=(R()-.5)*1.2});
- var end=0;limbs.forEach(function(L){end=Math.max(end,L.at+L.d)});leafy.forEach(function(q){end=Math.max(end,q[3]+.45)});
- /* fruit hangs where no one is standing */
- var fr=[],want=4+Object.keys(B).length*2,tries=0;while(leafy.length&&fr.length<want&&tries++<260){var q=leafy[Math.floor(R()*leafy.length)],x=q[0]+(R()-.5)*50*z*q[2],y=q[1]+(R()*30-8)*z*q[2];if(x<14*z||x>W-14*z||y<16*z)continue;var hit=Object.keys(B).some(function(k){var b=B[k];return x>b.l-13*z&&x<b.r+13*z&&y>b.t-30*z&&y<b.b+4*z})||fr.some(function(o){return Math.hypot(o[0]-x,o[1]-y)<40*z});if(!hit)fr.push([x,y,Math.max(q[3]+.4,end-.7)+fr.length*.07,R()])}
- fr.forEach(function(q){end=Math.max(end,q[2]+.45)});
- return{K:K,limbs:limbs,vines:vines,leafy:leafy,fruit:fr,end:end,arrive:arrive,s:R()*1e3,z:z,w:W,g:G,h:S.h}}
+ links.forEach(function(l){var m=/[-~](\d)$/.exec(l);if(m&&B[m[1]].row>B[l[0]].row){into[m[1]]=(into[m[1]]||0)+1;has[l[0]]=1;if(l[1]=="+")has[l[2]]=1}});
+ function down(x,y,a,c,dx,vine,t0){var P=[[x,y]],px=x;if(low[a.row]>y+6)P.push([x,low[a.row]]);for(var i=a.row+1;i<c.row;i++){px=clear(px,i);P.push([px,high[i]],[px,low[i]])}P.push([c.x+dx,c.t+12*z]);add(P,22*thick,14*thick,t0,Math.max(.35,arrive[c.id]-t0),{vine:vine})}
+ function join(a,b){var k=[a.id,b.id].sort().join();if(pairs[k])return pairs[k];var p=a.x<b.x?a:b,q=p==a?b:a,y=Math.max(p.t,q.t)+30,x=(p.r+q.l)/2,t0=arrive[a.id]+.1,w=17*thick*z,L=add([[p.r-8,y],[q.l+8,y]],17*thick,17*thick,t0,.3);L.p.forEach(function(v,i){v[0]=p.r-8+(q.l-p.r+16)*i/(L.p.length-1);v[1]=y;v[2]=w});return pairs[k]={x:x,y:y,t:t0+.15}}
+ links.forEach(function(l){var m,j;if(m=/^(\d)\+(\d)([-~])(\d)$/.exec(l)){j=join(B[m[1]],B[m[2]]);down(j.x,j.y,B[m[1]],B[m[4]],0,m[3]=="~",j.t)}
+  else if(/\+/.test(l))join(B[l[0]],B[l[2]]);
+  /* brothers and sisters: one bough that forks over them */
+  else if(/=/.test(l)){var k=l.split("=").map(function(x){return B[x]}).sort(function(a,b){return a.x-b.x}),x=(k[0].x+k[k.length-1].x)/2,y=k[0].t-27,t0=Math.max(0,arrive[k[0].id]-.35);k.forEach(function(b){add([[x,y],[b.x,b.t+12*z]],19*thick,13*thick,t0,.4)});leafy.push([x-9*z,y-4*z,1,t0+.2],[x+13*z,y,.9,t0+.3])}
+  else{var a=B[l[0]],c=B[l[2]],v=l[1]=="~";if(a.row==c.row){var p=a.x<c.x?a:c,q=p==a?c:a;vines.push({a:[p.x+(p.r-p.x)*.4,p.t+6],b:[q.x-(q.x-q.l)*.4,q.t+6],at:arrive[p.id]+.2});return}
+   down(a.x,a.b-12*z,a,c,into[c.id]>1&&Math.abs(a.x-c.x)>1?(a.x<c.x?-20:20)*z:0,v,arrive[a.id]+.12)}});
+ /* leaves on short twigs beside the branches, and under everyone */
+ var inside=function(x,y,e){return Object.keys(B).some(function(k){var b=B[k];return x>b.l-e&&x<b.r+e&&y>b.t-e&&y<b.b+e})};
+ limbs.slice().forEach(function(L){[.3,.52,.74].forEach(function(u,i){var q=L.p[Math.floor(u*(L.p.length-1))];if(inside(q[0],q[1],1))return;var s=i%2?1:-1,x=q[0]+s*(17+R()*12)*z,y=q[1]-(2+R()*12)*z;add([[q[0],q[1]],[x,y]],6,2.5,L.at+L.d*u,.2,{twig:1});leafy.push([x,y,.62+R()*.2,L.at+L.d*u+.12])})});
+ Object.keys(B).forEach(function(k){var b=B[k],t=arrive[k]+.15,bw=b.r-b.l;leafy.push([b.l+5*z,b.b-5*z,.85,t],[b.r-5*z,b.b-5*z,.85,t+.1]);if(has[k])return;
+  [.27,.5,.74].forEach(function(u,i){var x=b.l+bw*u+(R()-.5)*14*z;leafy.push([x,b.b-(i==1?1:5)*z,.8+R()*.15,t+.1+R()*.2]);if(i!=1)fr.push([x+(R()-.5)*10*z,b.b+13*z,t+.45+i*.08,R()])})});
+ leafy.forEach(function(q){q[0]=clamp(q[0],24*z,W-24*z);q[4]=Math.floor(R()*4);q[5]=(R()-.5)*1.2});
+ var end=0;limbs.forEach(function(L){end=Math.max(end,L.at+L.d)});vines.forEach(function(v){end=Math.max(end,v.at+.6)});leafy.forEach(function(q){end=Math.max(end,q[3]+.45)});fr.forEach(function(q){end=Math.max(end,q[2]+.45)});
+ return{K:K,limbs:limbs,vines:vines,leafy:leafy,fruit:fr,end:end,arrive:arrive,s:R()*1e3,z:z,w:W,h:S.h}}
 
 function strip(c,p,n,lo,hi){c.beginPath();var i,q;for(i=0;i<n;i++){q=p[i];c.lineTo(q[0]+q[3]*q[5]*lo,q[1]+q[4]*q[5]*lo)}for(i=n-1;i>=0;i--){q=p[i];c.lineTo(q[0]+q[3]*q[5]*hi,q[1]+q[4]*q[5]*hi)}c.closePath();c.fill()}
 function limb(c,L,k,K,z){var p=L.p,N=p.length,n=Math.max(2,Math.ceil(k*N)),i,q;if(k<=0)return;
@@ -69,11 +60,9 @@ function vineOn(c,p,k,z,s,wrap){var n=Math.max(2,Math.floor(p.length*k)),i,q,sid
  c.lineCap="round";c.lineJoin="round";["#1f4a24","#6fae3e"].forEach(function(col,h){c.strokeStyle=col;c.lineWidth=(h?2.1:4)*z;c.beginPath();for(i=0;i<n;i++)if(wrap&&a[i][2]<-.35)c.moveTo(a[i][0],a[i][1]);else c.lineTo(a[i][0],a[i][1]);c.stroke()});
  for(i=2;i<n-1;i+=wrap?4:3)leaf(c,a[i][0],a[i][1],(i%2?-.5:2.6)+Math.sin(i+s)*.6,11*z,i%3?"#5c9a38":"#86bd52")}
 function paint(c,T,t,px){var z=T.z,K=T.K,name=Object.keys(KIND).filter(function(k){return KIND[k]==K})[0],S=sprites(name,Math.max(.5,Math.min(3,Math.ceil(px*z*2)/2))),at=function(a,d){return clamp((t-a)/d,0,1)};c.clearRect(0,0,T.w,T.h);
- var g=T.g,gr=c.createLinearGradient(0,g-8*z,0,g+34*z);gr.addColorStop(0,"#7d9a45");gr.addColorStop(.35,"#5d7a35");gr.addColorStop(1,"#4a3521");c.fillStyle=gr;c.beginPath();c.moveTo(0,g+30*z);c.bezierCurveTo(T.w*.12,g+2*z,T.w*.3,g-5*z,T.w/2,g-5*z);c.bezierCurveTo(T.w*.7,g-5*z,T.w*.88,g+2*z,T.w,g+30*z);c.closePath();c.fill();
  T.limbs.filter(function(L){return L.twig}).concat(T.limbs.filter(function(L){return!L.twig})).forEach(function(L){var k=at(L.at,L.d);limb(c,L,k<1?1-Math.pow(1-k,1.7):1,K,z);if(L.vine&&t>L.at+L.d*.4)vineOn(c,L.p,at(L.at+L.d*.4,L.d),z,L.s,true)});
- var R=seed("g"+T.s);c.lineCap="round";for(var i=0;i<T.w/z/7;i++){var x=T.w*(.06+R()*.88),e=Math.abs(x/T.w-.5)*2,y=g+(2+e*e*17+R()*6)*z,h=(5+R()*8)*z;c.strokeStyle=R()>.5?"#8fae52":"#4f6d2e";c.lineWidth=1.6*z;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+(R()-.5)*3*z,y-h*.6,x+(R()-.5)*9*z,y-h);c.stroke()}
  T.leafy.slice().sort(function(a,b){return b[2]-a[2]}).forEach(function(q){var k=at(q[3],.45);if(!k)return;var s=pop(k)*q[2]*120*z*.86;c.save();c.translate(q[0],q[1]);c.rotate(q[5]*(1.6-.6*k));c.drawImage(S[q[4]],-s/2,-s/2,s,s);c.restore()});
- T.vines.forEach(function(v){var k=at(v.at,.6);if(!k)return;var p=[],mx=(v.a[0]+v.b[0])/2,top=Math.min(v.a[1],v.b[1])-46*z;for(var i=0;i<=34;i++){var u=i/34,w=1-u;p.push([w*w*v.a[0]+2*w*u*mx+u*u*v.b[0],w*w*v.a[1]+2*w*u*top+u*u*v.b[1],4*z])}vineOn(c,p,out(k),z,2,false)});
+ T.vines.forEach(function(v){var k=at(v.at,.6);if(!k)return;var p=[],mx=(v.a[0]+v.b[0])/2,top=Math.min(v.a[1],v.b[1])-52;for(var i=0;i<=34;i++){var u=i/34,w=1-u;p.push([w*w*v.a[0]+2*w*u*mx+u*u*v.b[0],w*w*v.a[1]+2*w*u*top+u*u*v.b[1],4*z])}vineOn(c,p,out(k),z,2,false)});
  T.fruit.forEach(function(q){var k=at(q[2],.45);if(k)fruit(c,q[0],q[1],pop(k)*z*.95,K.fruit,q[3])})}
 function fit(cv,w,h){var d=Math.min(2.5,window.devicePixelRatio||1);cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.width=w+"px";cv.style.height=h+"px";var c=cv.getContext("2d");c.setTransform(d,0,0,d,0,0);return{c:c,d:d}}
 
@@ -81,7 +70,7 @@ function fit(cv,w,h){var d=Math.min(2.5,window.devicePixelRatio||1);cv.width=Mat
 var raf=0;
 function grow(cv,f,S,play){cancelAnimationFrame(raf);var o=fit(cv,S.w,S.h),T=plan(f,S),t0=0;cv.dataset.done="";
  if(!play){cv.dataset.run="";paint(o.c,T,1e3,o.d);cv.dataset.done=1;return T.arrive}
- var over=false,stop=function(){over=true;cancelAnimationFrame(raf);if(cv.isConnected&&cv.dataset.run==id){paint(o.c,T,1e3,o.d);cv.dataset.done=1;cv.parentNode.classList.add("grown");if(S.climb)S.climb(1)}},id=cv.dataset.run=String(Math.random());
- paint(o.c,T,0,o.d);if(S.climb)S.climb(0);setTimeout(function(){if(!over&&!cv.dataset.done)stop()},T.end*1e3+900);
- raf=requestAnimationFrame(function go(n){t0=t0||n;var t=(n-t0)/1e3;if(over||!cv.isConnected||cv.dataset.run!=id)return;paint(o.c,T,t,o.d);if(S.climb)S.climb(clamp((t-.35)/(T.end*.62),0,1));if(t<T.end)raf=requestAnimationFrame(go);else{cv.dataset.done=1;cv.parentNode.classList.add("grown")}});return T.arrive}
+ var over=false,stop=function(){over=true;cancelAnimationFrame(raf);if(cv.isConnected&&cv.dataset.run==id){paint(o.c,T,1e3,o.d);cv.dataset.done=1;cv.parentNode.classList.add("grown");}},id=cv.dataset.run=String(Math.random());
+ paint(o.c,T,0,o.d);setTimeout(function(){if(!over&&!cv.dataset.done)stop()},T.end*1e3+900);
+ raf=requestAnimationFrame(function go(n){t0=t0||n;var t=(n-t0)/1e3;if(over||!cv.isConnected||cv.dataset.run!=id)return;paint(o.c,T,t,o.d);if(t<T.end)raf=requestAnimationFrame(go);else{cv.dataset.done=1;cv.parentNode.classList.add("grown")}});return T.arrive}
 return{grow:grow,kind:kind,plan:plan,frame:function(cv,f,S,t){var o=fit(cv,S.w,S.h);paint(o.c,plan(f,S),t,o.d)}}})();
