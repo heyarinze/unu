@@ -1,4 +1,4 @@
-# UNU: A Gallery of Shared Blackness
+# UNU: A Gallery of Shared Black Heritage
 
 In Igbo, *unu* /oo-noo/ means "all of you". In Jamaican Patois it's *unuh*. UNU is a digital gallery by [Arinze Obiezue](https://www.heyarinze.com/) of what different Black cultures around the world have in common.
 
