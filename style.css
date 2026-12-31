@@ -739,8 +739,8 @@ html{scroll-padding-top:88px}
 @media(max-width:720px){.fnv{display:flex;flex-wrap:wrap;gap:0 22px}.fnv a{white-space:nowrap}}
 @media(max-width:350px){.bar{padding:0 4px}.bar nav a,.bar nav a:hover{font-size:10px}}
 /* cards lift off the page under the pointer or keyboard focus, and their shadow falls behind them */
-:root{--lift:0 2px 5px rgba(20,12,45,.2),0 12px 30px rgba(20,12,45,.34),0 36px 48px -14px rgba(20,12,45,.45)}
-.dk{--lift:0 0 0 1px rgba(243,240,251,.2),0 16px 26px -6px rgba(0,0,0,.85),0 34px 60px -10px rgba(150,126,230,.34)}
+:root{--lift:0 4px 12px rgba(20,12,45,.08),0 16px 40px rgba(20,12,45,.16),0 32px 72px -8px rgba(20,12,45,.16)}
+.dk{--lift:0 0 0 1px rgba(243,240,251,.13),0 14px 40px rgba(0,0,0,.55),0 28px 80px rgba(150,126,230,.2)}
 .ties>li,.fams>li,.fc{transition:translate .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease-out}
 .ties>li:has(.tc:focus-visible),.fams>li:has(a:focus-visible){translate:0 -10px;box-shadow:var(--lift);z-index:2}
 @media(hover:hover){.fams>li{position:relative}.ties>li:hover,.fams>li:hover{translate:0 -10px;box-shadow:var(--lift);z-index:2}
@@ -751,3 +751,6 @@ html{scroll-padding-top:88px}
 .ties>li:active{translate:0 -3px}
 .calm .ties>li,.calm .fams>li,.calm .car li .fc{translate:none!important}
 @media(prefers-reduced-motion:reduce){.ties>li,.fams>li,.car li .fc{translate:none!important;transition:none}}
+/* rounded cards, matching the carousel */
+.ties>li,.tc,.fams>li,.fams a,.pc{border-radius:18px}.tc,.pc{overflow:hidden}.tc .im,.pc .im{border-radius:18px 18px 0 0}
+.ties .shr{border-radius:10px}.fams .go2{border-radius:8px}
