@@ -754,3 +754,4 @@ html{scroll-padding-top:88px}
 /* rounded cards, matching the carousel */
 .ties>li,.tc,.fams>li,.fams a,.pc{border-radius:18px}.tc,.pc{overflow:hidden}.tc .im,.pc .im{border-radius:18px 18px 0 0}
 .ties .shr{border-radius:10px}.fams .go2{border-radius:8px}
+.intro .fay{margin-top:.7em}
