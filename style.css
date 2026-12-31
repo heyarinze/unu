@@ -943,3 +943,6 @@ section.block{padding-top:68px}.brow{padding-top:36px!important}
 /* the footer: the logo's navy, so the page has a clear end */
 footer,:root:not(.dk) footer{--ground:#1c1631;--ink:#f8f1e6;--soft:#c8bfd9;--line:#4b4269;--patch:#2a2244;--link:#f7c62f;background:var(--ground);color:var(--soft);border-top:0;box-shadow:0 160px 0 var(--ground)}
 .dk footer,:root:not(.dk) .wallp+footer{--ground:#2a2344;--line:#51487a}
+/* the address people paste into their AI app */
+.mcpa{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:18px 0 6px}.mcpa code{font:600 15px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;padding:13px 16px;background:var(--patch);border-radius:14px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+#use-ai ol{max-width:700px;margin:8px 0 0;padding-left:22px}#use-ai li{margin:0 0 6px}
