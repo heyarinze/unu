@@ -1,6 +1,6 @@
 # UNU: A Gallery of Shared Blackness
 
-In Igbo and in Jamaican Patois, *unu* /oo-noo/ means "all of you". UNU is a digital gallery by [Arinze Obiezue](https://www.heyarinze.com/) of what different Black cultures around the world have in common.
+In Igbo, *unu* /oo-noo/ means "all of you". In Jamaican Patois it's *unuh*. UNU is a digital gallery by [Arinze Obiezue](https://www.heyarinze.com/) of what different Black cultures around the world have in common.
 
 It's a plain static site, with no build step and nothing to install.
 
@@ -31,3 +31,7 @@ To put it online, serve this folder from any static host, such as GitHub Pages (
 ## Credits
 
 Every card links to its sources, and every picture's caption names who made it and its licence. Those licences still apply to the pictures here. No experts or culture custodians have checked the gallery yet.
+
+## Voice agent
+
+Amara, the voice agent, is powered by [Aethex](https://aethexai.com). Her calls go through `api/guide/[action].mjs`, which runs on Vercel and needs `AETHEX_API_KEY` in the project's environment variables. The "Take a tour" button stays hidden until the key is there. Set `GUIDE_OFF` to `1` to switch her off and `GUIDE_DAILY` to change how many tours a day the whole site gets (40 unless set). Redeploy after changing either.
