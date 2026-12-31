@@ -472,10 +472,11 @@ function drawn(){var o="",A="0,2 1,1 1,2 1,3 2,4 3,0 3,3 4,2".split(" "),B="0,0 
 function aSrc(id){var t=tie[id.replace(/^card-/,"")];return"audio/"+id+(t&&t.voice==2?".m4a":".mp3")}
 function sayBtn(t){return t.voice?'<div class="hear"><button type="button" class="listen" data-audio="card-'+t.id+'">'+HP+'<span>Listen</span></button><div class="prog" hidden><i></i></div></div>':""}
 
-/* ---- back: to the page you were just on, at the place you left it ---- */
-var trail=[],BK=document.createElement("button");BK.type="button";BK.className="bk";BK.hidden=true;BK.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>Back';main.parentNode.insertBefore(BK,main);
-function step(h,clicked,from){navOn();var n=trail.length;if(trail[n-1]==h){}else if(n>1&&trail[n-2]==h&&(!clicked||from=="find"))trail.pop();else trail.push(h);if(trail.length>200)trail.shift();BK.hidden=now=="home";document.documentElement.classList.toggle("has-bk",!BK.hidden)}
-BK.onclick=function(){trail.pop();var to=trail[trail.length-1]||"home";fwd=false;location.replace("#"+to)};
+/* ---- back and forward: to the pages you were just on, at the place you left them ---- */
+var trail=[],ahead=[],NB=document.createElement("div"),FW=document.createElement("button"),BK=document.createElement("button");BK.type="button";BK.className="bk";BK.hidden=true;BK.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="3.5"/></svg><span>Back</span>';FW.type="button";FW.className="bk fwb";FW.hidden=true;FW.innerHTML='<span>Forward</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 3l9 9-9 9" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>';NB.className="navpair";NB.appendChild(BK);NB.appendChild(FW);main.parentNode.insertBefore(NB,main);
+function step(h,clicked,from){navOn();var n=trail.length;if(trail[n-1]==h){}else if(n>1&&trail[n-2]==h&&(!clicked||from=="find")){var was=trail.pop();if(clicked)ahead=[];else ahead.push(was)}else{trail.push(h);if(!clicked&&ahead[ahead.length-1]==h)ahead.pop();else ahead=[]}if(trail.length>200)trail.shift();BK.hidden=now=="home";FW.hidden=!ahead.length;document.documentElement.classList.toggle("has-bk",!BK.hidden||!FW.hidden)}
+BK.onclick=function(){var was=trail.pop(),to=trail[trail.length-1]||"home";if(was)ahead.push(was);if(!trail.length)trail.push(to);fwd=false;location.replace("#"+to)};
+FW.onclick=function(){var to=ahead.pop();if(!to)return;trail.push(to);fwd=false;location.replace("#"+to)};
 
 /* ---- weave: two cloths, and what falls out ---- */
 var WV={a:"NG",b:"HT",on:false,run:0},WL=null;

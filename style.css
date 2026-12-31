@@ -797,3 +797,15 @@ html{scroll-padding-top:88px}
 .fams b{font-size:15.5px;line-height:1.15}
 .fams a>span:not(.go2){font-size:13.5px;line-height:1.35;margin-bottom:10px}.fams .nm{display:none}.fams .go2{padding:0 10px;font-size:13.5px;white-space:nowrap}.famband .fams>li:last-child:nth-child(odd){grid-column:1/-1}
 }
+/* back and forward sit together: in the header on a computer, at the bottom left on a phone */
+.navpair{position:fixed;z-index:4;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:9px}.has-lp .navpair{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+.navpair .bk,.has-lp .navpair .bk{position:static;margin:0}.fwb{padding:0 11px 0 16px}
+@media(min-width:821px){:root{--sw:min(440px,calc(100vw - 880px))}.navpair,.has-lp .navpair{position:sticky;top:12px;bottom:auto;left:auto;z-index:6;width:max-content;height:44px;gap:6px;margin:-56px 0 12px calc(clamp(12px,3vw,32px) + 109px + var(--sw) + 12px)}.navpair .bk{box-shadow:none}}
+@media(min-width:821px) and (max-width:1399px){.fwb{padding:0 13px}.fwb span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(min-width:1001px) and (max-width:1180px){:root{--sw:min(320px,calc(100vw - 740px))}}
+@media(min-width:821px) and (max-width:1000px){:root{--sw:calc(100vw - 690px)}.navpair .bk{padding:0 13px}.navpair .bk span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* the page dims behind an open filter; a tap there closes it */
+body::after{content:"";position:fixed;inset:0;z-index:3;background:#1c1631;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+body:has(.fpanel:not([hidden]))::after{opacity:.55;visibility:visible}
+.dk body::after{background:#000}
+@media(max-width:820px){body:has(.fpanel:not([hidden])) .navpair{z-index:2}}
