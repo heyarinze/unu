@@ -8,7 +8,7 @@
 
 :root.dk{--ground:#15121f;--ink:#f3f0fb;--soft:#b4adc9;--line:#3a3450;--patch:#211c30;--link:#aebcff;color-scheme:dark}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+html{background:var(--ground);-webkit-text-size-adjust:100%;scroll-padding-top:64px}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--body);letter-spacing:-.018em;overflow-wrap:break-word}
 a{color:var(--link);text-underline-offset:.18em}
 img,svg{display:block;max-width:100%}

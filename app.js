@@ -565,7 +565,7 @@ var POP=["fufu dancehall nanny ackee vodou calypso banana-plant rumba zombie mar
 function known(L){return L.map(function(t,i){return[rank(t),i,t]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(a){return a[2]})}
 
 /* light or dark, the visitor's choice, kept in their browser */
-(function(){var R=document.documentElement,B=document.getElementById("dm"),set=function(){B.setAttribute("aria-pressed",R.classList.contains("dk"));B.title=R.classList.contains("dk")?"Light mode":"Dark mode"};set();B.addEventListener("click",function(){var d=R.classList.toggle("dk");set();try{localStorage.setItem("unu-mode",d?"dark":"light")}catch(e){}VX.wake()})})();
+(function(){var R=document.documentElement,B=document.getElementById("dm"),set=function(){B.setAttribute("aria-pressed",R.classList.contains("dk"));B.title=R.classList.contains("dk")?"Light mode":"Dark mode";/* the browser paints around the page in this colour: the status bar, and past the top and bottom */document.querySelector("meta[name=theme-color]").content=getComputedStyle(R).getPropertyValue("--ground").trim();document.querySelector("meta[name=color-scheme]").content=R.classList.contains("dk")?"dark":"light"};set();B.addEventListener("click",function(){var d=R.classList.toggle("dk");set();try{localStorage.setItem("unu-mode",d?"dark":"light")}catch(e){}VX.wake()})})();
 
 /* the Listen page and the bar that keeps playing while you look around */
 var LP={q:[],i:0,t:""},NX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16l10-8zM16 4h3v16h-3z"/></svg>',PV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16L9 12zM5 4h3v16H5z"/></svg>';
