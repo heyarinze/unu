@@ -10,26 +10,22 @@ It's a plain static site, with no build step and nothing to install.
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. To put it online, serve this folder from any static host, such as GitHub Pages (Settings → Pages → deploy from the `main` branch, root folder).
+Then open http://localhost:8000. It has to be served like this: opening `index.html` as a file won't load the gallery.
+
+To put it online, serve this folder from any static host, such as GitHub Pages (Settings → Pages → deploy from the `main` branch, root folder).
 
 ## What's where
 
 | Path | What it holds |
 | --- | --- |
-| `data/cards.js` | The 768 cards: title, category, communities, score, places |
-| `data/details.js` | Each card's full text, picture credit, sources and research papers |
-| `data/pieces.js` | The 105 longer pieces |
-| `data/families.js` | The 103 family trees |
-| `data/historians.js` | The For Historians page |
-| `data/places.js` | Each place's map position, community and region |
-| `js/pages.js` | Every page's layout |
-| `js/oware.js`, `js/weave.js`, `js/map.js`, `js/listen.js` | The game, the woven cloths, the card maps, reading aloud |
-| `css/style.css` | Colours, type and layout, light and dark |
-
-The text and card pictures come from the PDF copy of UNU made on 30 December 2026.
+| `data/museum.json` | All the content: cards, pieces, family trees, sources, picture credits, About and For Historians |
+| `data/contact.json` | Where contributions go. Add an address in `to` or a form link in `form`, and the Contribute page appears |
+| `app.js`, `style.css` | The site itself, including the cloth patterns and the oware game |
+| `img/cards/` | Card pictures, named by card id |
+| `img/` | Pictures for the pieces, the game board, the broom and the logo sketch |
+| `audio/` | Recordings for 107 of the cards, in an AI voice from ElevenLabs |
+| `fonts/` | Mona Sans. Noto Sans loads from Google Fonts |
 
 ## Credits
 
-Every card links to its sources, and every picture's caption names who made it and its licence. Those licences still apply to the pictures in `img/cards`. No experts or culture custodians have checked the gallery yet.
-
-Coastlines are from [Natural Earth](https://www.naturalearthdata.com/) through [world-atlas](https://github.com/topojson/world-atlas). Fonts are Mona Sans and Inter, from Google Fonts.
+Every card links to its sources, and every picture's caption names who made it and its licence. Those licences still apply to the pictures here. No experts or culture custodians have checked the gallery yet.
