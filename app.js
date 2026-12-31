@@ -381,7 +381,7 @@ function show(){var fam=FAM[decodeURIComponent(location.hash).replace(/^#f-/,"")
  now=pg}
  document.title=title;var el=at&&document.getElementById(at);if(el&&el.tagName=="DETAILS")el.open=true;if(el&&(fwd||pos[h]==null)){el.scrollIntoView();el.tabIndex=-1;if(show.once)el.focus({preventScroll:true})}else{if(show.once&&!typing)main.focus({preventScroll:true});window.scrollTo(0,fwd?0:pos[h]||0)}var ck=fwd,fr=here;fwd=false;here=h;show.once=true;step(h,ck,fr)}
 /* a card as a picture people can post: 1080 by 1350, drawn here on the page. Its logo is all white, so the letters keep a thin gap */
-var SITE=location.href.split("#")[0],HOST=/^(localhost|127\.)/.test(location.hostname)?"unu-lemon.vercel.app":location.host,LOGO="M0 0H30V60a50 50 0 0 0 100 0V0H160V160H0ZM168 160V0H328V160H298V100a50 50 0 0 0 -100 0V160ZM336 0H366V60a50 50 0 0 0 100 0V0H496V160H336Z";
+var SITE=location.href.split("#")[0],HOST="www.unugallery.com",LOGO="M0 0H30V60a50 50 0 0 0 100 0V0H160V160H0ZM168 160V0H328V160H298V100a50 50 0 0 0 -100 0V160ZM336 0H366V60a50 50 0 0 0 100 0V0H496V160H336Z";
 function pictureOf(t){return t.im?{src:"img/cards/"+t.id+".webp",m:t.im}:t.pics.length?{src:"img/"+t.pics[0]+".jpg",m:byId[t.pics[0]].img}:null}
 function loadImg(u){return new Promise(function(ok){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=u})}
 function lines(x,s,w,max){var o=[],l="";s.split(" ").forEach(function(k){var n=l?l+" "+k:k;if(x.measureText(n).width>w&&l){o.push(l);l=k}else l=n});o.push(l);if(max&&o.length>max){o=o.slice(0,max);while(o[max-1]&&x.measureText(o[max-1]+"…").width>w)o[max-1]=o[max-1].replace(/ ?\S+$/,"");o[max-1]+="…"}return o}
@@ -403,7 +403,7 @@ function poster(t){var W=1080,H=1350,P=64,c=document.createElement("canvas"),x=c
   (t.head||t.cult.map(function(k){return CULT[k][0]})).forEach(function(n,i){var w=x.measureText(n).width+44,col=COL[CULT[t.cult[Math.min(i,t.cult.length-1)]][1]],yel=col[0]=="#f7c62f";if(px+w>W-P)return;x.fillStyle=col[0];x.beginPath();if(x.roundRect)x.roundRect(px,y,w,54,27);else x.rect(px,y,w,54);x.fill();x.fillStyle=yel?INK:"#fff";x.fillText(n,px+22,y+28);px+=w+12});
   y+=54+30;x.textBaseline="alphabetic";x.fillStyle="#fff";x.font=disp(size);T.forEach(function(l){y+=size*1.06;x.fillText(l,P,y-size*.2)});y+=22;
   x.font=body(40);x.fillStyle="#ded8ee";L.forEach(function(l){y+=54;x.fillText(l,P,y-14)});
-  var fy=H-foot;x.save();x.translate(P,fy+12);x.scale(.43,.43);x.fillStyle="#fff";x.fill(new Path2D(LOGO));x.restore();x.fillStyle="#fff";x.font=body(20.7,600);x.fillText(HOST,P,fy+112);
+  var fy=H-foot;x.save();x.translate(P,fy+12);x.scale(.43,.43);x.fillStyle="#fff";x.fill(new Path2D(LOGO));x.restore();x.fillStyle="#ff6b57";x.font=body(20,650);x.font=body(20*213/x.measureText(HOST).width,650);x.fillText(HOST,P,fy+112);
   x.textAlign="right";x.fillStyle="#fff";x.font=disp(25);x.fillText("A Gallery of Shared Blackness",W-P,fy+32);x.font=body(25,600);x.fillText("by Arinze Obiezue",W-P,fy+66);
   x.font=body(20);x.fillStyle="#a79fc0";if(im)smallPrint(pic.m).forEach(function(l,i){x.fillText(lines(x,l,W-P*2-240,1)[0],W-P,fy+96+i*27)});
   x.textAlign="left";return new Promise(function(ok,no){c.toBlob(function(b){b?ok(b):no()},"image/jpeg",.92)})})}
