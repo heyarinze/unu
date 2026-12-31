@@ -770,7 +770,7 @@ html{scroll-padding-top:88px}
 .ties .shr{border-radius:50%}.fams .go2{border-radius:8px}
 /* header lettering: one style for the labels and the word under the logo, in the icons' walnut */
 .bar{--wood:#54290f}.dk .bar{--wood:#ecc594}
-.lgt{color:var(--wood)}.lgt text{font:700 86px/1 var(--disp);font-stretch:112%}
+.lgt{color:#1c1631}.dk .lgt{color:#f3f0fb}.lgt text{font:700 86px/1 var(--disp);font-stretch:112%}
 .bar nav a .nl{font-family:var(--disp);font-weight:700;font-stretch:106%;font-size:11px;line-height:1.2;letter-spacing:.045em;text-transform:uppercase;color:var(--wood)}
 .bar nav a[aria-current] .nl{font-weight:700;color:inherit}
 @media(max-width:1180px){.bar nav a .nl{font-size:10.5px;font-stretch:100%}}
