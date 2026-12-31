@@ -68,7 +68,10 @@ function heard(t,raw){var m;try{m=JSON.parse(raw)}catch(e){log("text",String(raw
  else if(m.type=="bot-output"&&d.text){if(DIRECT)voice(t,d.text);else words(t,d)}
  else if(m.type=="llm-function-call")tool(t,d)}
 /* the captions keep the spelling; the voice needs it written the way it sounds, or it reads out U, N, U */
-function aloud(s){return s.replace(/\bunuh?\b/gi,"Oonoo")}
+// How her voice should say names it gets wrong: "as written": "as it sounds". The captions keep the real spelling.
+const SAY={"unu":"Oonoo","unuh":"Oonoo"};
+const SAID=new RegExp("(^|[^\\p{L}\\p{M}])("+Object.keys(SAY).sort((a,b)=>b.length-a.length).join("|")+")(?![\\p{L}\\p{M}])","giu");
+function aloud(s){return s.replace(SAID,(m,a,w)=>a+SAY[w.toLowerCase()])}
 /* one reply can come in several parts: fetch each at once, play them in order, and stop if the visitor speaks */
 function voice(t,text){var n=t.n=t.n||0;t.q=t.q||[];t.q.push({text:text,n:n,pcm:say(t,text,0)});if(!t.busy)next(t)}
 function say(t,text,tries){var p=(t.last||Promise.resolve()).then(function(){return fetch("api/guide/say",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session:t.id,pass:T_PASS,text:aloud(text)})})}).then(function(r){if(r.ok)return r.arrayBuffer();if(tries<3&&!t.over)return new Promise(function(k){setTimeout(k,350*(tries+1))}).then(function(){t.last=null;return say(t,text,tries+1)});return null}).catch(function(){return null});t.last=p.catch(function(){});return p}
