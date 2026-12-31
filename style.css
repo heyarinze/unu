@@ -757,3 +757,10 @@ html{scroll-padding-top:88px}
 /* rounded cards, matching the carousel */
 .ties>li,.tc,.fams>li,.fams a,.pc{border-radius:26px}.tc,.pc{overflow:hidden}.tc .im,.pc .im{border-radius:26px 26px 0 0}
 .ties .shr{border-radius:50%}.fams .go2{border-radius:8px}
+/* header lettering: one style for the labels and the word under the logo, in the icons' walnut */
+.bar{--wood:#54290f}.dk .bar{--wood:#ecc594}
+.lgt{color:var(--wood)}.lgt text{font:700 86px/1 var(--disp);font-stretch:112%}
+.bar nav a .nl{font-family:var(--disp);font-weight:700;font-stretch:106%;font-size:11px;line-height:1.2;letter-spacing:.045em;text-transform:uppercase;color:var(--wood)}
+.bar nav a[aria-current] .nl{font-weight:700;color:inherit}
+@media(max-width:1180px){.bar nav a .nl{font-size:10.5px;font-stretch:100%}}
+@media(max-width:720px){.bar nav a,.bar nav a:hover{flex:1 1 auto}.bar nav a .nl{font-size:clamp(9px,2.75vw,12px);font-stretch:100%;letter-spacing:.025em}}
