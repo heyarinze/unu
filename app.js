@@ -708,6 +708,8 @@ document.addEventListener("click",function(e){var c=e.target.closest&&e.target.c
   WAKE.push(function(){[].forEach.call(lg.querySelectorAll('.lb image'),function(i){i.setAttribute('href',let3(1).src)});return true});var S=[].slice.call(lg.children),home=bar.querySelector(".home"),lean=function(d){S.forEach(function(s){s.style.setProperty("--y",turned*180+d+"deg")})},flip=function(){if(still)return;turned++;lean(0)},face=function(){if(turned%2)flip()};
   home.addEventListener("pointerenter",function(e){if(e.pointerType!="touch")flip()});home.addEventListener("pointerleave",face);
   setTimeout(flip,700);setTimeout(function(){if(!home.matches(":hover"))face()},2600);
+  /* and one full turn every 33 seconds, unless motion is paused, the tab is hidden or someone's pointing at it */
+  setInterval(function(){if(still||document.hidden||turned%2||matchMedia("(hover:hover)").matches&&home.matches(":hover"))return;lg.classList.add("spin");turned+=2;lean(0);setTimeout(function(){lg.classList.remove("spin")},1900)},33000);
   bar.addEventListener("pointermove",function(e){if(still||e.pointerType=="touch"||home.contains(e.target))return;var b=lg.getBoundingClientRect();lean(Math.max(-1,Math.min(1,(e.clientX-b.left-b.width/2)/500))*34)});bar.addEventListener("pointerleave",function(){lean(0)});
   /* the ribbon weaves across as you read down */
   var prog=function(){var d=HTML,q=d.scrollTop/Math.max(1,d.scrollHeight-window.innerHeight);rc.style.transform="translateX("+(-100+Math.min(1,q)*100).toFixed(2)+"%)"},rw=0;
