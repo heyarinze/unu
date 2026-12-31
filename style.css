@@ -951,8 +951,8 @@ footer,:root:not(.dk) footer{--ground:#1c1631;--ink:#f8f1e6;--soft:#c8bfd9;--lin
 @media(min-width:721px) and (max-width:1023px){.fby{grid-row:2;grid-column:1/-1;max-width:none}}
 @media(max-width:720px){.fby{max-width:none;font-size:min(calc((100vw - 32px)*.0293),12px);line-height:1.6;letter-spacing:-.025em}}
 .intro .wfilm{margin-top:14px;min-height:44px;padding:0 18px 0 14px;gap:8px;font-size:15px}.wfilm svg{width:18px;height:18px}.wfilm span{font-weight:500;opacity:.75}
-.filmp video{display:block;width:100%;max-width:min(100%,calc(78vh*16/9));height:auto;aspect-ratio:16/9;margin:20px 0;border-radius:16px;background:var(--ink)}.filmp .small{margin:-8px 0 18px}
-@media(max-width:720px){.intro .wfilm{margin-top:10px;font-size:14px}.filmp video{border-radius:12px;margin:14px 0}}
+.filmp video{display:block;width:100%;max-width:min(100%,calc(78vh*16/9));height:auto;aspect-ratio:16/9;margin:20px 0 34px;border-radius:16px;background:var(--ink);box-shadow:var(--lift)}.filmp .small{margin:-8px 0 18px}
+@media(max-width:720px){.intro .wfilm{margin-top:10px;font-size:14px}.filmp video{border-radius:12px;margin:14px 0 28px}}
 /* confidence: a quiet key, not a headline */
 section.block.conf{padding-top:36px}.conf>h2{font-size:24px;margin-bottom:6px}main .conf .read{max-width:none;font-size:14.5px;line-height:1.5}
 .conf .seams{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;margin-top:14px}.conf .seams b{font-size:14.5px;margin:4px 0 2px}.conf .seams p{font-size:13.5px;line-height:1.45}.conf .meter i{width:13px;height:9px}
