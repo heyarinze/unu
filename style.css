@@ -713,8 +713,12 @@ html{scroll-padding-top:88px}
 .lg{display:flex;perspective:420px;height:30px}.lg>.logo{width:90px}.lg span{position:relative;width:30px;height:30px;transform-style:preserve-3d;transform:rotateY(var(--y,0deg));transition:transform .9s cubic-bezier(.3,1.35,.45,1);transition-delay:calc(var(--n)*90ms)}.lg span svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .la .fr{fill:#f7c62f}.la .sd{fill:#a87f0c}.lb .fr{fill:#1c1631}.lb .sd{fill:#4a3f74}.lc .fr{fill:#c9301c}.lc .sd{fill:#7c190c}.dk .lb .fr{fill:#f3f0fb}.dk .lb .sd{fill:#958cb3}
 .bar nav a,.bar nav a:hover{min-height:68px;gap:0;padding:0 8px!important;font-size:13px;will-change:auto}
-.ic{width:46px;height:46px;overflow:hidden;flex:none;transition:transform .25s ease-out}.ic i{display:block;width:1104px;height:276px;background:url(img/nav-wood.webp?v=4) 0 0/1104px 276px;transform:translate(calc(var(--f,0)*-46px),calc(var(--r)*-46px))}
-.dk .ic{filter:brightness(1.22)}
+.ic{display:grid;place-items:center;width:46px;height:44px;flex:none;transition:transform .25s ease-out}.ic svg{width:34px;height:34px}
+.ic .f{fill:currentColor}.ic .s{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.ic .c{fill:var(--ground)}.ic .k{fill:none;stroke:var(--ground);stroke-linecap:round;stroke-linejoin:round}
+/* 3D: the front face takes the label's colour, the layers behind it make the edge */
+.ic{perspective:260px;--t:.72px;--ed:#f7c62f}.i3{position:relative;width:34px;height:34px;transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(-28deg)}.i3 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateZ(calc(var(--z)*var(--t)))}.i3 .sd{color:var(--ed)}.i3 mask *,.i3 mask .c{fill:#000}.i3 mask>path:first-child{fill:#fff}.i3 mask .k{fill:none;stroke:#000}
+/* edges come from the logo: its gold, and for the page you're on, the shaded side of its red (gold in the dark) */
+.bar nav a[aria-current] .ic{--ed:#7c190c}.dk .bar nav a[aria-current] .ic{--ed:#a87f0c}
 .bar nav a:focus-visible .ic{transform:translateY(-2px) scale(1.06)}@media(hover:hover){.bar nav a:hover .ic{transform:translateY(-2px) scale(1.06)}}.bar nav a:active .ic{transform:scale(.94)}
 .bar nav a[aria-current]{box-shadow:inset 0 -4px 0 currentColor}
 .rb{position:absolute;left:0;right:0;bottom:-7px;height:7px;overflow:hidden;background:var(--line)}.rb canvas{position:absolute;left:0;top:0;width:100%;height:7px;transform:translateX(-100%)}
@@ -726,7 +730,7 @@ html{scroll-padding-top:88px}
 @media(min-width:821px){.bk{top:12px;height:44px;margin:-56px 0 12px calc(clamp(12px,3vw,32px) + 109px + var(--sw) + 12px)}}
 @media(max-width:720px){.bar .home{gap:4px}.lg{height:28px}.lg>.logo{width:84px}.lg span{width:28px;height:28px}.lgt{width:84px;height:13px}}
 @media(max-width:720px){.bar{flex-wrap:wrap;height:96px;top:0;padding:0 8px;align-content:flex-start}.bar .home{height:50px;padding-left:4px}.bar nav{width:100%;flex:none;margin:0;height:46px;justify-content:space-between}.bar nav a,.bar nav a:hover{flex:1;min-width:0;min-height:46px;gap:2px;padding:0 1px!important;font-size:clamp(9.5px,2.6vw,11px)}
- .ic{width:28px;height:28px}.ic i{width:672px;height:168px;background-size:672px 168px;transform:translate(calc(var(--f,0)*-28px),calc(var(--r)*-28px))}.bar nav a[aria-current]{box-shadow:inset 0 -3px 0 currentColor}html{scroll-padding-top:112px}
+ .ic{width:28px;height:28px}.i3{width:25px;height:25px}.ic{--t:.55px}.bar nav a[aria-current]{box-shadow:inset 0 -3px 0 currentColor}html{scroll-padding-top:112px}
  .search{position:sticky;left:0;top:5px;z-index:6;margin:-91px 0 51px 113px;padding:0 12px 0 0;height:40px}.search input,.dm{height:40px}.dm{top:auto;width:44px}.has-bk .look{top:auto}.filters{top:102px}.fpanel{max-height:calc(100vh - 176px);max-height:calc(100dvh - 176px)}}
 @media(max-height:480px){.filters{position:relative;top:0}}
 /* home: cloth */
@@ -770,9 +774,8 @@ html{scroll-padding-top:88px}
 .ties>li,.tc,.fams>li,.fams a,.pc{border-radius:26px}.tc,.pc{overflow:hidden}.tc .im,.pc .im{border-radius:26px 26px 0 0}
 .ties .shr{border-radius:50%}.fams .go2{border-radius:8px}
 /* header lettering: one style for the labels and the word under the logo, in the icons' walnut */
-.bar{--wood:#54290f}.dk .bar{--wood:#ecc594}
 .lgt{color:#1c1631}.dk .lgt{color:#f3f0fb}.lgt text{font:700 86px/1 var(--disp);font-stretch:112%}
-.bar nav a .nl{font-family:var(--disp);font-weight:700;font-stretch:106%;font-size:11px;line-height:1.2;letter-spacing:.045em;text-transform:uppercase;color:var(--wood)}
+.bar nav a .nl{font-family:var(--disp);font-weight:700;font-stretch:106%;font-size:11px;line-height:1.2;letter-spacing:.045em;text-transform:uppercase;color:inherit}
 .bar nav a[aria-current] .nl{font-weight:700;color:inherit}
 @media(max-width:1180px){.bar nav a .nl{font-size:10.5px;font-stretch:100%}}
 @media(max-width:720px){.bar nav a,.bar nav a:hover{flex:1 1 auto}.bar nav a .nl{font-size:clamp(9px,2.75vw,12px);font-stretch:100%;letter-spacing:.025em}}
