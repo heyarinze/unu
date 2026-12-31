@@ -1,7 +1,7 @@
 // The voice agent's calls to Aethex. The key stays here on the server: set AETHEX_API_KEY in Vercel.
 // Switch the voice agent off by setting GUIDE_OFF to 1 (then redeploy). GUIDE_DAILY changes how many tours a day the whole site gets.
 import { createHmac, timingSafeEqual } from "node:crypto";
-const API = "https://api.aethexai.com/api/v1", AGENT = process.env.GUIDE_AGENT || "63bd0a66-64ac-4746-a523-5beb9c7f15a5", VOICE = "3aa25417-2c1c-5531-809e-f6d0a0b0e5cc";
+const API = "https://api.aethexai.com/api/v1", AGENT = process.env.GUIDE_AGENT || "63bd0a66-64ac-4746-a523-5beb9c7f15a5", VOICE = "52f5a931-0eac-5a77-94e7-aa3053e99739";
 const DAILY = +(process.env.GUIDE_DAILY || 40), MINUTES = 7, SPEECH = 12000, spoken = new Map();
 const key = () => (process.env.AETHEX_API_KEY || "").trim(), on = () => !!key() && process.env.GUIDE_OFF != "1";
 const call = (method, path, body) => fetch(API + path, { method, headers: { "X-API-Key": key(), "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(20000) });
