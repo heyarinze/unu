@@ -26,7 +26,7 @@ To put it online, serve this folder from any static host, such as GitHub Pages (
 | `img/nav-wood.webp` | The carved-wood menu icons: 24 frames each, one row per icon |
 | `img/` | Pictures for the pieces, the game board, the broom and the logo sketch |
 | `audio/` | Recordings for 306 of the cards, in AI voices from ElevenLabs |
-| `fonts/` | Mona Sans. Noto Sans loads from Google Fonts |
+| `fonts/` | Mona Sans. Inter, the body font, loads from Google Fonts |
 
 ## Credits
 

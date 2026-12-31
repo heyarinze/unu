@@ -4,15 +4,16 @@
 @font-face{font-family:Mona;src:url(fonts/mona-vietnamese.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+1EA2-1EA3,U+1EAE-1EB7,U+1EBA-1EBD,U+1EC8-1ECB,U+1ECE-1ECF,U+1EDA-1EF1}
 @font-face{font-family:Mona;src:url(fonts/mona-extra.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+2190,U+2192,U+30A-30C,U+307}
 :root{--ground:#f6f5fa;--ink:#1c1631;--soft:#5b5570;--line:#d5d1e2;--patch:#ffffff;--c1:#2b3a9b;--c2:#bccbff;--c3:#f0563a;--on:#fff;--link:#2b3a9b;
---disp:Mona,"Noto Sans","Arial Black","Helvetica Neue",Arial,sans-serif;--body:"Noto Sans","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+--disp:Mona,Inter,"Arial Black","Helvetica Neue",Arial,sans-serif;--body:Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 
 :root.dk{--ground:#15121f;--ink:#f3f0fb;--soft:#b4adc9;--line:#3a3450;--patch:#211c30;--link:#aebcff;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--body);overflow-wrap:break-word}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--body);letter-spacing:-.018em;overflow-wrap:break-word}
 a{color:var(--link);text-underline-offset:.18em}
 img,svg{display:block;max-width:100%}
 h1,h2,h3{font-family:var(--disp);line-height:1.08;margin:0;text-wrap:balance}
+button,input,select,textarea{letter-spacing:inherit}
 h1{font-weight:800;font-stretch:125%;font-size:clamp(32px,6.4vw,52px);letter-spacing:-.015em}
 h2{font-weight:800;font-stretch:114%;font-size:clamp(23px,3.6vw,30px)}
 h3{font-weight:750;font-size:19px;line-height:1.25}
