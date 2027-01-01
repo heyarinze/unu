@@ -661,7 +661,7 @@ a.fc{box-shadow:0 10px 36px -6px rgba(20,12,45,.15)}
 .bar nav a{flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:0 9px!important;font-size:12.5px;line-height:1.15;transform-origin:50% 12px;will-change:transform}
 .bar nav a:hover{text-decoration:none}.ni{width:21px;height:21px;flex:none}.nl{white-space:nowrap}
 .bar nav a[aria-current]{color:#a82312}.dk .bar nav a[aria-current]{color:#f7c62f}.bar nav a[aria-current] .ng{transform:scale(1.14);transform-origin:50% 62%}.bar nav a[aria-current] .nl{font-weight:800}@media(max-width:560px){.bar nav a[aria-current] .ng{transform:scale(1.08)}}
-.bar nav{overflow:visible}.bar .give{flex-direction:row!important;min-height:34px!important}
+.bar nav{overflow:visible}.bar .give{flex-direction:row!important;min-height:34px!important}.bar nav a.give[aria-current]{color:var(--ground)}
 @media (max-width:520px){.bar nav{flex:1;justify-content:space-between;margin-left:8px}.bar nav a{font-size:clamp(10.5px,2.95vw,12.5px);padding:0 3px!important}}
 /* headphones on cards */
 .hp,.hpx{position:absolute;top:8px;left:8px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#1c1631;color:#fff;box-shadow:0 0 0 2px #fff}
@@ -1105,3 +1105,9 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 /* how many people are in the gallery now */
 .fbs .hn{display:inline-flex;align-items:center;font-weight:650;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}.fbs .hn[hidden]{display:none}.hn i{width:7px;height:7px;border-radius:50%;background:#3ecf8e;margin:0 11px 0 4px;animation:hn 2.4s ease-out infinite}@keyframes hn{from{box-shadow:0 0 0 0 #3ecf8e80}70%,to{box-shadow:0 0 0 8px #3ecf8e00}}
 .calm .hn i,.still .hn i{animation:none}@media(prefers-reduced-motion:reduce){.hn i{animation:none}}
+/* contribute: in the bar where there is room, beside the film button where there isn't */
+.wgive{display:none!important}
+@media(max-width:1060px){.bar nav a.give{display:none!important}html.can-give .wgive{display:inline-flex!important;vertical-align:top;margin:14px 0 0 10px;min-height:44px;padding:0 18px;font-size:15px}}
+@media(max-width:720px){html.can-give .wgive{margin-top:0;font-size:14px}}
+.btn.hgive{background:#c9301c;color:#fff;margin:2px 0 22px;padding:0 20px 0 16px;gap:8px;border-radius:12px}.hgive svg{width:17px;height:17px;flex:none}.addk{border-radius:10px}@media(hover:hover){.btn.hgive:hover{background:#a82312}}
+.addk{display:inline-flex;align-items:center;gap:7px;min-height:36px;margin:4px 0 12px;padding:0 13px 0 10px;border:2px solid var(--ink);color:var(--ink);font-weight:650;font-size:14px;line-height:1.2;text-decoration:none}.cl .addk{margin-left:25px}.row .addk{margin:10px 0 6px}.addk svg{width:14px;height:14px;flex:none;color:#c9301c}.dk .addk svg{color:#f7c62f}@media(hover:hover){.addk:hover{background:var(--ink);color:var(--ground)}.addk:hover svg{color:#f7c62f}.dk .addk:hover svg{color:#c9301c}}

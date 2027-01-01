@@ -18,7 +18,7 @@ To put it online, serve this folder from any static host, such as GitHub Pages (
 
 | Path | What it holds |
 | --- | --- |
-| `data/museum.json` | All the content: cards, pieces, family trees, sources, picture credits, About and For Historians |
+| `data/museum.json` | All the content: cards, pieces, family trees, sources, picture credits, About and Research |
 | `data/contact.json` | Where contributions go. Add an address in `to` or a form link in `form`, and the Contribute page appears |
 | `trees.js` | Draws and grows the family trees |
 | `app.js`, `style.css` | The site itself, including the moving cloth, the thread map, the Culture Wall and the oware game |
