@@ -548,7 +548,7 @@ FW.onclick=function(){var to=ahead.pop();if(!to)return;trail.push(to);fwd=false;
 
 /* ---- weave: two cloths, and what falls out ---- */
 var WV={a:"AO",b:"BR",on:false,run:0},WL=null;
-function weaveLands(){if(WL)return WL;WL=[];FREG.forEach(function(g){g[1].split(" ").forEach(function(c){if(WIDE.indexOf(c)<0&&inLand(c).some(function(t){return spots(t).length>1}))WL.push(c)})});return WL}
+function weaveLands(){if(WL)return WL;WL=[];FREG.forEach(function(g){g[1].split(" ").forEach(function(c){if(WIDE.indexOf(c)<0&&inLand(c).some(function(t){return spots(t).some(function(q){return q!=c&&WIDE.indexOf(q)<0})}))WL.push(c)})});return WL}
 /* in common: a source links the two places, directly or through others. possible: both places have it and no source links them yet */
 function bothHave(a,b){return inLand(a).filter(function(t){return t.places.some(function(q){return q.c==b})})}
 function common(a,b){return bothHave(a,b).filter(function(t){return way(t,a,b)})}
@@ -660,7 +660,7 @@ function cit(q){if(!q.j&&!q.a)return'<a href="'+http(q.u)+'" target="_blank" rel
 function paps(t){var P=t.pap||[],B=srcAll(t).filter(function(q){return t.ev&&!q.b}),J={};
  if(t.ev&&!t.src){t.joins.forEach(function(j){byId[j.p].src.forEach(function(s){if(j.src.indexOf(s.k)>-1)J[s.u]=1})});t.pics.concat(L0(t)).forEach(function(i){if(byId[i])byId[i].src.forEach(function(s){if(s.u&&!J[s.u]){J[s.u]=1;B.push({t:s.t+(s.a&&s.t.indexOf(s.a)<0?", "+s.a.replace(/^Wikipedia contributors.*/,"Wikipedia"):""),u:s.u})}})})}
  B=B.filter(function(q){return!P.some(function(p){return p.u==q.u||plain(q.t).indexOf(plain(p.t))==0})});
- var li=function(q){return"<li>"+cit(q)+"</li>"};return B.length||P.length?'<section class="srcs cites further"><h2>Further Reading</h2><p class="small">'+(P.length?"On the same subject. We matched most of the papers by title and summary, so they aren't proof of what's on this page.":"On the same subject. We haven't matched these to a claim on this page.")+"</p><ul>"+P.filter(function(q){return!q.w}).concat(P.filter(function(q){return q.w})).map(li).join("")+B.map(function(q){return'<li><a href="'+http(q.u)+'" target="_blank" rel="noopener">'+its(q.t)+"</a></li>"}).join("")+"</ul></section>":""}
+ var li=function(q){return"<li>"+cit(q)+"</li>"},A=P.filter(function(q){return!q.w}).concat(P.filter(function(q){return q.w})).map(li).concat(B.map(function(q){return'<li><a href="'+http(q.u)+'" target="_blank" rel="noopener">'+its(q.t)+"</a></li>"})),cut=A.length>4?3:A.length;return A.length?'<section class="srcs cites further"><h2>Further Reading</h2><ul>'+A.slice(0,cut).join("")+"</ul>"+(A.length>cut?"<details><summary>"+(A.length-cut)+" more</summary><ul>"+A.slice(cut).join("")+"</ul></details>":"")+"</section>":""}
 function bibKey(q){var a=(q.a||"").replace(/\([^)]*\)/g,"").split(/[,;]| and | et al/)[0].trim().split(" ");return plain(a[a.length-1]||q.t).replace(/^[^a-z]+/,"")||"z"}
 /* every paper, in a panel that scrolls on its own, so the page stays where it is */
 var BIB=null;
