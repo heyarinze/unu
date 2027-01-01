@@ -1169,3 +1169,6 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 #play>.wrap:not(.ludi):has(#oware){display:flex;flex-direction:column}#play>.wrap[hidden]{display:none!important}
 #oware{order:1;margin-top:10px}.game #osay{order:2}#osay~*{order:5}#play>.wrap:not(.ludi)>.rls{order:3;display:flex;gap:10px;margin:6px -22px 14px;padding:2px 22px 4px;max-width:none;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}#play>.wrap:not(.ludi)>.rls::-webkit-scrollbar{display:none}
 #play>.wrap:not(.ludi)>.rls .rl{flex:0 0 172px;scroll-snap-align:start}#play>.wrap:not(.ludi) .rc{height:12px}#play>.wrap:not(.ludi) .rt{padding:9px 12px 11px}#orule{order:4;margin:0 0 18px}}
+
+/* the film: try again, drawn like the link beside it */
+.fbad button{font:inherit;color:var(--link,inherit);background:none;border:0;padding:8px 0;margin:-8px 0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
