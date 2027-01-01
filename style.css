@@ -1099,3 +1099,6 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 .fbs .mot{position:relative;overflow:visible;min-height:26px;font-size:11px;border-width:1px}.fbs .mot::after{content:"";position:absolute;inset:-9px -6px}
 .fbs .mi{width:24px}.fbs .mi svg{width:10px;height:10px}.fbs .mt{padding:0 8px}.fbs .mw{width:20px;border-left-width:1px}.fbs .mw i{background-size:39px 26px;inset:0 -39px 0 0;animation-name:mws}@keyframes mws{to{transform:translateX(-39px)}}.calm .fbs .mw i{animation-name:mws!important}
 .wtools .mot{min-height:46px;border-width:2px}@media(max-width:700px){.wtools .mot{flex:0 0 auto}.wtools select{min-width:0}}
+/* wide screens: a quiet pause or play beside dark mode, so nobody has to scroll to the footer to stop the motion */
+.dm.hm{display:none}.hm svg{width:17px;height:17px}.hm .ply,.calm .hm .pa{display:none}.calm .hm .ply{display:block}
+@media(min-width:1100px){.dm.hm{display:grid;right:calc(clamp(12px,3vw,32px) + 34px)}.bar{padding-right:calc(clamp(12px,3vw,32px) + 82px)}:root{--sw:min(440px,calc(100vw - 922px))}}

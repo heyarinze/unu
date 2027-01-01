@@ -508,7 +508,10 @@ function sayBtn(t){return t.voice?'<div class="hear"><button type="button" class
 
 /* ---- back and forward: to the pages you were just on, at the place you left them ---- */
 var trail=[],ahead=[],NB=document.createElement("div"),FW=document.createElement("button"),BK=document.createElement("button");BK.type="button";BK.className="bk";BK.title="Back";BK.hidden=true;BK.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="3.5"/></svg><span>Back</span>';FW.type="button";FW.className="bk fwb";FW.title="Forward";FW.hidden=true;FW.innerHTML='<span>Forward</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 3l9 9-9 9" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>';NB.className="navpair";NB.appendChild(BK);NB.appendChild(FW);main.parentNode.insertBefore(NB,main);
-function step(h,clicked,from){navOn();var n=trail.length;if(trail[n-1]==h){}else if(n>1&&trail[n-2]==h&&(!clicked||from=="find")){var was=trail.pop();if(clicked)ahead=[];else ahead.push(was)}else{trail.push(h);if(!clicked&&ahead[ahead.length-1]==h)ahead.pop();else ahead=[]}if(trail.length>200)trail.shift();BK.hidden=now=="home";FW.hidden=!ahead.length;document.documentElement.classList.toggle("has-bk",!BK.hidden||!FW.hidden)}
+/* visits, counted without cookies by Vercel. Each page is sent by its own name, because every page here shares one address. Only on the live site */
+var VISIT=/(^|\.)unugallery\.com$/.test(location.hostname);if(VISIT){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};(function(){var v=document.createElement("script");v.defer=true;v.src="/_vercel/insights/script.js";v.setAttribute("data-disable-auto-track","1");document.head.appendChild(v)})()}
+function visit(h){if(!VISIT||visit.was==h)return;visit.was=h;var p=h=="home"?"/":"/"+h;window.va("pageview",{route:p,path:p})}
+function step(h,clicked,from){visit(h);navOn();var n=trail.length;if(trail[n-1]==h){}else if(n>1&&trail[n-2]==h&&(!clicked||from=="find")){var was=trail.pop();if(clicked)ahead=[];else ahead.push(was)}else{trail.push(h);if(!clicked&&ahead[ahead.length-1]==h)ahead.pop();else ahead=[]}if(trail.length>200)trail.shift();BK.hidden=now=="home";FW.hidden=!ahead.length;document.documentElement.classList.toggle("has-bk",!BK.hidden||!FW.hidden)}
 BK.onclick=function(){var was=trail.pop(),to=trail[trail.length-1]||"home";if(was)ahead.push(was);if(!trail.length)trail.push(to);fwd=false;location.replace("#"+to)};
 FW.onclick=function(){var to=ahead.pop();if(!to)return;trail.push(to);fwd=false;location.replace("#"+to)};
 
@@ -713,9 +716,10 @@ function veil(rooms,mid){if(still||!P||busy){if(!busy)mid();return}busy=true;var
   if(q<1)requestAnimationFrame(step);else end()})}
 
 /* the pause button. The choice is kept in the visitor's browser */
+function motionName(b){var n=still?"Play motion":"Pause motion",t=b.querySelector(".mt");if(t)t.textContent=n;else{b.title=n;b.setAttribute("aria-label",n)}}[].forEach.call(document.querySelectorAll(".hm"),motionName);
 function motionBtn(){return'<button type="button" class="mot" data-motion><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="pa" d="M5 4H10V20H5ZM14 4H19V20H14Z"/><path class="ply" d="M6 3L21 12L6 21Z"/></svg></span><span class="mt">'+(still?"Play motion":"Pause motion")+'</span><span class="mw" aria-hidden="true"><i></i></span></button>'}
 document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest.bind(e.target);if(!c)return;
- if(c("[data-motion]")){still=!still;try{localStorage.setItem("unu-motion",still?"off":"on")}catch(z){}HTML.classList.toggle("calm",still);[].forEach.call(document.querySelectorAll("[data-motion]"),function(b){b.querySelector(".mt").textContent=still?"Play motion":"Pause motion"});wake()}
+ if(c("[data-motion]")){still=!still;try{localStorage.setItem("unu-motion",still?"off":"on")}catch(z){}HTML.classList.toggle("calm",still);[].forEach.call(document.querySelectorAll("[data-motion]"),motionName);wake()}
  else if(c("[data-knot]"))document.getElementById("knot").scrollIntoView({behavior:still?"auto":"smooth",block:"center"})});
 
 /* header */
