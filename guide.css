@@ -35,3 +35,5 @@
 /* keeps its shape over the navy footer; the outline matches the page everywhere else */
 .tg-go{border:2px solid var(--ground)!important}
 @media(max-width:1400px){footer>.wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
+/* the button wears the logo's own U: the yellow one on navy, the red one on the pale button in dark mode */
+.dk #tg .tg-go svg path{fill:#c9301c}

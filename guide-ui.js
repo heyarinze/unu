@@ -1,7 +1,7 @@
 /* What the visitor sees. TG.set({s:"off|ask|wait|listen|speak|over", you, say, muted}); TG.level(0..1) moves the cloth. */
 window.TG=(function(){var ready=false;
 var MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>',
- U='<svg viewBox="0 0 60 56" aria-hidden="true"><path fill="#f7c62f" d="M0 0H30V56H0z"/><path fill="#c9301c" d="M30 0H60V56H30z"/><path fill="#1c1631" d="M12 9h10v17a8 8 0 0 0 16 0V9h10v18a18 18 0 0 1-36 0z"/></svg>',
+ U='<svg viewBox="0 0 160 160" aria-hidden="true"><path fill="#f7c62f" d="M0 0H30V60a50 50 0 0 0 100 0V0H160V160H0Z"/></svg>',
  S={wait:["Connecting","#f7c62f"],listen:["Listening","#0f8a5a"],speak:["Speaking","#c9301c"],play:["Playing","#e0a800"]},
  el=document.createElement("div"),st={s:"off",you:"",say:"",muted:false},cb={},lv=0,cur=0,raf=0,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 el.id="tg";document.body.appendChild(el);
