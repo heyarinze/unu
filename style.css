@@ -1162,3 +1162,6 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 .further h2{font-size:16px}.further li,.further summary{font-size:13px;line-height:1.5;padding:4px 0}.further li .small,.further li span{font-size:inherit}@media(max-width:820px){.further h2{font-size:15px}.further li,.further summary{font-size:12.5px}.further summary{padding:9px 0}}
 .say .ph{color:#c9301c;opacity:1}:root.dk .say .ph{color:#f0563a}
 .askp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:16px 0 20px}.askp .btn.hgive{margin:0}.askp span{font-size:15px;color:var(--soft)}
+.hn .eye{width:25px;height:16px;margin-right:8px;overflow:visible}.hn b{font-weight:650}.hn .eye g{transform-origin:16px 10px;animation:eye 6.500s linear infinite}@keyframes eye{0%,36%,38.800%,41.200%,44%,to{transform:none}37.400%,42.600%{transform:scaleY(.06)}}.calm .hn .eye g,.still .hn .eye g{animation:none}@media(prefers-reduced-motion:reduce){.hn .eye g{animation:none}}
+/* phones: as much room above the logo as between it and the menu */
+@media(max-width:720px){.bar{height:138px;padding-top:16px}.search{top:21px}.filters{top:144px}html{scroll-padding-top:142px}.fpanel{max-height:calc(100vh - 218px);max-height:calc(100dvh - 218px)}.away .bar,.away .search{top:-150px}}@media(max-width:720px) and (max-height:480px){.filters{top:0}}

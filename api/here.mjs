@@ -1,4 +1,4 @@
-// How many people are in the gallery now. Each open tab says hello with a random number every 45 seconds, and is forgotten 100 seconds after the last one.
+// How many people are in the gallery now. Each open tab says hello with a random number every 45 seconds, and is forgotten when it closes, or 100 seconds after the last one.
 // Nothing about the visitor is kept: no name, address, page or cookie. The database address is VISITORS_REDIS_URL, set by Vercel.
 import net from "node:net";
 import tls from "node:tls";
@@ -28,6 +28,7 @@ export default async function handler(req, res) {
     if (req.method != "POST" || !from || from != (req.headers["x-forwarded-host"] || req.headers.host)) return json(res, 403, { error: "Not allowed" });
     if (!process.env.VISITORS_REDIS_URL) return json(res, 503, { error: "off" });
     const id = new URL(req.url, "http://x").searchParams.get("t") || ""; if (!/^[a-z0-9]{12}$/.test(id)) return json(res, 400, { error: "Bad request" });
+    if (new URL(req.url, "http://x").searchParams.get("bye")) { await ask([["ZREM", KEY, id]]); return json(res, 200, {}) }
     const now = Date.now(), r = await ask([["ZREMRANGEBYSCORE", KEY, 0, now - STAY], ["ZADD", KEY, now, id], ["ZREMRANGEBYRANK", KEY, 0, -MAX - 1], ["PEXPIRE", KEY, STAY], ["ZCARD", KEY]]);
     return json(res, 200, { here: r[4] });
   } catch (e) { console.error("here", e.code || e.message); return json(res, 502, { error: "unavailable" }) }
