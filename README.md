@@ -25,7 +25,7 @@ To put it online, serve this folder from any static host, such as GitHub Pages (
 | `img/cards/` | Card pictures, named by card id |
 | `img/wall/` | Smaller copies of the same pictures, for the Culture Wall. When you add or change a card picture, add a 480px-wide copy here too |
 | `img/` | Pictures for the pieces, the game board, the broom and the logo sketch |
-| `audio/` | Recordings for 391 of the cards, in AI voices from ElevenLabs |
+| `audio/` | Recordings for 663 of the artifacts, in AI voices from ElevenLabs |
 | `fonts/` | Mona Sans. Inter, the body font, loads from Google Fonts |
 
 ## Credits
