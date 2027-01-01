@@ -1139,3 +1139,6 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 /* the footer menu keeps to one straight line; on phones it's an even grid */
 @media(min-width:561px){.fnv{display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:clamp(12px,2.6vw,36px)}.fnv a,.fnv a:first-child{white-space:nowrap;font-size:clamp(12.5px,1.75vw,15px)}}
 @media(min-width:561px) and (max-width:820px){.fgr{grid-template-columns:minmax(0,1fr)}.fgr>*{grid-column:1!important;grid-row:auto!important}.fnv{order:1;justify-content:flex-start}.fbr{order:0}.fbw{order:2}}
+/* the crown in the logo */
+#logo .fin{display:inline-block;width:min(230px,46%);margin-right:min(44px,6%);vertical-align:top}#logo .fin svg{width:100%}#logo .fin+.fin{margin-right:0}.ab section .crw{grid-column:2;margin-top:22px}@media (max-width:600px){.ab section .crw{grid-column:auto}}
+#logo .crn svg{overflow:visible}
