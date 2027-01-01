@@ -1142,3 +1142,5 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 .page .secl:hover b,.page .sec>summary:hover h2,.cl>summary:hover h3,.tiehead .cx a:hover,.join a.to:hover b,.also a:hover b{color:var(--link)}
 .trail a:hover,.fnv a:hover{opacity:.72}}
 .ctry a{border-radius:8px;margin:0 -8px;padding-left:8px;padding-right:8px}
+/* the highlight eases in, so passing over a name on the way to another doesn't flash */
+.opt,.og h3 button,.fb,.ctry summary,.ctry a,.usa a,.bl button,.nextp a{transition:background-color .22s ease-in}
