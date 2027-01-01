@@ -1080,3 +1080,5 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 @media(max-width:350px){.ties{gap:12px}.tc .tx{padding-left:10px;padding-right:8px}.tc .meter i{width:7px;height:8px}.tc .sure,.tc .sure b{font-size:11px}.tc .sr{gap:3px 5px}}
 /* ten friends now: on phones the credits hold a readable size and wrap evenly */
 @media(max-width:720px){.fby{font-size:10px;line-height:1.6;letter-spacing:-.015em;text-wrap:pretty}}
+/* the footer's small print */
+.fdis{margin-top:8px;opacity:.72}@media(min-width:721px){.fby{font-size:10px;line-height:1.65;letter-spacing:0;text-wrap:balance}}
