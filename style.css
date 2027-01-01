@@ -1124,3 +1124,23 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 #bo{position:relative;height:min(460px,56vh);overflow-y:auto;overscroll-behavior:contain;padding:0 18px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}#bo:focus-visible{outline-offset:-4px}
 .bib #bo ol{margin:0;max-width:none}.secb #bo li{margin:0;padding:18px 0}.bib #bo ol>li:first-child{border-top:0}#bo li[data-l]::before{content:attr(data-l);display:block;margin-bottom:8px;font:800 20px/1.1 var(--disp);font-stretch:120%}
 @media(max-width:520px){.bt{padding:14px 14px 10px}#bo{padding:0 14px}.bl button{flex-basis:36px;height:38px}}
+
+/* the top of the home page: a black stage, like the game's, day or night. The bar joins it until you scroll past */
+.tophalf,.mk .bar,.mk .search,.mk .dm{--ground:#100d18;--ink:#f8f1e6;--soft:#bdb5cb;--line:#4a4360;--patch:#221c33}
+.tophalf{background:var(--ground);color:var(--ink);padding-bottom:6px;margin-bottom:-14px}
+
+.mk .bar{background:#100d18;color:#f8f1e6}.mk .bar .rb{background:#2c2540}.mk .dm{color:#f8f1e6}
+.mk .search input{background:#f8f1e6;color:#1c1631;border-color:#f8f1e6}.mk .search input::placeholder{color:#55493c}
+.mk .lb .fr{fill:#f3f0fb}.mk .lb .sd{fill:#958cb3}.mk .lgt{color:#f3f0fb}
+.tophalf .heart path{fill:var(--ink);stroke:var(--ink)}
+.tophalf .car a.fc{--patch:#f8f1e6;--ink:#1c1631}
+.tophalf .fc::after{opacity:calc(var(--dim)*.68)}
+@media(max-width:820px){.tophalf{margin-bottom:-12px}}
+.mk main:has(>.wait){background:#100d18;color:#f8f1e6;min-height:640px}
+/* the menu icons lie flat, and stand up when you point at one or are on its page */
+.i3,.i3 svg,.i3 .sd{transition:transform .3s cubic-bezier(.2,.8,.2,1),color .2s}
+.bar nav a:not([aria-current]):not(:focus-visible) .i3{transform:none}.bar nav a:not([aria-current]):not(:focus-visible) .i3 svg{transform:none}.bar nav a:not([aria-current]):not(:focus-visible) .i3 .sd{color:transparent}
+@media(hover:hover){.bar nav a:not([aria-current]):hover .i3{transform:rotateX(-12deg) rotateY(-28deg)}.bar nav a:not([aria-current]):hover .i3 svg{transform:translateZ(calc(var(--z)*var(--t)))}.bar nav a:not([aria-current]):hover .i3 .sd{color:var(--ed)}}
+.calm .i3,.calm .i3 svg,.calm .i3 .sd{transition:none}
+@media(prefers-reduced-motion:reduce){.i3,.i3 svg,.i3 .sd{transition:none}}
+.page #use-ai>summary h2{color:#c9301c}.dk .page #use-ai>summary h2{color:#ef5a43}
