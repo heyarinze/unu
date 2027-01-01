@@ -1,6 +1,6 @@
 # UNU: A Gallery of Shared Black Heritage
 
-In Igbo, *unu* /oo-noo/ means "all of you". In Jamaican Patois it's *unuh*. UNU is a digital gallery by [Arinze Obiezue](https://www.heyarinze.com/) of what different Black cultures around the world have in common.
+In Igbo, *unu* /oo-noo/ means "all of you". In Jamaican Patois it's *unuh*. UNU is a digital gallery by [Arinze Obiezue](https://www.heyarinze.com/) of what we've found so far that different Black cultures around the world have in common.
 
 It's a plain static site, with no build step and nothing to install.
 
