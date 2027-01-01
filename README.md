@@ -26,6 +26,7 @@ To put it online, serve this folder from any static host, such as GitHub Pages (
 | `img/wall/` | Smaller copies of the same pictures, for the Culture Wall. When you add or change a card picture, add a 480px-wide copy here too |
 | `img/` | Pictures for the pieces, the game board, the broom and the logo sketch |
 | `audio/` | Recordings for 663 of the artifacts, in AI voices from ElevenLabs |
+| `sfx/` | The games' sounds: dice for Ludi, and seeds on wood for Oware |
 | `fonts/` | Mona Sans. Inter, the body font, loads from Google Fonts |
 
 ## Credits
