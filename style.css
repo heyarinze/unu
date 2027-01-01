@@ -978,14 +978,14 @@ section.block.conf{padding-top:36px}.conf>h2{font-size:24px;margin-bottom:6px}ma
 [data-room=game]>.roomhead{background:none;color:var(--ink)}
 .game .small{color:var(--ink)}
 #play #oby{color:var(--ink)!important}
-/* the game sits on a black stage, day or night */
-.game{--ground:#100d18;--ink:#f8f1e6;--soft:#bdb5cb;--line:#4a4360;background:var(--ground);color:var(--ink);padding:44px 0 40px}
+/* the game sits on the page's own ground: sand by day, dark by night */
+.game{background:var(--ground);color:var(--ink);padding:44px 0 40px}
 [data-room=game]>.roomhead{padding-bottom:0}
 .game .chip{color:var(--ink);border-color:var(--line)}.game .chip[aria-pressed=true]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
 @media(hover:hover){.game .chip:hover{background:var(--ink);color:var(--ground);border-color:var(--ink)}}
-.game :focus-visible{outline-color:#f7c62f}
+.dk .game :focus-visible{outline-color:#f7c62f}
 .rls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1080px;margin:22px 0 26px}
-.rls .rl{display:flex;flex-direction:column;padding:0;border:0;border-radius:14px;overflow:hidden;text-align:left;background:#221c33;color:var(--ink);font:inherit;box-shadow:inset 0 0 0 1px #3a3350;cursor:inherit;transition:background .2s,color .2s,transform .2s}
+.rls .rl{display:flex;flex-direction:column;padding:0;border:0;border-radius:14px;overflow:hidden;text-align:left;background:var(--patch);color:var(--ink);font:inherit;box-shadow:inset 0 0 0 1px var(--line);cursor:inherit;transition:background .2s,color .2s,transform .2s}
 .rc{position:relative;display:block;height:26px;overflow:hidden;flex:none}.rc svg{position:absolute;left:0;top:0;height:100%;width:auto;min-width:100%;max-width:none}
 .rt{display:flex;flex-direction:column;padding:13px 16px 16px}.rt i{font:600 14px/1.2 var(--body);color:var(--soft)}.rt b{font:800 27px/1.1 var(--disp);margin:3px 0 7px}.rt em{font:500 14px/1.38 var(--body);color:var(--soft)}
 .rls .rl[aria-pressed=true]{background:#f7c62f;color:#1c1631;box-shadow:none}.rls .rl[aria-pressed=true] i,.rls .rl[aria-pressed=true] em{color:#3b3150}
@@ -1125,18 +1125,7 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 .bib #bo ol{margin:0;max-width:none}.secb #bo li{margin:0;padding:18px 0}.bib #bo ol>li:first-child{border-top:0}#bo li[data-l]::before{content:attr(data-l);display:block;margin-bottom:8px;font:800 20px/1.1 var(--disp);font-stretch:120%}
 @media(max-width:520px){.bt{padding:14px 14px 10px}#bo{padding:0 14px}.bl button{flex-basis:36px;height:38px}}
 
-/* the top of the home page: a black stage, like the game's, day or night. The bar joins it until you scroll past */
-.tophalf,.mk .bar,.mk .search,.mk .dm{--ground:#100d18;--ink:#f8f1e6;--soft:#bdb5cb;--line:#4a4360;--patch:#221c33}
-.tophalf{background:var(--ground);color:var(--ink);padding-bottom:6px;margin-bottom:-14px}
-
-.mk .bar{background:#100d18;color:#f8f1e6}.mk .bar .rb{background:#2c2540}.mk .dm{color:#f8f1e6}
-.mk .search input{background:#f8f1e6;color:#1c1631;border-color:#f8f1e6}.mk .search input::placeholder{color:#55493c}
-.mk .lb .fr{fill:#f3f0fb}.mk .lb .sd{fill:#958cb3}.mk .lgt{color:#f3f0fb}
-.tophalf .heart path{fill:var(--ink);stroke:var(--ink)}
-.tophalf .car a.fc{--patch:#f8f1e6;--ink:#1c1631}
-.tophalf .fc::after{opacity:calc(var(--dim)*.68)}
-@media(max-width:820px){.tophalf{margin-bottom:-12px}}
-.mk main:has(>.wait){background:#100d18;color:#f8f1e6;min-height:640px}
+.tophalf{padding-bottom:6px;margin-bottom:-14px}@media(max-width:820px){.tophalf{margin-bottom:-12px}}
 /* the menu icons lie flat, and stand up when you point at one or are on its page */
 .i3,.i3 svg,.i3 .sd{transition:transform .3s cubic-bezier(.2,.8,.2,1),color .2s}
 .bar nav a:not([aria-current]):not(:focus-visible) .i3{transform:none}.bar nav a:not([aria-current]):not(:focus-visible) .i3 svg{transform:none}.bar nav a:not([aria-current]):not(:focus-visible) .i3 .sd{color:transparent}
