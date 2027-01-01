@@ -1134,3 +1134,6 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 /* the footer menu keeps to one straight line; on phones it's an even grid */
 @media(min-width:561px){.fnv{display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:clamp(12px,2.6vw,36px)}.fnv a,.fnv a:first-child{white-space:nowrap;font-size:clamp(12.5px,1.75vw,15px)}}
 @media(min-width:561px) and (max-width:820px){.fgr{grid-template-columns:minmax(0,1fr)}.fgr>*{grid-column:1!important;grid-row:auto!important}.fnv{order:1;justify-content:flex-start}.fbr{order:0}.fbw{order:2}}
+/* picture credits under the film: a list that scrolls in its own space */
+.fcr{margin-top:72px;max-width:820px}.fcr h2{font-size:24px;margin-bottom:10px}.filmp .fcr .small{margin:0 0 18px}.fcr .credits{height:min(380px,50vh);overflow-y:auto;overscroll-behavior:contain;margin:0;border-top:2px dashed var(--line);border-bottom:2px dashed var(--line);padding:14px 18px 14px 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.fcr .credits li{margin-bottom:8px;font-size:14px;line-height:1.5}
+@media(max-width:720px){.fcr{margin-top:52px}.fcr h2{font-size:20px}.fcr .credits li{font-size:13px}}
