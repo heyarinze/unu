@@ -458,9 +458,10 @@ function poster(t){var W=1080,H=1350,P=64,c=document.createElement("canvas"),x=c
 function copyLink(id,say){var u=SITE+"#s-"+id,no=function(){say.textContent="Copying didn't work here. The link is "+u};try{navigator.clipboard.writeText(u).then(function(){say.textContent="Copied. The link opens this card."},no)}catch(e){no()}}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var say=b.parentNode.querySelector("[role=status]"),no=function(){say.textContent="Copying didn't work here. Select the address instead."};try{navigator.clipboard.writeText(b.dataset.copy).then(function(){say.textContent="Copied."},no)}catch(x){no()}});
 var SH=null;
-function shareUI(t,from){if(!SH){SH=document.createElement("dialog");SH.className="shd";SH.setAttribute("aria-labelledby","sh-t");document.body.appendChild(SH);SH.addEventListener("click",function(e){if(e.target==SH||e.target.closest("[data-x]"))SH.close()});SH.addEventListener("close",function(){if(SH.u)URL.revokeObjectURL(SH.u);SH.u=null;if(SH.from&&SH.from.isConnected)SH.from.focus()})}
- SH.from=from;SH.innerHTML='<div class="shb"><div class="sht"><h2 id="sh-t">Share</h2><button type="button" class="x" data-x aria-label="Close">×</button></div><div class="shp"><p class="small">Making the picture…</p></div><div class="sha"></div><p class="small" role="status"></p></div>';
- if(SH.showModal)SH.showModal();else SH.setAttribute("open","");
+function openSH(from,title,wait){if(!SH){SH=document.createElement("dialog");SH.className="shd";SH.setAttribute("aria-labelledby","sh-t");document.body.appendChild(SH);SH.addEventListener("click",function(e){if(e.target==SH||e.target.closest("[data-x]"))SH.close()});SH.addEventListener("close",function(){if(SH.u)URL.revokeObjectURL(SH.u);SH.u=null;if(SH.from&&SH.from.isConnected)SH.from.focus()})}
+ SH.from=from;SH.innerHTML='<div class="shb"><div class="sht"><h2 id="sh-t">'+title+'</h2><button type="button" class="x" data-x aria-label="Close">×</button></div><div class="shp"><p class="small">'+wait+'</p></div><div class="sha"></div><p class="small" role="status"></p></div>';
+ if(SH.showModal)SH.showModal();else SH.setAttribute("open","");}
+function shareUI(t,from){openSH(from,"Share","Making the picture…");
  var box=SH.querySelector(".shp"),acts=SH.querySelector(".sha"),say=SH.querySelector('[role=status]'),name="unu-"+slug(t.title.normalize("NFD").replace(/[\u0300-\u036f]/g,""))+".jpg",add=function(n,cls,fn){var b=document.createElement("button");b.type="button";b.className="btn "+cls;b.textContent=n;b.onclick=fn;acts.appendChild(b);return b},touch=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
  poster(t).then(function(b){if(!SH.open||SH.from!=from)return;SH.u=URL.createObjectURL(b);box.innerHTML="";var i=new Image();i.alt="The "+t.title+" card, ready to share";i.src=SH.u;box.appendChild(i);
   var hint=touch?"Press and hold the picture to save it.":"Right-click the picture to save it.";say.textContent=hint;
@@ -536,12 +537,12 @@ function common(a,b){return inLand(a).filter(function(t){return t.places.some(fu
 function commonMap(a){var o={};inLand(a).forEach(function(t){var s={};t.places.forEach(function(q){if(q.c!=a&&!s[q.c]){s[q.c]=1;o[q.c]=(o[q.c]||0)+1}})});return o}
 function weaveOpts(sel,withA){var n=withA?commonMap(withA):null,L=weaveLands();return FREG.map(function(g){var c=g[1].split(" ").filter(function(x){return L.indexOf(x)>-1&&(!n||x!=withA)}).sort(function(x,y){return land(x).localeCompare(land(y))});return c.length?'<optgroup label="'+g[0]+'">'+c.map(function(x){return'<option value="'+x+'"'+(x==sel?" selected":"")+(n&&!n[x]?" disabled":"")+">"+esc(land(x))+(n?" ("+(n[x]||0)+")":"")+"</option>"}).join("")+"</optgroup>":""}).join("")}
 function weaveUI(){return'<section class="weave"><div class="wrap"><h1>Weave the Common Thread</h1><p class="lead">Connect two places. Tap one on the map, then another, or choose them here. We weave their cloths together and show you what they share.</p><div class="wrow"><label><span class="vh">First place</span><select id="wa">'+weaveOpts(WV.a)+'</select></label><i class="x" aria-hidden="true">×</i><label><span class="vh">Second place</span><select id="wb">'+weaveOpts(WV.b,WV.a)+'</select></label><button type="button" class="btn" data-weave>Weave</button></div></div><canvas id="thr" role="img" aria-label="Map with a thread between every two places that share something. The two menus above do the same thing."></canvas><p class="thr-say" id="thr-say" role="status"></p><div class="loom"><canvas id="loom" aria-hidden="true"></canvas></div><p class="knot" id="knot" role="status"></p><div id="fell"></div></section>'+foot()}
-function weaveRooms(){var a=CULT[cul(WV.a)][1],b=CULT[cul(WV.b)][1];return[a,a==b?"made":b]}
-function loomImgs(){var r=weaveRooms(),mk=function(room,seed){return loadImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(cloth(room,seed,1600).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="100" ')))};return Promise.all([mk(r[0],WV.a),mk(r[1],WV.b)])}
+function loomRooms(p,q){var a=CULT[cul(p)][1],b=CULT[cul(q)][1];if(a==b){var R=Object.keys(COL).filter(function(k){return k!=a});var h=rng([p,q].sort().join("")+"two");h();h();h();b=R[Math.floor(h()*R.length)]}return[a,b]}
+function loomImgs(p,q){var r=loomRooms(p,q),mk=function(room,seed){return loadImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(cloth(room,seed,1600).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="100" ')))};return Promise.all([mk(r[0],p),mk(r[1],q)])}
 function weave(play){var cv=document.getElementById("loom");if(!cv)return;var run=++WV.run,box=cv.parentNode,W=box.clientWidth,H=box.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1),x=cv.getContext("2d");if(!W)return;VX.poke();cv.width=W*dpr;cv.height=H*dpr;
  var knot=document.getElementById("knot"),fell=document.getElementById("fell"),L=common(WV.a,WV.b);
  if(play){knot.innerHTML="";fell.innerHTML=""}
- loomImgs().then(function(I){if(run!=WV.run||!I[0]||!I[1])return;var rows=H<260?5:7,ch=H/rows,cols=Math.max(5,Math.round(W/ch)),cw=W/cols,gap=Math.max(2,Math.round(ch*.07)),ease=function(t){t=Math.max(0,Math.min(1,t));return 1-Math.pow(1-t,3)};
+ loomImgs(WV.a,WV.b).then(function(I){if(run!=WV.run||!I[0]||!I[1])return;var rows=H<260?5:7,ch=H/rows,cols=Math.max(5,Math.round(W/ch)),cw=W/cols,gap=Math.max(2,Math.round(ch*.07)),ease=function(t){t=Math.max(0,Math.min(1,t));return 1-Math.pow(1-t,3)};
   /* the upright strips are the same cloth, turned */
   var up=document.createElement("canvas"),u=up.getContext("2d");up.width=Math.ceil((cw-gap)*dpr);up.height=Math.ceil(H*dpr);
   var warp=[],weft=[];for(var i=0;i<cols;i++){var c=document.createElement("canvas"),y=c.getContext("2d");c.width=Math.ceil((cw-gap)*dpr);c.height=Math.ceil(H*dpr);y.translate(c.width,0);y.rotate(Math.PI/2);var kk=c.width/100,off=(i*211)%700;y.drawImage(I[0],off,0,Math.min(1600-off,c.height/kk),100,0,0,Math.min(1600-off,c.height/kk)*kk,c.width);warp.push(c)}
@@ -552,15 +553,67 @@ function weave(play){var cv=document.getElementById("loom");if(!cv)return;var ru
     if(sw*kk<W)x.drawImage(I[1],0,0,(W-sw*kk)/kk,100,dx+sw*kk,yy,W-sw*kk,hh);
     /* a soft shadow where one strip goes under the other */
     x.fillStyle="rgba(12,8,24,.28)";for(i=0;i<cols;i++)if((i+j)%2){if(dx+i*cw+cw>0&&dx+i*cw<W){x.fillRect(i*cw-gap*.5,yy,gap,hh);x.fillRect(i*cw+cw-gap*.5,yy,gap,hh)}}x.restore()}};
-  var show2=function(anim){WV.on=true;knot.innerHTML="<b>"+esc(land(WV.a))+' <i class="x">×</i> '+esc(land(WV.b))+"</b> "+L.length+" in common";fell.innerHTML='<ul class="ties fall'+(anim?" go2":"")+'">'+L.map(function(t,i){return tieCard(t).replace("<li>",'<li style="animation-delay:'+(Math.min(i,8)*.07).toFixed(2)+'s">')}).join("")+"</ul>"};
+  var show2=function(anim){WV.on=true;knot.innerHTML="<b>"+esc(land(WV.a))+' <i class="x">×</i> '+esc(land(WV.b))+"</b> "+L.length+" in common"+' <button type="button" class="btn ckb" data-cloth>Download this cloth</button>';fell.innerHTML='<ul class="ties fall'+(anim?" go2":"")+'">'+L.map(function(t,i){return tieCard(t).replace("<li>",'<li style="animation-delay:'+(Math.min(i,8)*.07).toFixed(2)+'s">')}).join("")+"</ul>"};
   if(!play){paint(WV.on?2:.52);if(WV.on)show2(false);return}
   if(still){paint(2);show2(false);return}
   var t0=0,D=2300,end=.42+.05*rows+.3;(function step(now2){if(run!=WV.run||!document.getElementById("loom"))return;if(!t0)t0=now2||performance.now();var q=((now2||performance.now())-t0)/D*end;paint(q);if(q<end)requestAnimationFrame(step);else show2(true)})(0)})}
+/* ---- the cloth you can take home: two places woven into one, with the line that ties them ---- */
+var TLN=null,HERO="abeng ackee anansi jollof akara capoeira banjo vodou oshun yemoja susu unu hip-hop dancehall afrobeat cornrows kente shekere amapiano marimba-word callaloo goober quilombo bouki leuk loot-kandake mbube legba ogun kizomba sesame gumbe kenkey nsibidi calas day-names".split(" ");
+function threadLines(){return TLN||(TLN=fetch("data/threads.txt").then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(s){var o={};s.split("\n").forEach(function(l){var p=l.split("|");if(p[1])o[p[0]]=p.slice(1)});return o}).catch(function(e){TLN=null;throw e}))}
+/* data/threads.txt: the artifact, its line, and a second line for when both places use one name. A place after the colon has a line of its own */
+function threadOf(t,a,b,T){var k=t.id+":",o=b,v=T[k+[a,b].sort().join("")]||T[k+a],nm=function(c){return first1((t.places.filter(function(q){return q.c==c&&q.name})[0]||{}).name)},x=nm(a),y=nm(b),s;
+ if(!v&&(v=T[k+b]))o=a;v=v||T[t.id];if(!v)return"";s=v[0];
+ if(/\{[ab]\}/.test(s)&&(!x||!y||x.toLowerCase()==y.toLowerCase()))s=x&&y&&v[1]||s.replace(/:? \{a\}.*$/,".");
+ return s.replace("{a}",x.replace(/ /g,"\u00a0")).replace("{b}",y.replace(/ /g,"\u00a0")).replace("{o}",inThe(o))}
+function bestThread(a,b,T){return common(a,b).map(function(t){var n={};t.places.forEach(function(q){n[q.c]=1});
+  return{t:t,s:threadOf(t,a,b,T),n:(t.joins.some(function(j){return j.a==a&&j.b==b||j.a==b&&j.b==a})?4:0)+(HERO.indexOf(t.id)>-1?3:0)-Math.min(12,Object.keys(n).length)*.25-(t.topic=="history"?2:t.topic=="looted"?1:0)-({Debated:3,Likely:.5}[t.g]||0)-(t.tag=="queer"?6:0)}}).filter(function(q){return q.s}).sort(function(p,q){return q.n-p.n||(p.t.id<q.t.id?-1:1)})[0]}
+function clothPic(a,b,line){var W=2400,H=3000,c=document.createElement("canvas"),x=c.getContext("2d"),css=getComputedStyle(document.documentElement),D=css.getPropertyValue("--disp"),B=css.getPropertyValue("--body"),INK="#1c1631",SAND="#e2d5c1",X=190,Y=250,CW=W-X*2,CH=H-Y*2,A=inThe(a).replace(/^the /,""),Z=inThe(b).replace(/^the /,""),r=rng(a+b+"fringe"),
+ disp=function(n){return"800 expanded "+n+"px "+D},f=document.fonts;c.width=W;c.height=H;
+ return Promise.all([loomImgs(a,b),f&&f.load?Promise.all([f.load(disp(90),A+Z),f.load("600 60px "+B,line)]).catch(function(){}):0]).then(function(q){var I=q[0];if(!I[0]||!I[1])throw 0;
+  x.fillStyle=SAND;x.fillRect(0,0,W,H);
+  var size=230,tw=CW-300,L,ls=66,names=[A,Z];do{size-=6;x.font=disp(size)}while(size>90&&names.some(function(s){return x.measureText(s).width>tw}));
+  x.font="600 "+ls+"px "+B;L=lines(x,line,CW-420);for(var lw0=CW-420,L2;L.length>1&&lw0>700&&(L2=lines(x,line,lw0-=40)).length==L.length;)L=L2;var lh=ls*1.36,step=size*1.5+60,bh=150+size*.72+step+80+L.length*lh+110,by,m=11,ch,k0,ca=COL[loomRooms(a,b)[0]],cb=COL[loomRooms(a,b)[1]];
+  /* whole rows above and below the band */
+  k0=Math.ceil(bh/(CH/m)-.15);if((m-k0)%2)m=12;ch=CH/m;k0=Math.ceil(bh/ch-.15);if((m-k0)%2)k0++;bh=k0*ch;by=(CH-bh)/2;
+  /* the weave: first place runs down, second runs across */
+  var w=document.createElement("canvas"),y=w.getContext("2d"),n=9,cw=CW/n,g=12,i,j;w.width=CW;w.height=CH;y.fillStyle=INK;y.fillRect(0,0,CW,CH);
+  var strip=function(im,len,wd,off,dx,dy,turn){y.save();y.translate(dx,dy);if(turn){y.translate(wd,0);y.rotate(Math.PI/2)}var k=wd/100,at=0,o=off;while(at<len){var s=Math.min(1600-o,(len-at)/k);y.drawImage(im,o,0,s,100,at,0,s*k+1,wd);at+=s*k;o=0}y.restore()};
+  for(i=0;i<n;i++)strip(I[0],CH,cw-g,i*211%1200,i*cw+g/2,0,true);
+  for(j=0;j<m;j++){y.save();y.beginPath();for(i=0;i<n;i++)if((i+j)%2)y.rect(i*cw-g/2,j*ch+g/2,cw+g,ch-g);y.clip();strip(I[1],CW,ch-g,j*173%1200,0,j*ch+g/2,false);y.restore()}
+  var hem=[y.getImageData(0,4+g/2,CW,1).data,y.getImageData(0,CH-5-g/2,CW,1).data];
+  /* each strip dips as it goes under its neighbour */
+  for(j=0;j<m;j++)for(i=0;i<n;i++){var over=(i+j)%2,px=i*cw,py=j*ch,sh=function(x0,y0,x1,y1,rx,ry,rw,rh){var G=y.createLinearGradient(x0,y0,x1,y1);G.addColorStop(0,"rgba(12,8,24,.42)");G.addColorStop(1,"rgba(12,8,24,0)");y.fillStyle=G;y.fillRect(rx,ry,rw,rh)},d=34;
+   if(over){sh(px,0,px+d,0,px,py+g/2,d,ch-g);sh(px+cw,0,px+cw-d,0,px+cw-d,py+g/2,d,ch-g)}else{sh(0,py,0,py+d,px+g/2,py,cw-g,d);sh(0,py+ch,0,py+ch-d,px+g/2,py+ch-d,cw-g,d)}}
+  /* threads */
+  var tl=document.createElement("canvas"),u=tl.getContext("2d");tl.width=tl.height=12;[[0,0],[6,6]].forEach(function(p){u.fillStyle="rgba(255,255,255,.17)";u.fillRect(p[0],p[1]+1,6,2);u.fillStyle="rgba(12,8,24,.2)";u.fillRect(p[0],p[1]+5,6,1)});[[6,0],[0,6]].forEach(function(p){u.fillStyle="rgba(255,255,255,.1)";u.fillRect(p[0]+1,p[1],2,6);u.fillStyle="rgba(12,8,24,.22)";u.fillRect(p[0]+5,p[1],1,6)});
+  var weaveOn=function(k,l,t2,w2,h2){k.fillStyle=k.createPattern(tl,"repeat");k.fillRect(l,t2,w2,h2)};
+  /* the band across the middle carries the words */
+  y.fillStyle=INK;y.fillRect(0,by,CW,bh);[[ca[0],0],[ca[1],1],[cb[1],2],[cb[0],3]].forEach(function(s){y.fillStyle=s[0];y.fillRect(0,by+s[1]*12,CW,12);y.fillRect(0,by+bh-(s[1]+1)*12,CW,12)});
+  y.textAlign="center";y.textBaseline="alphabetic";var ty=by+(bh-(size*.72+step+80+L.length*lh))/2+size*.72;y.fillStyle="#fff";y.font=disp(size);y.fillText(A,CW/2,ty);y.fillText(Z,CW/2,ty+step);
+  /* the crossing thread between the two names */
+  var mx=CW/2,my=ty+(step-size*.72)/2,q2=size*.16;y.strokeStyle="#f7c62f";y.lineWidth=size*.085;y.beginPath();y.moveTo(mx-q2,my-q2);y.lineTo(mx+q2,my+q2);y.moveTo(mx+q2,my-q2);y.lineTo(mx-q2,my+q2);y.stroke();
+  y.font="600 "+ls+"px "+B;y.fillStyle="#fff3c4";L.forEach(function(l,k){y.fillText(l,CW/2,ty+step+80+ls*.8+k*lh)});
+  weaveOn(y,0,0,CW,CH);
+  /* fringe: the upright strips run on past the hem */
+  var fr=function(top){var row=hem[top?0:1];for(var p=6;p<CW-4;p+=11){var o=p*4,len=118+r()*26,sw=(r()-.5)*16,y0=top?Y+4:Y+CH-4,dir=top?-1:1;x.strokeStyle="rgb("+row[o]+","+row[o+1]+","+row[o+2]+")";x.lineWidth=5.500;x.lineCap="round";x.beginPath();x.moveTo(X+p,y0);x.quadraticCurveTo(X+p+sw*.2,y0+dir*len*.5,X+p+sw,y0+dir*len);x.stroke()}};
+  x.save();x.shadowColor="rgba(60,40,20,.34)";x.shadowBlur=60;x.shadowOffsetY=26;x.fillRect(X,Y,CW,CH);x.restore();fr(true);fr(false);x.drawImage(w,X,Y);
+  /* the label, sewn on at the corner like the maker's tag on a bolt of cloth */
+  var tg=document.createElement("canvas"),z=tg.getContext("2d"),lw=430,lhh=300;tg.width=lw;tg.height=lhh;z.fillStyle="#fff8ea";z.fillRect(0,0,lw,lhh);z.save();z.translate(70,40);z.scale(290/496,290/496);z.fillStyle=INK;z.fill(new Path2D(LOGO));GLY.forEach(function(G){z.save();z.translate(G[0],G[1]);z.scale(G[2],G[2]);z.fill(new Path2D(G[3]),"evenodd");z.restore()});z.restore();
+  z.fillStyle="#c9301c";z.textAlign="center";z.font="650 31px "+B;z.fillText(HOST.replace("www.",""),lw/2,lhh-42);weaveOn(z,0,0,lw,lhh);
+  x.save();x.translate(W-X-lw-90,Y+CH-lhh-90);x.shadowColor="rgba(12,8,24,.5)";x.shadowBlur=22;x.shadowOffsetY=8;x.drawImage(tg,0,0);x.shadowColor="transparent";x.strokeStyle="#c9301c";x.lineWidth=5;x.lineCap="round";[16,lw-16].forEach(function(s){for(var k=14;k<lhh-16;k+=26){x.beginPath();x.moveTo(s,k);x.lineTo(s,k+14);x.stroke()}});x.restore();
+  return new Promise(function(ok,no){c.toBlob(function(b2){b2?ok(b2):no()},"image/jpeg",.9)})})}
+function clothUI(from){var a=WV.a,b=WV.b,A=land(a),Z=land(b);openSH(from,"Your cloth","Weaving your cloth…");
+ var box=SH.querySelector(".shp"),acts=SH.querySelector(".sha"),say=SH.querySelector("[role=status]"),run=SH.run=(SH.run||0)+1,name="unu-"+slug((A+"-"+Z).normalize("NFD").replace(/[\u0300-\u036f]/g,""))+".jpg",touch=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+ threadLines().then(function(T){var h=bestThread(a,b,T),line=h?h.s:"";return clothPic(a,b,line).then(function(bl){if(!SH.open||SH.run!=run)return;SH.u=URL.createObjectURL(bl);box.innerHTML="";var i=new Image();i.alt="A woven cloth for "+A+" and "+Z+". "+line;i.src=SH.u;box.appendChild(i);
+  var s=document.createElement("button");s.type="button";s.className="btn";s.textContent="Download";s.onclick=function(){var l=document.createElement("a");l.href=SH.u;l.download=name;l.click()};acts.appendChild(s);
+  if(h){var k=document.createElement("button");k.type="button";k.className="btn line";k.textContent="See the artifact";k.onclick=function(){SH.from=null;SH.close();location.hash="s-"+h.t.id};acts.appendChild(k)}
+  say.textContent=touch?"Or press and hold the cloth to save it.":"Or right-click the cloth to save it."})}).catch(function(){if(SH.run==run)box.innerHTML="<p>The cloth couldn't be made. Please try again.</p>"})}
 function setPair(a,b){WV.a=a;var m=commonMap(a);if(!m[b]||b==a){var best=Object.keys(m).filter(function(c){return WIDE.indexOf(c)<0}).sort(function(x,y){return(cul(y)!=cul(a))-(cul(x)!=cul(a))||m[y]-m[x]})[0];b=best||b}WV.b=b;var $=function(i){return document.getElementById(i)};$("wa").value=a;$("wb").innerHTML=weaveOpts(b,a)}
 
 document.addEventListener("click",function(e){var q=function(s){return e.target.closest&&e.target.closest(s)},b;
  if(b=q("[data-go]"))carGo(SG.at+ +b.dataset.go);
  else if(q("[data-weave]"))weave(true);
+ else if(b=q("[data-cloth]"))clothUI(b);
 });
 document.addEventListener("change",function(e){if(e.target.id=="wa"){setPair(e.target.value,WV.b);weave(true)}else if(e.target.id=="wb"){WV.b=e.target.value;weave(true)}});
 function mountHome(){drawStage(!SG.done);VX.home()}

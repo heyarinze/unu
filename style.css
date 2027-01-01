@@ -1144,3 +1144,6 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 .ctry a{border-radius:8px;margin:0 -8px;padding-left:8px;padding-right:8px}
 /* the highlight eases in, so passing over a name on the way to another doesn't flash */
 .opt,.og h3 button,.fb,.ctry summary,.ctry a,.usa a,.bl button,.nextp a{transition:background-color .22s ease-in}
+
+/* the cloth to take home */
+.knot .ckb{display:flex;align-items:center;width:max-content;margin-top:16px;background:#f7c62f;color:#1d1530}
