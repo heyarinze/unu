@@ -37,3 +37,8 @@
 @media(max-width:1400px){footer>.wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 /* the button wears the logo's own U: the yellow one on navy, the red one on the pale button in dark mode */
 .dk #tg .tg-go svg path{fill:#c9301c}
+/* every 12 seconds the U turns into an n, rests, then turns back: U, N, U */
+#tg .tg-go svg{animation:tgun 12s infinite}
+@keyframes tgun{0%,82%{transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)}87%,95%{transform:rotate(180deg);animation-timing-function:cubic-bezier(.5,0,.2,1)}100%{transform:rotate(360deg)}}
+.calm #tg .tg-go svg{animation:none}
+@media(prefers-reduced-motion:reduce){#tg .tg-go svg{animation:none}}
