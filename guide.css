@@ -24,7 +24,7 @@
 .tg-f svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #tg button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .tg-a{margin:0;padding:0 18px 13px;font-size:13px;color:var(--soft);text-align:center}.tg-a a{color:inherit;font-weight:700;text-underline-offset:3px}
-@media(max-width:560px){.tg-p{left:0;right:0;bottom:var(--up,0px);width:auto;max-width:none;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}.tg-c{height:58px}.tg-t{font-size:16px;min-height:2.9em;max-height:5.8em}.tg-b{padding-top:12px}.tg-f{margin-top:10px;padding-top:11px}#tg .tg-go{min-height:50px}}
+@media(max-width:560px){.tg-p{left:0;right:0;bottom:var(--up,0px);width:auto;max-width:none;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}.tg-c{height:58px}.tg-t{font-size:16px;min-height:2.9em;max-height:5.8em}.tg-b{padding-top:12px}.tg-f{margin-top:10px;padding-top:11px}}
 @media(prefers-reduced-motion:reduce){#tg .tg-go{transition:none}}
 /* on wide screens an open tour gets its own column, so it never sits on the text */
 @media(min-width:1200px){.touring:not(.at-home) main{padding-right:404px}.touring:not(.at-home) main .rib{margin-right:-404px}}
@@ -42,5 +42,8 @@
 @media(prefers-reduced-motion:reduce){#tg .tg-go svg{animation:none}}
 /* the button is a ticket: a stub for the U, a line to tear along and punched ends. The thin outline keeps its shape over the navy footer */
 #tg .tg-go{--p:60px;gap:29px;padding:0 24px 0 16px;border:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(1.5px 0 var(--ground)) drop-shadow(-1.5px 0 var(--ground)) drop-shadow(0 1.5px var(--ground)) drop-shadow(0 -1.5px var(--ground)) drop-shadow(0 8px 12px #1c163140)}
-#tg .tg-go::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);--m:radial-gradient(circle 7px at var(--p) 0,#0000 96%,#000),radial-gradient(circle 7px at var(--p) 100%,#0000 96%,#000),radial-gradient(circle 3px at 0 50%,#0000 92%,#000) 0 0/100% 9px round,radial-gradient(circle 3px at 100% 50%,#0000 92%,#000) 0 0/100% 9px round;-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect}
+#tg .tg-go::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);--m:radial-gradient(circle 5px at var(--p) 0,#0000 96%,#000),radial-gradient(circle 5px at var(--p) 100%,#0000 96%,#000),radial-gradient(circle 2.5px at 0 50%,#0000 92%,#000) 0 0/100% 7.5px round,radial-gradient(circle 2.5px at 100% 50%,#0000 92%,#000) 0 0/100% 7.5px round;-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect}
 #tg .tg-go::after{content:"";position:absolute;left:calc(var(--p) - 1px);top:11px;bottom:11px;width:2px;background:repeating-linear-gradient(var(--ground) 0 3px,#0000 3px 7px);opacity:.55}
+/* a small ticket, smaller still on phones */
+#tg .tg-go{--p:45px;min-height:44px;gap:23px;padding:0 17px 0 12px;font-size:14px}#tg .tg-go svg{width:22px;height:22px}#tg .tg-go::after{top:9px;bottom:9px}
+@media(max-width:820px){#tg .tg-go{--p:37px;min-height:38px;gap:18px;padding:0 13px 0 10px;font-size:12.5px}#tg .tg-go svg{width:18px;height:18px}#tg .tg-go::after{top:8px;bottom:8px}}
