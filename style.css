@@ -1102,3 +1102,6 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 /* wide screens: a quiet pause or play beside dark mode, so nobody has to scroll to the footer to stop the motion */
 .dm.hm{display:none}.hm svg{width:17px;height:17px}.hm .ply,.calm .hm .pa{display:none}.calm .hm .ply{display:block}
 @media(min-width:1100px){.dm.hm{display:grid;right:calc(clamp(12px,3vw,32px) + 34px)}.bar{padding-right:calc(clamp(12px,3vw,32px) + 82px)}:root{--sw:min(440px,calc(100vw - 922px))}}
+/* how many people are in the gallery now */
+.fbs .hn{display:inline-flex;align-items:center;font-weight:650;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}.fbs .hn[hidden]{display:none}.hn i{width:7px;height:7px;border-radius:50%;background:#3ecf8e;margin:0 11px 0 4px;animation:hn 2.4s ease-out infinite}@keyframes hn{from{box-shadow:0 0 0 0 #3ecf8e80}70%,to{box-shadow:0 0 0 8px #3ecf8e00}}
+.calm .hn i,.still .hn i{animation:none}@media(prefers-reduced-motion:reduce){.hn i{animation:none}}
