@@ -1144,3 +1144,9 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 .calm .i3,.calm .i3 svg,.calm .i3 .sd{transition:none}
 @media(prefers-reduced-motion:reduce){.i3,.i3 svg,.i3 .sd{transition:none}}
 .page #use-ai>summary h2{color:#c9301c}.dk .page #use-ai>summary h2{color:#ef5a43}
+
+.inperson p{margin:8px 0 0;font-size:16px;line-height:1.5;max-width:56ch}.inperson .vn{margin-top:4px;font-size:19px;font-weight:700}.inperson .vw{margin-top:3px;font-weight:600}.inperson .small{font-size:14px;opacity:.8}
+
+/* the footer menu keeps to one straight line; on phones it's an even grid */
+@media(min-width:561px){.fnv{display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:clamp(12px,2.6vw,36px)}.fnv a,.fnv a:first-child{white-space:nowrap;font-size:clamp(12.5px,1.75vw,15px)}}
+@media(min-width:561px) and (max-width:820px){.fgr{grid-template-columns:minmax(0,1fr)}.fgr>*{grid-column:1!important;grid-row:auto!important}.fnv{order:1;justify-content:flex-start}.fbr{order:0}.fbw{order:2}}
