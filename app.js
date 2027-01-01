@@ -713,9 +713,9 @@ function veil(rooms,mid){if(still||!P||busy){if(!busy)mid();return}busy=true;var
   if(q<1)requestAnimationFrame(step);else end()})}
 
 /* the pause button. The choice is kept in the visitor's browser */
-function motionBtn(){return'<button type="button" class="mot" data-motion>'+(still?"Play motion":"Pause motion")+"</button>"}
+function motionBtn(){return'<button type="button" class="mot" data-motion><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="pa" d="M5 4H10V20H5ZM14 4H19V20H14Z"/><path class="ply" d="M6 3L21 12L6 21Z"/></svg></span><span class="mt">'+(still?"Play motion":"Pause motion")+'</span><span class="mw" aria-hidden="true"><i></i></span></button>'}
 document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest.bind(e.target);if(!c)return;
- if(c("[data-motion]")){still=!still;try{localStorage.setItem("unu-motion",still?"off":"on")}catch(z){}HTML.classList.toggle("calm",still);[].forEach.call(document.querySelectorAll("[data-motion]"),function(b){b.textContent=still?"Play motion":"Pause motion"});wake()}
+ if(c("[data-motion]")){still=!still;try{localStorage.setItem("unu-motion",still?"off":"on")}catch(z){}HTML.classList.toggle("calm",still);[].forEach.call(document.querySelectorAll("[data-motion]"),function(b){b.querySelector(".mt").textContent=still?"Play motion":"Pause motion"});wake()}
  else if(c("[data-knot]"))document.getElementById("knot").scrollIntoView({behavior:still?"auto":"smooth",block:"center"})});
 
 /* header */
