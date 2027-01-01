@@ -1082,3 +1082,5 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 @media(max-width:720px){.fby{font-size:10px;line-height:1.6;letter-spacing:-.015em;text-wrap:pretty}}
 /* the footer's small print */
 .fdis{margin-top:8px;opacity:.72}@media(min-width:721px){.fby{font-size:10px;line-height:1.65;letter-spacing:0;text-wrap:balance}}
+/* Claude's terracotta: the brand shade on dark, a deeper one on the sand so small text stays readable */
+#main a.cla,#main a.cla:hover{color:#964225;text-decoration-color:currentColor}#main footer a.cla,#main footer a.cla:hover,.dk #main a.cla,.dk #main a.cla:hover{color:#d97757}
