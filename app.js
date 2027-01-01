@@ -526,7 +526,7 @@ BK.onclick=function(){var was=trail.pop(),to=trail[trail.length-1]||"home";if(wa
 FW.onclick=function(){var to=ahead.pop();if(!to)return;trail.push(to);fwd=false;location.replace("#"+to)};
 
 /* ---- weave: two cloths, and what falls out ---- */
-var WV={a:"NG",b:"HT",on:false,run:0},WL=null;
+var WV={a:"AO",b:"BR",on:false,run:0},WL=null;
 function weaveLands(){if(WL)return WL;WL=[];FREG.forEach(function(g){g[1].split(" ").forEach(function(c){if(WIDE.indexOf(c)<0&&inLand(c).length)WL.push(c)})});return WL}
 function common(a,b){return inLand(a).filter(function(t){return t.places.some(function(q){return q.c==b})})}
 function commonMap(a){var o={};inLand(a).forEach(function(t){var s={};t.places.forEach(function(q){if(q.c!=a&&!s[q.c]){s[q.c]=1;o[q.c]=(o[q.c]||0)+1}})});return o}
