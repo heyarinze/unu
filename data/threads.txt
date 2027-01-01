@@ -1,278 +1,303 @@
-abdul-rahman|One prince, Abdul-Rahman, belongs to the story of both.
-abeng|Both call people with a horn: {a} and {b}.
-ackee|One tree, and nearly one name: {a} and {b}.
-afro-australian-rap|Rappers with roots in both have won Australia's music awards.
-afro-german|Both are in the story of how Black Germans chose a name.
-afro-turks|Some of Turkey's Afro-Turks have roots in Sudan.
-afrobeat|Afrobeat has a bit of both in it.
-ajami|Both have written African languages in Arabic letters.
-akara|Both fry the same bean fritter in palm oil: {a} and {b}.
-akaya|Nearly one name for nearly one plant: {a} and {b}.
-akonting|Both play a lute with a short string for the thumb.
-aku|Krio families from Freetown became the Aku of Banjul.
-algiers-1969|Both were at the first Pan-African Cultural Festival, in Algiers.
-amapiano|Both dance to amapiano.
-ame|The AME Church has a home in both.
-amo|Anton Wilhelm Amo was born in one and taught philosophy in the other.
-anansi|Both tell stories about one clever spider: {a} or {b}.
-anansi:US|Both love a small trickster who beats the big ones.
-anansi-names|Both tell stories about one clever spider: {a} or {b}.
-atabaque|Sacred drums are built alike in both.
-attaya|In both, tea comes in small glasses, poured from high up.
-bakhita|Saint Bakhita was born in one and made her home in the other.
-ballroom|Both have a place in the story of ballroom.
-bamboula|Both had a drum and a dance called bamboula.
-banjo|Both had a gourd with strings and a skin top: {a} and {b}.
-bantu-tooth|Nearly one word for a tooth: {a} and {b}.
-baobab|The baobab has roots in both.
-barbados-liberia|Families from Barbados made a new home in Liberia.
-belair|One drum dance, and nearly one name: {a} and {b}.|Both have a drum dance called {a}.
-benedict|Saint Benedict, a son of enslaved Africans, is loved in both.
-big-drum|The Big Drum of Carriacou remembers people from both.
-big-drum:GD|On Carriacou, the Big Drum still remembers people from {o}.
-biguine|Both danced the biguine.
-bilal|Muslims in both look to Bilal, the first to call people to prayer.
-bitter-leaf|One bitter leaf grows in both.
-black-poor|Both are in the story of how Freetown began.
-black-seminoles|Black Seminoles made a home in both.
-blyden|Edward Blyden's life ran through both.
-boab|Trees from the baobab family grow in both: {a} and {b}.
-bobolo|Both steam cassava in leaves: {a} and {b}.|Both steam cassava in leaves and call it {a}.
-bongo-flava|Both are in the sound of Bongo Flava.
-boubou|Both wear one wide robe: {a} and {b}.
-bouki|One hungry fool, still called by his Wolof name: {a} and {b}.
-boukman|Both may be part of Boukman's story.
-box-braids|Women in both have worn long, separate braids.
-bright-stars|Both are in the story of the Bright Stars, South Sudan's basketball team.
-brisbane-1982|Both are in the story of the 1982 Games in Brisbane.
-brotherhoods|Black Catholics in both crowned their own kings.
-bugali|Both eat one smooth dough, and the name is nearly the same.
-buggery-law|Both have lived under England's law against gay sex.
-cadence-lypso|Both are in the story of cadence-lypso.
-cajon|Black musicians in both turned wooden boxes into drums.
-calas|Both fry little balls of dough: {a} and {b}.
-callaloo|Both cook a pot of soft greens: {a} and {b}.|Both cook a pot of soft greens called {a}.
-canal|Workers from both dug the Panama Canal.
-canal:PA|Workers from {o} dug the Panama Canal, and many stayed.
-candombe|Uruguay's candombe has roots in both.
-candombe:UY|Uruguay's candombe has roots in {o}.
-capoeira|Two kicking games played inside a ring: {a} and {b}.
-cassava-leaves|Both pound cassava leaves into a stew.
-caul|In both, people say that a baby born with a veil is special.
-ceebu-jen|Both cook a whole meal of rice in one pot.
-champeta|Records from both went into Colombia's champeta.
-champeta:CO|Colombia made champeta from records from {o}.
-chapati|Both learned this flatbread from Indian workers.
-cimboa|Both play a fiddle with one string.
-cocolo|Both dance the same Christmas dance.
-congo-rumba|Congo's rumba is loved in both.
-cornrows|In both, hair is braided flat to the head, in rows.
-coupe-decale|Both had a hand in coupé-décalé.
-couscous|Both steam it in nearly the same pot: {a} and {b}.
-crop-over|Both had a party when the last cane was cut.
-cuffay|William Cuffay's story runs through both.
-cumbia|Both dance to cumbia.
-dada-mother|In both, a mother can be called da or dada.
-dancehall|Both dance to dancehall, and it began in Kingston.
-danmye|Both have a fighting dance done to a drum: {a} and {b}.
-danzon|Danzón's journey ran through both.
-day-names|Both have named children for the day they were born.
-desert-blues|Guitars in both are part of the desert blues.
-diablesse|Both warn men about a beautiful woman with a cow's foot.
-diallo|Ayuba Suleiman Diallo's long way home ran through both.
-djembe|Both play the djembe.
-doek|Nearly one word for a headscarf: {a} and {b}.|In both, a headscarf is a {a}.
-emancipation|Both have a day for the end of slavery.
-estevanico|Estevanico's long journey ran through both.
-ewedu|Both cook one slippery green leaf: {a} and {b}.
-fanon|Frantz Fanon's life ran through both.
-fernandino|People from Freetown took their Krio to Bioko.
-festac|Both were at FESTAC '77 in Lagos.
-finger-millet|Finger millet feeds people in both.
-fonio|Both cook with fonio, a tiny West African grain.
-funge|Both stir meal into a smooth mound: {a} and {b}.|Both stir meal into a smooth mound called {a}.
-garifuna-people|Garifuna people have a home in both.
-garrido|Juan Garrido's story runs through both.
-geez|Ge'ez letters are holy in both.
-goma|One word for a drum and a dance: {a} and {b}.
-goma:PK|Both dance the sacred dances of African ancestors.
-goober|Nearly one word for a peanut: {a} and {b}.
-green-gold-red|Green, gold and red fly in both.
-guinea-creole|In both, good morning is bon dia.
-gullah-name|Both may be in the name of the Gullah people.
-gumbe|Jamaica's Maroons took this drum to Freetown in 1800.
-gumbe:US|Both remember a drum called gumbe.
-gumboot|Both make rhythm with what's on their feet: {a} and {b}.
-gwoka|Guadeloupe's gwoka may be named after Congo's ngoma.
-hags|Both tell of a woman who sheds her skin at night.
-hags:NG|Both have stories about who to fear at night.
-hags:SN|Both have stories about who to fear at night.
-headwrap|Women in both tie their headwraps up high.
-henna|Brides in both have their hands painted with henna.
-hibiscus|Both steep one red flower: {a} and {b}.
-hibiscus:BR|Hibiscus ends up in the kitchen in both.
-hibiscus:US|Both pour a red drink when people gather.
-highlife|Both are in the story of highlife.
-hindewhu|A whistle from Central Africa's forests inspired an American jazz hit.
-hip-hop|Jamaica's sound systems helped to start hip-hop in the Bronx.
-hoppin-john|Both cook beans and rice together in one pot.
-injera|Both eat a sour, spongy flatbread: {a} and {b}.
-iru|Both put strong fermented seeds in their soup.
-jam-bull|Both have a masked dancer in horns.
-johnnycake|Both eat johnnycake.
-jollof|Both cook rice, tomato and spice in one pot: {a} and {b}.|Both cook {a}: rice, tomato and spice in one pot.
-jonkonnu|In both, masked dancers have come out at Christmas.
-jouvert|Both start Carnival before the sun is up.
-juba|Both have danced the juba.
-juju-music|Jùjú has a bit of both in it.
-jumbie|Both have a word for a spirit: {a} and {b}.|In both, a ghost is a {a}.
-kanem|Parts of both once belonged to the Kanem-Bornu empire.
-kanga|Both wear a printed cloth with a message on it: {a} and {b}.
-kenkey|One dish of boiled corn dough: {a} and {b}.
-kente|Both wear kente with pride.
-kilwa-coins|Coins made in Tanzania turned up off the coast of Australia.
-kizomba|Both are in the story of kizomba.
-knocking-kicking|Both know a fight made of kicks and head butts.
-kofia|Men in both wear one round cap.
-kohl|People in both line their eyes with kohl.
-kola|The kola nut means something in both.
-kompa|Both dance to kompa.
-kora|Families in both pass the kora from parent to child.
-kuduro|Both are in the story of kuduro.
-kuli-kuli|Both fry peanuts into one hard, crunchy snack.
-la-bamba|Both may be in the roots of La Bamba.
-late-chameleon|Both tell of the chameleon who brought God's message too late.
-legba|In both, people call on Legba first, because he opens the gate.
-leuk|One clever hare, one clever rabbit, and the same tricks.
-livingstone|The men who carried Livingstone's body tie the two together.
-lobola|In both, families agree on cattle before a wedding: {a} and {b}.
-loogaroo|Both fear someone in the night, and the name is French.
-loose-hair|In both, people say to burn or hide your loose hair.
-loot-kandake|The name Candace comes from the queens of Kush.
-loot-pwo|Both dance Pwo, the perfect woman.
-lyres|Both play a harp with two arms and a bar: {a} and {b}.
-mageu|Nearly one word for a sour maize drink: {a} and {b}.
-malagasy-virginia|Some Black families in Virginia have roots in Madagascar.
-malcolm-cairo|Malcolm X's dream of African unity ran through both.
-mancala|Both have sown seeds round a board: {a} and {b}.|Both have sown seeds round a board called {a}.
-mandazi|Both fry mandazi for breakfast.
-mandela-oujda|Mandela's road to freedom ran through both.
-manicongo|Both know one round groundnut.
-marimba-pacific|Both play the marimba for their saints and their dead.
-marimba-word|Mexico's marimba has a name from Central Africa.
-marimbondo|Nearly one word for a wasp: {a} and {b}.|In both, a wasp is a {a}.
-marimbula|Both play music by plucking metal keys: {a} and {b}.
-mary-prince|Mary Prince's life ran through both.
-mati-work|Surinamese women took the word mati with them to the Netherlands.
-matoke|Both steam green bananas: {a} and {b}.|Both steam green bananas and call them {a}.
-mauby|Both boil one bitter bark: {a} and {b}.|Both boil one bitter bark and call it {a}.
-mawu-lisa|Mawu and Lisa, the moon and the sun, are named in both.
-mbalax|Both are in the beat of mbalax.
-mbube|One of America's most famous songs is Zulu.
-melhfa|Women in both wrap themselves in one long cloth.
-merikins|The Merikins' road to freedom ran through both.
-merrick|Jamaicans who sailed back to Africa tie the two together.
-metal|Craftspeople in both cut patterns into metal by hand.
-midwives|Midwives in both keep the old knowledge alive.
-milk-tooth|In both, children give a lost tooth to an animal and ask for a new one.
-mocambique|Brazil's Rosary processions remember both.
-mocambique:BR|Brazil's Rosary processions remember {o}.
-mofongo|Both have pounded food in a wooden mortar.
-moraingy|Both box with bare fists to the beat of a drum.
-mud-mosques|Both build mosques out of earth.
-negritude|Both are in the story of Négritude.
-nganga|Nearly one word for a healer: {a} and {b}.
-nganga:CU|An old word for a healer lives on in both.
-ngoma-kongo|In both, people say ngoma for a drum.
-ngombe|In both, there are people who call a cow ngombe.
-nguzo-saba|Swahili words to live by tie the two together.
-nine-night|Both sit up for nine nights with the dead.
-nine-night:GH|Both mark set days for the dead.
-nkosi|One hymn has been the anthem of both.
-nollywood|Both watch Nollywood.
-not-only-britain|Both have had laws that punish gay sex, and not from Britain.
-nsibidi|One brotherhood has written in signs in both.
-nsima|Both live on one stiff maize meal: {a} and {b}.
-nubian-vault|Builders in both make the Nubian vault out of mud.
-ogun|People in both call on Ògún, the spirit of iron.
-okra-gumbo|Okra and gumbo are close to words from both.
-okra-gumbo:US|An American name for this pod is close to a word from {o}.
-oodgeroo|The poet Oodgeroo's journey ran through both.
-order-of-nature|Colonial laws against gay sex ran through both.
-oshun|Both honor her for sweet water and love: {a} and {b}.
-palm-nut-soup|Both make soup from red palm fruit.
-pan-african-1900|Both are in the story of the first Pan-African Conference, in 1900.
-pan-african-congress|Both are in the story of Manchester, where Africa's freedom was planned in 1945.
-papa-bois|Both have an old man who guards the forest.
-peter-jackson|The boxer Peter Jackson ties the two together.
-pigeon-pea|Both eat one small pea: {a} and {b}.
-pikin|Nearly one word for a child: {a} and {b}.|In both, a child is a {a}.
-pinda|Nearly one word for a peanut: {a} and {b}.|In both, a peanut is a {a}.
-piri-piri|Nearly one word for a hot pepper: {a} and {b}.|Both call a hot pepper {a}.
-puff-puff|Both fry little balls of sweet dough: {a} and {b}.
-quadrille-dress|On national days, both wear a ruffled skirt and a headtie.
-quarshie|Cocoa from Bioko took root in Ghana.
-queensland-sugar|Sugar money and forced work tie the two together.
-quilombo|One word for a place where you belong: {a} and {b}.
-radio-cairo|Radio Cairo spoke Swahili, and it tied the two together.
-rasta-home|Rastafari has a home in both.
-reggae|Both are in the story of reggae.
-reggaeton|Both had a hand in reggaeton.
-regla|One brotherhood has kept its lodges in both.
-rice|African rice has fed both.
-rodney|Walter Rodney's life ran through both.
-roosevelt-brown|Roosevelt Brown took Black Power from Bermuda to Melbourne.
-rundown|Both cook food in coconut milk until it turns to oil.
-russwurm|John Russwurm's life ran through both.
-sabi|In both, sabi means know.
-salsa-africa|Both are in the story of salsa.
-samba|Both have a dance with a name like samba.
-samba:UY|Both have dances with names that are probably African.
-sankofa|Both know sankofa: go back and fetch what you forgot.
-sao-jose|The last voyage of the São José ties the two together.
-sape|Men in both have made an art of dressing very well.
-schomburg|Arturo Schomburg went to Spain to find a Black painter.
-sesame|In both, sesame is benne.
-shekere|Both shake a gourd in a net of beads: {a} and {b}.
-shipmates|In both, people who'd lived through one ship called each other family.
-shipmates:AO|A word for a boat became a word for family.
-slit-drum|Both talk with a hollow log: {a} and {b}.
-soca|Both are in the sound of soca.
-son-cubano|Both are in the story of Cuba's son.
-sorghum-beer|Both brew thick, sour beer from sprouted grain.
-soukous|Congo's fast guitars are in the music of both.
-spiritual-baptists|Both are in the story of the Spiritual Baptists.
-st-helena|People taken off slave ships passed through both.
-stilts|In both, masked dancers walk on tall stilts.
-sudan-sahel|Both love Sudanese songs.
-susu|Both save money together: {a} and {b}.
-taarab|Both are in the sound of taarab.
-tambo-tobago|Drummers in both change the note with a heel.
-tar-baby|Both tell the story of the tar baby.
-tijaniyya|The Tijaniyya Sufi order has followers in both.
-tonmtonm|Both pound their food and swallow it with sauce: {a} and {b}.
-town-slang|In both, young people mixed up a language of their own: {a} and {b}.
-trelawny|The Maroons of Trelawny Town lived in both.
-ture|Kwame Ture's life ran through both.
-ubuntu|In both, you're a person because of other people.
-ululation|In both, good news gets one high, trilling cry.
-umhlanga|In both, girls cut tall reeds and carry them to the royal house.
-unia|Black people in both joined Marcus Garvey's movement.
-unu|Both have one word for all of you: {a} and {b}.
-vodou|One word for the spirits: {a} and {b}.
-vodou:CD|Haiti's Vodou has roots in both.
-vodou:CDHT|Kongo's spirits still live in Haiti's Vodou.
-waakye|Both cook rice and beans in one pot.
-water-mother|Both tell of a woman who lives in the water: {a} and {b}.
-watermelon|The watermelon and its wild family grow in both.
-wattle-niger|Villages in Niger cook with seeds from an Australian tree.
-xeer|Somali people in both follow one unwritten law.
-yanga|Yanga, who won a free town in Mexico, may have come from Gabon.
-yasuke|Yasuke, a warrior in Japan, may have come from Mozambique.
-yemoja|One mother of the waters: {a} and {b}.
-yongota|Nearly one word for kneeling: {a} and {b}.
-zaffa|In both, weddings start with a loud walk through the street.
-zamrock|Both are in the sound of Zamrock.
-zar|Some people in both make peace with a spirit called the zar.
-zcc|Both have churches that take their name from Zion.
-zombie|Both have a word for a spirit: {a} and {b}.
+abdul-rahman|For everyone who carries Prince Abdul-Rahman's story.
+abeng|For people who come when the horn calls: {a} and {b}.
+ackee|For people who know this tree by nearly one name: {a} and {b}.
+afro-australian-rap|For fans of the rappers with roots in both.
+afro-german|For everyone who got to choose their own name.
+afro-turks|For Afro-Turks tracing their roots to Sudan.
+afrobeat|For lovers of Afrobeat.
+ajami|For people who write African languages in Arabic letters.
+akara|For people who never stop at one bean fritter: {a} and {b}.
+akaya|For people who know this plant by nearly one name: {a} and {b}.
+akonting|For players of the lute with a short string for the thumb.
+aku|For the Krio and Aku families of Freetown and Banjul.
+algiers-1969|For everyone who danced in Algiers in 1969.
+amapiano|For people who can't sit still when amapiano comes on.
+ame|For everyone with a home in the AME Church.
+amo|For students of Anton Wilhelm Amo, born in one and a teacher in the other.
+anansi|For people who grew up on one clever spider: {a} or {b}.
+anansi:US|For anyone who roots for the small trickster who beats the big ones.
+anansi-names|For people who grew up on one clever spider: {a} or {b}.
+atabaque|For everyone who stands when the sacred drums begin.
+attaya|For friends who stay for one more small glass of tea.
+bakhita|For everyone who prays to Saint Bakhita.
+ballroom|For everyone who found a family on the ballroom floor.
+bamboula|For people who feel it when the bamboula starts.
+banjo|For lovers of a gourd with strings and a skin top: {a} and {b}.
+bantu-tooth|For people who say tooth in nearly one word: {a} and {b}.
+baobab|For anyone who has stood under a baobab and looked up.
+barbados-liberia|For families who went from Barbados to Liberia.
+belair|For dancers who know this drum by nearly one name: {a} and {b}.|For dancers who come when the {a} drum calls.
+benedict|For everyone who loves Saint Benedict.
+big-drum|For everyone the Big Drum of Carriacou still remembers.
+big-drum:GD|For the people of {o}, still remembered by Carriacou's Big Drum.
+biguine|For anyone who'd cross a room for a biguine.
+bilal|For everyone who hears the call to prayer and thinks of Bilal.
+bitter-leaf|For people who like their greens a little bitter.
+black-poor|For everyone who traces a story back to Freetown's beginning.
+black-seminoles|For Black Seminoles, wherever they made a home.
+blyden|For readers of Edward Blyden.
+boab|For people who love a tree with a big belly: {a} and {b}.
+bobolo|For people who unwrap their cassava from a leaf: {a} and {b}.|For people who unwrap their {a} from a leaf.
+bongo-flava|For lovers of Bongo Flava.
+boubou|For people who enter a room robe first: {a} and {b}.
+bouki|For anyone who laughs at one hungry fool: {a} and {b}.
+boukman|For everyone who remembers Boukman.
+box-braids|For everyone who has sat for hours for box braids.
+bright-stars|For fans of South Sudan's Bright Stars.
+brisbane-1982|For everyone who stood with Aboriginal people in 1982.
+brotherhoods|For the brotherhoods that crowned their own kings.
+bugali|For people who know this dough by nearly one name.
+buggery-law|For everyone still working for the freedom to love.
+cadence-lypso|For lovers of cadence-lypso.
+cajon|For anyone who hears a wooden box and starts to drum.
+calas|For people who wait by the pan for the next one: {a} and {b}.
+callaloo|For people who were raised on a pot of soft greens: {a} and {b}.|For people who were raised on a pot of {a}.
+canal|For the families of the workers who dug the Panama Canal.
+canal:PA|For the families of the workers from {o} who dug the Panama Canal.
+candombe|For people who follow the candombe drums down the street.
+candombe:UY|For people who hear {o} in the candombe drums.
+capoeira|For anyone who can't walk past a ring of kicks and music: {a} and {b}.
+cassava-leaves|For people who know good cassava leaves take time.
+caul|For everyone who was born with a veil.
+ceebu-jen|For people who cook the whole meal in one pot of rice.
+champeta|For people who turn the speakers up for champeta.
+champeta:CO|For people who hear {o} in Colombia's champeta.
+chapati|For people who tear the chapati and pass it on.
+cimboa|For anyone who can say it all with one string.
+cocolo|For everyone who dances out at Christmas.
+congo-rumba|For lovers of Congolese rumba.
+cornrows|For everyone who has sat between someone's knees to get cornrows.
+coupe-decale|For people who know what to do when coupé-décalé comes on.
+couscous|For people who steam it in nearly the same pot: {a} and {b}.
+crop-over|For everyone who parties when the work is done.
+cuffay|For everyone who stands up like William Cuffay did.
+cumbia|For people who hear cumbia and look for a partner.
+dada-mother|For everyone who has called their mother da or dada.
+dancehall|For people who hear dancehall and head for the floor.
+danmye|For fighters who wait for the drum: {a} and {b}.
+danzon|For couples who still dance the danzón.
+day-names|For everyone named for the day they were born.
+desert-blues|For lovers of the desert blues.
+diablesse|For anyone who checks a beautiful stranger's feet.
+diallo|For everyone who believes in the long way home.
+djembe|For people whose hands know the djembe.
+doek|For people who tie this headscarf and say nearly one word: {a} and {b}.|For people who never leave without their {a}.
+emancipation|For everyone who keeps the day that slavery ended.
+estevanico|For everyone who has walked a long way, like Estevanico.
+ewedu|For people who love their greens slippery: {a} and {b}.
+fanon|For readers of Frantz Fanon.
+fernandino|For Krio families, from Freetown to Bioko.
+festac|For everyone who still talks about FESTAC '77.
+finger-millet|For people who were raised on finger millet.
+fonio|For people who cook with fonio, the tiny grain.
+funge|For people who stir until the arm gets tired: {a} and {b}.|For people who stir the {a} until the arm gets tired.
+garifuna-people|For Garifuna people, wherever home is.
+garrido|For everyone who finds their history in Juan Garrido.
+geez|For everyone who prays in Ge'ez.
+goma|For people who use one word for a drum and a dance: {a} and {b}.
+goma:PK|For everyone who dances the way their ancestors did.
+goober|For people who call a peanut by nearly one name: {a} and {b}.
+green-gold-red|For everyone who feels something when they see green, gold and red.
+guinea-creole|For everyone who says good morning with a bon dia.
+gullah-name|For Gullah people, and the places that may be in their name.
+gumbe|For people who know the drum that left Jamaica for Freetown in 1800.
+gumbe:US|For everyone who remembers the gumbe drum.
+gumboot|For people who make music with their feet: {a} and {b}.
+gwoka|For people who hear a ngoma in the gwoka.
+hags|For everyone who was told about the woman who sheds her skin.
+hags:NG|For everyone who was told who to fear at night.
+hags:SN|For everyone who was told who to fear at night.
+headwrap|For women who tie it high.
+henna|For brides with henna on their hands.
+hibiscus|For people who like it red, cold and sweet: {a} and {b}.
+hibiscus:BR|For people who cook with hibiscus.
+hibiscus:US|For people who pour something red when everyone's together.
+highlife|For lovers of highlife.
+hindewhu|For anyone who hears one whistle and wants to dance.
+hip-hop|For everyone raised on a sound system and a microphone.
+hoppin-john|For people who cook their beans and rice in one pot.
+injera|For people who eat the plate too: {a} and {b}.
+iru|For people who know the smell means good soup.
+jam-bull|For anyone who ran from the masked dancer in horns, then came back.
+johnnycake|For people who want their johnnycake warm.
+jollof|For people who scrape the bottom of the pot: {a} and {b}.|For people who scrape the bottom of the {a} pot.
+jonkonnu|For everyone who follows the masked dancers at Christmas.
+jouvert|For everyone who's up before the sun for Carnival.
+juba|For people who can make a beat with their own body.
+juju-music|For lovers of jùjú music.
+jumbie|For people who don't go out there at night: {a} and {b}.|For people who don't joke about a {a}.
+kanem|For everyone with roots in old Kanem-Bornu.
+kanga|For women who let the cloth do the talking: {a} and {b}.
+kenkey|For people who unwrap their corn dough from a leaf: {a} and {b}.
+kente|For everyone who wears kente with pride.
+kilwa-coins|For anyone who finds an old coin and wants the whole story.
+kizomba|For couples who dance kizomba with their eyes closed.
+knocking-kicking|For fighters who use their heads, and their feet.
+kofia|For men who aren't dressed until the round cap is on.
+kohl|For everyone who lines their eyes with kohl.
+kola|For people who know what it means to be offered kola.
+kompa|For couples who stay on the floor for one more kompa.
+kora|For the families who pass the kora from parent to child.
+kuduro|For people who dance kuduro until they can't.
+kuli-kuli|For people who share the crunchy bits, mostly.
+la-bamba|For everyone who sings La Bamba, whether they know the words or not.
+late-chameleon|For everyone who was told about the chameleon who came too late.
+legba|For everyone who greets Legba first.
+leuk|For anyone who roots for the clever hare, or the clever rabbit.
+livingstone|For everyone who remembers the men who carried Livingstone home.
+lobola|For families who sit down together before a wedding: {a} and {b}.
+loogaroo|For everyone who was told a loogaroo would get them.
+loose-hair|For everyone who was told never to leave their hair lying around.
+loot-kandake|For every Candace, named for a queen.
+loot-pwo|For everyone who dances Pwo, the perfect woman.
+lyres|For players of a harp with two arms and a bar: {a} and {b}.
+mageu|For people who like their maize drink sour: {a} and {b}.
+malagasy-virginia|For Virginia families with roots in Madagascar.
+malcolm-cairo|For everyone who shares Malcolm X's dream of African unity.
+mancala|For people who count the seeds before they move: {a} and {b}.|For {a} players who count the seeds before they move.
+mandazi|For people who want mandazi for breakfast.
+mandela-oujda|For everyone who knows Mandela's road was a long one.
+manicongo|For people who know a round groundnut when they see one.
+marimba-pacific|For people who play the marimba for their saints and their dead.
+marimba-word|For everyone who stops when a marimba starts.
+marimbondo|For anyone who has run from a wasp: {a} and {b}.|For anyone who has run from a {a}.
+marimbula|For people who make music with their thumbs: {a} and {b}.
+mary-prince|For everyone who tells their own story, like Mary Prince.
+mati-work|For women who love women, and call each other mati.
+matoke|For people who like their bananas green and steamed: {a} and {b}.|For people who could eat {a} every day.
+mauby|For people who like it bitter first, then sweet: {a} and {b}.|For people who like their {a} bitter first, then sweet.
+mawu-lisa|For children of Mawu and Lisa, the moon and the sun.
+mbalax|For people who move when mbalax plays.
+mbube|For everyone who knows the one about the lion, and its Zulu name.
+melhfa|For women who wrap themselves in one long cloth.
+merikins|For the families of the Merikins.
+merrick|For the Jamaicans who sailed back to Africa.
+metal|For makers who cut patterns into metal by hand.
+midwives|For everyone a midwife brought into the world.
+milk-tooth|For everyone who gave a lost tooth to an animal and asked for a new one.
+mocambique|For everyone who walks in Brazil's Rosary processions.
+mocambique:BR|For everyone who remembers {o} in Brazil's Rosary processions.
+mofongo|For people who know dinner's coming by the sound of the mortar.
+moraingy|For fighters who box to the beat of a drum.
+mud-mosques|For the builders who make mosques out of earth.
+negritude|For readers of the Négritude poets.
+nganga|For people who know a healer by nearly one word: {a} and {b}.
+nganga:CU|For everyone who keeps an old word for a healer alive.
+ngoma-kongo|For people who hear a drum and say ngoma.
+ngombe|For people who see a cow and say ngombe.
+nguzo-saba|For everyone who lives by the seven principles of Kwanzaa.
+nine-night|For everyone who stays up with the family for nine nights.
+nine-night:GH|For everyone who keeps the days for their dead.
+nkosi|For everyone who stands when this hymn begins.
+nollywood|For people who talk back to a Nollywood film.
+not-only-britain|For everyone still working for the freedom to love.
+nsibidi|For people who can say it with a sign.
+nsima|For people who haven't eaten until they've had it: {a} and {b}.
+nubian-vault|For the builders who raise a roof out of mud.
+ogun|For everyone who calls on Ògún, the spirit of iron.
+okra-gumbo|For people who like their okra good and slippery.
+okra-gumbo:US|For people who say okra or gumbo and mean the same pod.
+oodgeroo|For readers of Oodgeroo's poems.
+order-of-nature|For everyone still working for the freedom to love.
+oshun|For everyone who brings her honey: {a} and {b}.
+palm-nut-soup|For people who like their soup red with palm fruit.
+pan-african-1900|For everyone who still believes in a united Africa.
+pan-african-congress|For everyone who still believes in a free and united Africa.
+papa-bois|For people who ask the old man of the forest before they go in.
+peter-jackson|For fans of the boxer Peter Jackson.
+pigeon-pea|For people who put this small pea in everything: {a} and {b}.
+pikin|For every child, by nearly one word: {a} and {b}.|For every {a}, big or small.
+pinda|For people who call a peanut by nearly one name: {a} and {b}.|For people who can't put down a {a}.
+piri-piri|For people who ask for it hotter: {a} and {b}.|For people who ask for more {a}.
+puff-puff|For people who say one more, then take three: {a} and {b}.
+quadrille-dress|For everyone who wears the ruffled skirt on the big day.
+quarshie|For chocolate lovers, thanks to cocoa from Bioko.
+queensland-sugar|For the families of the people who were made to cut Queensland's sugar.
+quilombo|For people with a word for where they belong: {a} and {b}.
+radio-cairo|For everyone who kept the radio low and listened for freedom.
+rasta-home|For Rastafari, at home in both.
+reggae|For lovers of reggae.
+reggaeton|For people who can't stand still when reggaeton comes on.
+regla|For the brothers who have kept their lodges in both.
+rice|For people who don't call it a meal without rice.
+rodney|For readers of Walter Rodney.
+roosevelt-brown|For everyone who carried Black Power across the sea.
+rundown|For people who cook the coconut milk down until it turns to oil.
+russwurm|For everyone with a story to print, like John Russwurm.
+sabi|For people who sabi.
+salsa-africa|For people who hear salsa and can't stay seated.
+samba|For people with samba in their feet.
+samba:UY|For people with a drum in their feet.
+sankofa|For everyone going back to fetch what they forgot.
+sao-jose|For everyone who remembers the people aboard the São José.
+sape|For people who are never just dressed.
+schomburg|For everyone who goes looking for the history they were told wasn't there.
+sesame|For people who see sesame and say benne.
+shekere|For people who make a gourd sing with beads: {a} and {b}.
+shipmates|For the friends who became family.
+shipmates:AO|For the friends who became family.
+slit-drum|For people who can talk with a hollow log: {a} and {b}.
+soca|For people who know that when soca plays, you wave something.
+son-cubano|For lovers of Cuban son.
+sorghum-beer|For friends who share the pot: {a} and {b}.
+soukous|For people who wait for the guitars to speed up.
+spiritual-baptists|For Spiritual Baptists, and everyone who kept the faith.
+st-helena|For everyone who remembers the people who passed through St Helena.
+stilts|For anyone who looks up when the stilt dancers come.
+sudan-sahel|For lovers of Sudanese songs.
+susu|For people who trust each other with the money: {a} and {b}.
+taarab|For people who know taarab goes best late at night.
+tambo-tobago|For drummers who change the note with a heel.
+tar-baby|For everyone who was told about the tar baby.
+tijaniyya|For everyone who follows the Tijaniyya path.
+tonmtonm|For people who swallow and don't chew: {a} and {b}.
+town-slang|For people who made up their own way to talk: {a} and {b}.
+trelawny|For the Maroons of Trelawny Town.
+ture|For everyone who says Black Power, like Kwame Ture.
+ubuntu|For people who are who they are because of other people.
+ululation|For the auntie who starts the cry when the news is good.
+umhlanga|For the girls who carry the tall reeds to the royal house.
+unia|For everyone whose family marched with Marcus Garvey.
+unu|For all of you, in one word: {a} and {b}.
+vodou|For people who know the spirits by nearly one word: {a} and {b}.
+vodou:CD|For everyone who serves the spirits.
+vodou:CDHT|For everyone who serves Kongo's spirits in Haiti's Vodou.
+waakye|For people who cook their rice and beans in one pot.
+water-mother|For everyone who was told about the woman in the water: {a} and {b}.
+watermelon|For everyone who knows where the watermelon comes from.
+wattle-niger|For cooks who will try a seed from anywhere.
+xeer|For Somali people, on every side of the border.
+yanga|For everyone who remembers Yanga and his free town.
+yasuke|For everyone who tells the story of Yasuke.
+yemoja|For children of one mother of the waters: {a} and {b}.
+yongota|For people who kneel, and say it in nearly one word: {a} and {b}.
+zaffa|For everyone who hears the drums in the street and knows it's a wedding.
+zamrock|For people who like their rock from Zambia.
+zar|For everyone who has made peace with a spirit.
+zcc|For everyone whose church has Zion in its name.
+zombie|For people who don't say this word after dark: {a} and {b}.
+adinkra|For people who wear what they mean in adinkra.
+adrue|For everyone who was told to drink the root tea and get better.
+afcon|For everyone who loses their voice when the Cup of Nations is on.
+black-eyed-pea|For people who never skip their black-eyed peas.
+cabildos|For everyone whose people kept a king, a queen and a drum.
+calypso|For people who say it best in a calypso.
+comfa|For everyone who dances until an ancestor comes.
+dakar-66|For everyone who wishes they'd been in Dakar in 1966.
+fort-mose|For everyone who remembers the free people of Fort Mose.
+fugu|For people who look their best in a smock: {a} and {b}.
+goje|For anyone who can say it all with one string: {a} and {b}.
+kitenge|For people who can never have enough cloth: {a} and {b}.|For people who can never have enough {a}.
+konbit|For neighbors who turn up to help.
+lamba|For women who let the cloth do the talking: {a} and {b}.
+makossa|For everyone who sings along to the mama-se, mama-sa part.
+mau-mau-locs|For everyone who wears their locs with pride.
+muntu|For people who call a person by nearly one word: {a} and {b}.
+mvet|For people who'd stay up all night for a good story.
+paime|For people who unwrap their corn dough from a leaf: {a} and {b}.
+palenque-town|For everyone who kept the language alive.
+punta|For people whose feet already know the punta.
+sagbata|For everyone who knows the god of the earth: {a} and {b}.
+saramaka|For the Saramaka, and the people they came from.
+say-twice|For people who say it twice: {a} and {b}.
+sweetgrass|For weavers who coil and sew their baskets by hand.
