@@ -23,7 +23,7 @@ function brief(t){return t.places?{id:t.id,title:t.title,summary:t.line,countrie
 function full(t){if(!t.places)return{title:t.title,summary:t.line,people:t.who.map(function(w){return{name:w.n,where:w.at,what:w.what,relation:w.rel}}).slice(0,14)};
  return{title:t.title,summary:t.line,text:t.long,places:t.places.map(function(p){return{country:land(p.c),people:p.who,name:p.name,text:p.text}}),grade:t.g,why_this_grade:t.because,connections:(t.joins||[]).slice(0,4).map(function(j){return{grade:j.g,what:j.rel,why:j.why}}),has_recording:!!t.voice}}
 function go(h){if(location.hash.slice(1)!=h)location.hash=h}
-var PAGES={home:"home",play:"play",listen:"listen",compare:"compare","culture wall":"wall","family trees":"family","looted treasures":"looted","for historians":"workroom",bibliography:"bibliography",about:"about"};
+var PAGES={home:"home",play:"play","ludi game":"ludi","ludo game":"ludi",listen:"listen",compare:"compare","culture wall":"wall","family trees":"family","looted treasures":"looted","for historians":"workroom",bibliography:"bibliography",about:"about"};
 var DO={
  search_gallery:function(a){var r=search(a.query,a.country);return r.length?{matches:r}:{matches:[],note:"Nothing in the gallery matches that."}},
  open_artifact:function(a){var id=String(a.id||"").replace(/^s-/,""),t=by[id]||fam[id]||fam["f-"+id];if(!t)return{error:"No artifact has that id. Search first."};go(t.places?"s-"+t.id:"f-"+t.id);return full(t)},

@@ -1078,3 +1078,5 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 }
 @media(max-width:600px){.frow{gap:6px;padding:0 22px}.fb{min-height:38px;padding:0 1px;font-size:clamp(10.5px,3.05vw,13px)}}
 @media(max-width:350px){.ties{gap:12px}.tc .tx{padding-left:10px;padding-right:8px}.tc .meter i{width:7px;height:8px}.tc .sure,.tc .sure b{font-size:11px}.tc .sr{gap:3px 5px}}
+/* ten friends now: on phones the credits hold a readable size and wrap evenly */
+@media(max-width:720px){.fby{font-size:10px;line-height:1.6;letter-spacing:-.015em;text-wrap:pretty}}
