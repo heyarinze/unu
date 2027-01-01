@@ -1147,3 +1147,13 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 
 /* the cloth to take home */
 .knot .ckb{display:flex;align-items:center;width:max-content;margin-top:16px;background:#f7c62f;color:#1d1530}
+
+/* two places on one artifact, and what each source backs up */
+.srcs .backs{display:block;font-size:14px;line-height:1.45;color:var(--soft)}.srcs>.small{margin:0 0 6px}
+.prb{max-width:1040px;margin:56px 0 0}.prb h2{font-size:24px;margin:0 0 14px}.prb .x{font-style:normal;color:var(--soft)}
+.prs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 20px}.prs select{font:650 16px/1.2 var(--body);min-height:44px;padding:0 10px;border:2px solid var(--ink);border-radius:0;background:var(--patch);color:var(--ink);max-width:100%}
+.plk{border-top:3px solid var(--gold,#f8c630);padding-top:12px}.srcs .sn{display:inline-block;min-width:1.5em;font-weight:650}.srcs .sn~.backs{padding-left:1.5em}
+.pws{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 32px}.pw h3{font-size:16px;margin:0 0 4px}.pw p{margin:0;font-size:16px;line-height:1.55}.pw p+p{margin-top:8px}
+.prb.top{margin:22px 0 28px;padding:20px 22px;background:var(--patch)}.prb.top h2{font-size:20px}.prb.top .pws{grid-template-columns:1fr;gap:14px}
+.rf{font-size:.8em;text-decoration:none}@media(max-width:700px){.pws{grid-template-columns:1fr}.prb{margin-top:40px}.pw p{font-size:15px}}
+.prb:not(.top) .plk{border:0;padding:0}@media(max-width:700px){.prs{flex-wrap:nowrap}.prs select{flex:1 1 0;min-width:0}.prb:not(.top) .plk{border-top:3px solid #f8c630;padding-top:12px}}
