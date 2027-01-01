@@ -47,3 +47,4 @@
 /* a small ticket, smaller still on phones */
 #tg .tg-go{--p:45px;min-height:44px;gap:23px;padding:0 17px 0 12px;font-size:14px}#tg .tg-go svg{width:22px;height:22px}#tg .tg-go::after{top:9px;bottom:9px}
 @media(max-width:820px){#tg .tg-go{--p:37px;min-height:38px;gap:18px;padding:0 13px 0 10px;font-size:12.5px}#tg .tg-go svg{width:18px;height:18px}#tg .tg-go::after{top:8px;bottom:8px}}
+.tg .tg-one,.tg-p .tg-one{display:inline-block;margin:10px 0 12px;padding:5px 10px;border-radius:6px;background:#c9301c;color:#fff;font-weight:700;font-size:13px;line-height:1.3}
