@@ -103,7 +103,6 @@ gullah-name|For Gullah people, and the places that may be in their name.
 gumbe|For people who know the drum that left Jamaica for Freetown in 1800.
 gumbe:US|For everyone who remembers the gumbe drum.
 gumboot|For people who make music with their feet: {a} and {b}.
-gwoka|For people who hear a ngoma in the gwoka.
 hags|For everyone who was told about the woman who sheds her skin.
 hags:NG|For everyone who was told who to fear at night.
 hags:SN|For everyone who was told who to fear at night.
@@ -301,3 +300,6 @@ sagbata|For everyone who knows the god of the earth: {a} and {b}.
 saramaka|For the Saramaka, and the people they came from.
 say-twice|For people who say it twice: {a} and {b}.
 sweetgrass|For weavers who coil and sew their baskets by hand.
+mami-wata|For people who know the woman with the snakes: {a} and {b}.
+mangu|For people who mash it before they eat it: {a} and {b}.
+morna|For lovers of a homesick song.
