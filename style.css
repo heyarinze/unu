@@ -1010,3 +1010,71 @@ main>[data-room=game]:not(.page){--c1:#1c1631}.dk main>[data-room=game]:not(.pag
 /* no leftover blue on For Historians or on buttons without a room */
 .page[data-room=game]{--c1:#1c1631;--on:#fff}.dk .page[data-room=game]{--c1:#51487a}
 @media(max-width:720px){.intro div>p{display:none}.intro .wfilm{margin-top:0}}
+
+/* ---- white space: one scale for the whole site. Small things, set well apart.
+   Buttons look smaller than they are to tap: the gaps around them belong to the finger ---- */
+.btn{border-width:1.5px}.chip{border-width:1.5px}
+@media(min-width:821px){
+.page{padding-top:60px}.page h1{font-size:36px}.page h1+.lead{margin-top:18px!important}.page .lead{font-size:18px;line-height:1.65}
+.page section{padding-top:60px}.page section>h2{margin-bottom:20px}section.block{padding-top:84px}.block>h2{margin-bottom:20px}
+.set{padding-top:72px}.set h2{margin-bottom:22px;font-size:23px}.set .wrap p{margin:-10px 0 24px}.famband{margin-top:88px;padding:72px 0 80px}
+.ties{gap:20px}.tc .tx{padding:15px 15px 18px}.tc .pls{margin-bottom:10px}.tc .th{margin-top:7px;line-height:1.5}.tc .sure{padding-top:16px}
+.fams,.famband .fams{gap:20px}.fams a{padding:20px 20px 22px}.fams b{line-height:1.25}.fams a>span:not(.go2){line-height:1.5;margin-top:5px;margin-bottom:16px}
+.chips{gap:10px;margin:28px 0 32px}.chip{min-height:38px;padding:0 14px;font-size:14px}.btn{min-height:44px;font-size:15px}
+.brow{padding-top:64px!important}.cmp{padding-bottom:10px}.filters{padding:18px 0 10px}
+.tiehead{padding-top:48px;padding-bottom:56px;gap:32px 72px}.tiehead .cx{margin-bottom:18px}.tiehead .lead{margin:22px 0 24px}.read2 p{line-height:1.7}
+.tie .lands{max-width:1120px;padding:0 clamp(16px,4vw,40px);gap:20px}.lands .tx{padding:20px 20px 24px}.nextp{margin-top:72px;gap:20px}.srcs{margin-top:32px}.srcs li{padding:6px 0}
+.rel{padding-top:52px}.link{padding:24px 0 22px}.seams{gap:32px 40px;margin-top:30px}section.block.conf{padding-top:64px}.conf .seams{gap:24px 36px;margin-top:22px}
+.page .secl,.page .sec>summary{min-height:88px;padding-top:20px;padding-bottom:20px;gap:6px}.page .sec>summary h2,.page .secl b{font-size:20px}.page>.secl{margin-top:48px}
+.weave{padding-top:60px}.weave .lead{margin:18px 0 30px}.wrow{margin-bottom:36px}.knot{margin-top:32px;margin-bottom:32px}.wallp{padding-top:60px}.wallp .lead{margin:18px 0 28px}.weave h1,.wallp h1{font-size:36px}.wallp .wrap{padding-bottom:20px}.tc .lt{margin-top:12px}.famband .btn{margin-top:32px}
+#ll .ties{max-width:1120px;padding:0 clamp(16px,4vw,40px);grid-template-columns:repeat(4,minmax(0,1fr))}
+.page .ab section{padding:34px 0 38px}.ab section p{line-height:1.65}.ab section p+p{margin-top:16px}.abf{margin:20px 0 44px}
+.roomhead .wrap{padding-top:44px}[data-room=game]>.roomhead .wrap{padding-bottom:40px}.game{padding:60px 0 72px}
+.pieces{gap:24px;max-width:1120px;margin:0 auto;padding:56px clamp(16px,4vw,40px) 0}.pieces li,.pieces li.w{grid-column:span 3}.pieces li{border-radius:18px;overflow:hidden}.pc .tx{padding:16px 17px 22px}.pc h2,.pc h3{font-size:16px;line-height:1.25}.pc p{line-height:1.5}.pc .big{font-size:26px}
+footer{margin-top:96px;padding:56px 0 64px}.filmp video{margin:36px 0 44px}
+}
+@media(max-width:820px){
+/* edges: everything lines up 22px in */
+.wrap,.set .wrap,.cmp{padding-left:22px;padding-right:22px}.ties,.lands,.more,.brow+.cmp,.weave .wrap,.wallp .wrap{padding-left:22px;padding-right:22px}
+.look .hero{margin-left:-22px;margin-right:-22px}.look figcaption{padding-left:22px;padding-right:22px}.lk.chips:has([data-lpk]){margin-right:-22px!important;padding-right:22px}
+.fby{font-size:min(calc((100vw - 44px)*.0293),12px)}
+.thr-say,.knot{padding-left:22px;padding-right:22px}.knot{margin-top:28px;margin-bottom:28px}.tc .lt{margin-top:10px}.famband .btn{margin-top:26px}
+.weave{padding-top:36px}.weave .lead{margin:14px 0 26px}.wallp{padding-top:36px}.wallp .lead{margin:14px 0 24px}
+body{line-height:1.6}main .lead,main .lead.long,main .roomhead p,main .read,.page[data-room=game]>.lead{line-height:1.65}
+main h1,.piece h1{font-size:23px}main h2,.trd h2{font-size:17.5px}
+.page,.page[data-room=game]{padding-top:36px}.page h1+.lead,.page[data-room=game]>h1+.lead{margin-top:14px!important}.page[data-room=game]>.lead{margin-bottom:22px}
+.page section{padding-top:44px}section.block{padding-top:68px}.block>h2{margin-bottom:16px}
+/* small controls with room between them */
+.btn,.wrow .btn{min-height:40px;padding:0 15px;font-size:14px}main .chips,.page[data-room=game] .chips{gap:10px;margin:24px 0 28px}main .chip{min-height:34px;padding:0 12px;font-size:13px}
+main .lk.chips{margin-bottom:20px}.hear .listen{min-height:40px;font-size:14px}.hear{margin-bottom:18px}
+/* home */
+.intro{padding-top:26px}.brow{padding-top:44px!important}.brow h2{font-size:25px}.cmp{padding-bottom:14px}.picker{gap:4px}.filters{padding:18px 0 10px}
+.set{padding-top:64px}.set h2{margin-bottom:20px;font-size:17.5px;line-height:1.25}.set .wrap p{margin:-8px 0 22px;font-size:14.5px;line-height:1.6}.more{margin-top:24px}
+.famband{margin-top:72px;padding:60px 0 64px}
+.ties,.fams{gap:16px}.tc .tx{padding:12px 13px 15px}.tc .cx{font-size:14.5px;line-height:1.25}.tc .th,.ties>li .tc .th{margin-top:6px;font-size:13px;line-height:1.5}.tc .sure{padding-top:12px}
+.fams a{padding:15px 14px 16px;border-width:1.5px}.fams b{font-size:14.5px;line-height:1.25}.fams a>span:not(.go2){margin-top:5px;margin-bottom:14px;line-height:1.5}.fams .go2{min-height:32px;padding:0 10px 0 9px;font-size:12.5px;gap:6px}.fams .go2 svg{width:15px;height:15px}
+.seams{gap:26px;margin-top:24px}section.block.conf{padding-top:56px}.conf .seams{gap:18px;margin-top:20px}.conf .seams li{gap:4px 9px}
+.usa,.ctry{gap:12px;margin-top:20px}
+/* an artifact's page */
+.tiehead{gap:30px;padding-bottom:44px}.tieline{margin-bottom:14px}.read2 h1{margin-bottom:20px}.tiehead .lead{margin:20px 0 22px;font-size:16px;line-height:1.5}.read2 p{line-height:1.68}.tiehead .sure{margin:26px 0}
+.pic figcaption,.hero figcaption{line-height:1.55}.rel{padding-top:44px}.link{padding:20px 0 18px}.link p,.join p{margin-top:9px;line-height:1.6}
+.srcs{margin-top:36px}.srcs h2{margin-bottom:8px}.srcs li,.srcs summary{padding:6px 0;line-height:1.5}
+.lands{gap:16px;margin-top:14px}.lands .tx{padding:14px 14px 18px}.lands h2{font-size:16px}.lands p{margin-top:8px;line-height:1.55}.nextp{margin-top:56px;gap:14px}
+.bgrp{padding:26px 0;gap:16px}.bgrp ul{gap:14px}.bgrp li{padding:13px 14px 15px}.facts{margin:26px 0}.facts div{padding:11px 0}
+/* rooms and the games */
+.roomhead .wrap{padding-top:34px;padding-bottom:32px}.roomhead p{margin-top:12px}[data-room=game]>.roomhead .wrap{padding-bottom:30px}
+.pieces,.pieces.pieces{gap:16px;padding:22px}.pc .tx{padding:13px 13px 17px}.pc h2,.pc h3{font-size:14px;line-height:1.3}.pc p{margin-top:5px;line-height:1.5}
+.game{padding:36px 0 56px}.rls{gap:12px;margin:22px 0 28px}.game .say{line-height:1.5}
+/* About */
+.ab .say{margin:0 0 26px;font-size:19px;line-height:1.45}.page .ab section{padding:28px 0 30px;gap:6px}.ab section p{line-height:1.68}.ab section p+p{margin-top:14px}.hwi{margin:20px 0 24px}.page .ab .credits li{margin-bottom:8px;line-height:1.55}.abf{margin-bottom:34px}
+/* Listen */
+.page .lpl li:not(.past){padding:4px 0}.lpl button{padding:10px 2px;gap:14px}.lpl .lpt>span{line-height:1.5}.lpw{margin-bottom:22px;line-height:1.6}.lpn{margin:18px 0 14px}
+/* For Historians */
+.page>.secl{margin-top:30px}.page .secl,.page .sec>summary{min-height:72px;padding-top:16px;padding-bottom:16px;gap:4px}.page .sec>summary h2,.page .secl b{font-size:16.5px}.page .secl span,.page .sec>summary span{font-size:13.5px;line-height:1.5}
+.secb{padding:12px 0 44px}.secb>p{line-height:1.65;margin-bottom:1.1em}.secb>h3{margin:32px 0 10px}.secb li{margin-bottom:11px;line-height:1.6}.page .cl>summary{padding:13px 0}.cl>p{line-height:1.6;margin-bottom:12px}
+.page[data-room=game] .row{padding:20px 0}.page[data-room=game] .row p{line-height:1.6;margin-top:7px}.page .cites li{padding-top:15px;padding-bottom:15px;line-height:1.55}.cites .bc{margin-top:5px}
+.filmp video{margin:28px 0 34px}
+footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px}.fnv{gap:4px 36px}.fbs{margin-top:22px;padding-top:18px}
+}
+@media(max-width:600px){.frow{gap:6px;padding:0 22px}.fb{min-height:38px;padding:0 1px;font-size:clamp(10.5px,3.05vw,13px)}}
+@media(max-width:350px){.ties{gap:12px}.tc .tx{padding-left:10px;padding-right:8px}.tc .meter i{width:7px;height:8px}.tc .sure,.tc .sure b{font-size:11px}.tc .sr{gap:3px 5px}}
