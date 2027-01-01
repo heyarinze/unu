@@ -34,4 +34,4 @@ Every card links to its sources, and every picture's caption names who made it a
 
 ## Voice agent
 
-Victoria, the voice agent, is powered by [Aethex](https://aethexai.com). Her calls go through `api/guide/[action].mjs`, which runs on Vercel and needs `AETHEX_API_KEY` in the project's environment variables. The "Take a tour" button stays hidden until the key is there. Set `GUIDE_OFF` to `1` to switch her off and `GUIDE_DAILY` to change how many tours a day the whole site gets (40 unless set). Redeploy after changing either.
+Binta, the voice agent, is powered by [Aethex](https://aethexai.com). Her calls go through `api/guide/[action].mjs`, which runs on Vercel and needs `AETHEX_API_KEY` in the project's environment variables. The "Take a tour" button stays hidden until the key is there. Set `GUIDE_OFF` to `1` to switch her off and `GUIDE_DAILY` to change how many tours a day the whole site gets (40 unless set). Redeploy after changing either.
