@@ -32,8 +32,6 @@
 .has-lp #tg{--up:66px}
 /* the About page explains the voice agent only where it is switched on */
 .vg{display:none}.has-vg .vg{display:block;margin-top:14px}
-/* keeps its shape over the navy footer; the outline matches the page everywhere else */
-.tg-go{border:2px solid var(--ground)!important}
 @media(max-width:1400px){footer>.wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 /* the button wears the logo's own U: the yellow one on navy, the red one on the pale button in dark mode */
 .dk #tg .tg-go svg path{fill:#c9301c}
@@ -42,3 +40,7 @@
 @keyframes tgun{0%,82%{transform:none;animation-timing-function:cubic-bezier(.5,0,.2,1)}87%,95%{transform:rotate(180deg);animation-timing-function:cubic-bezier(.5,0,.2,1)}100%{transform:rotate(360deg)}}
 .calm #tg .tg-go svg{animation:none}
 @media(prefers-reduced-motion:reduce){#tg .tg-go svg{animation:none}}
+/* the button is a ticket: a stub for the U, a line to tear along and punched ends. The thin outline keeps its shape over the navy footer */
+#tg .tg-go{--p:60px;gap:29px;padding:0 24px 0 16px;border:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(1.5px 0 var(--ground)) drop-shadow(-1.5px 0 var(--ground)) drop-shadow(0 1.5px var(--ground)) drop-shadow(0 -1.5px var(--ground)) drop-shadow(0 8px 12px #1c163140)}
+#tg .tg-go::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);--m:radial-gradient(circle 7px at var(--p) 0,#0000 96%,#000),radial-gradient(circle 7px at var(--p) 100%,#0000 96%,#000),radial-gradient(circle 3px at 0 50%,#0000 92%,#000) 0 0/100% 9px round,radial-gradient(circle 3px at 100% 50%,#0000 92%,#000) 0 0/100% 9px round;-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect}
+#tg .tg-go::after{content:"";position:absolute;left:calc(var(--p) - 1px);top:11px;bottom:11px;width:2px;background:repeating-linear-gradient(var(--ground) 0 3px,#0000 3px 7px);opacity:.55}
