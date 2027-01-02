@@ -33,20 +33,25 @@ function its(s,k){return ital(s,works("sources",k||s))}
 function cite(p,t){return itp(p,t).replace(/\[([\d,]+)\]/g,function(_,k){return k.split(",").map(function(n){var s=p.src.filter(function(q){return q.k==n})[0];return s?!s.u?'<span class="src" title="'+esc(s.a+": "+s.t)+'">'+n+"</span>":'<a class="src" href="'+http(s.u)+'" target="_blank" rel="noopener" title="'+esc(s.a+": "+s.t)+'" aria-label="Source '+n+": "+esc(s.t)+'">'+n+"</a>":""}).join("")})}
 /* the film. Each new version gets its own address, so a phone never joins part of an old file to part of a new one. Small screens get a lighter copy */
 var FILMV="60";function filmSrc(x){return"film/"+(Math.min(screen.width,screen.height)<=600?"unu-phone":"unu")+".mp4?v="+FILMV+(x||"")}
-/* when the film fails to load, try again after a pause, since a phone's connection often drops for a moment. The third try downloads the whole file plainly, for phones whose player can't stream it. After that, try again when the phone is back online, the page is opened again, or someone presses Try again */
-function filmUI(v){var n=0,at=0,from=0,run=0,timer=0,busy=false,gave=false,blob="",note=main.querySelector(".fbad"),WAIT=[1000,3000,6000];
+/* iPhones and iPads get the film as a stream of small complete files, which their player is built for */
+var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);function filmHls(x){return"film/v"+FILMV+"/film.m3u8"+(x||"")}
+/* when the film fails to load, try again after a pause, since a phone's connection often drops for a moment. Each try takes another route: the plain file, then the whole file downloaded first, for phones whose player can't stream it. Every try gets a new player: in Safari, one that has failed once says it's playing and stays at 0:00. After that, try again when the phone is back online, the page is opened again, or someone presses Try again */
+function filmUI(v){var n=0,at=0,from=0,run=0,timer=0,busy=false,gave=false,want=false,blob="",note=main.querySelector(".fbad"),WAIT=[1000,3000,6000];
 function done(){return!v.isConnected}
 function tidy(){document.removeEventListener("visibilitychange",back);window.removeEventListener("online",back);if(blob)URL.revokeObjectURL(blob)}
-function set(u){if(done())return tidy();busy=false;v.src=u;v.load()}
-function again(){if(done())return tidy();n++;if(n!=2)return set(filmSrc("&again="+Date.now()));
-var me=++run;note.hidden=false;fetch(filmSrc("&whole="+Date.now())).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){if(done())return tidy();if(me!=run)return;if(blob)URL.revokeObjectURL(blob);set(blob=URL.createObjectURL(b))}).catch(function(){if(me!=run)return;busy=false;fail()})}
+function set(u){if(done())return tidy();busy=false;var old=v,s;v=old.cloneNode(true);v.removeAttribute("src");s=v.querySelector("source");s.src=u;s.type=/m3u8/.test(u)?"application/vnd.apple.mpegurl":"video/mp4";wire();old.pause();old.replaceWith(v)}
+function again(){if(done())return tidy();n++;if(n!=2)return set(IOS&&n>2?filmHls("?again="+Date.now()):filmSrc("&again="+Date.now()));
+var me=++run;fetch(filmSrc("&whole="+Date.now())).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){if(done())return tidy();if(me!=run)return;if(blob)URL.revokeObjectURL(blob);set(blob=URL.createObjectURL(b))}).catch(function(){if(me!=run)return;busy=false;fail()})}
 function fail(){if(busy||gave)return;if(v.currentTime)at=v.currentTime;from=at;if(n>=WAIT.length){gave=true;note.hidden=false;return}busy=true;timer=setTimeout(again,WAIT[n])}
 function restart(){clearTimeout(timer);run++;n=0;gave=false;busy=true;note.hidden=true;again()}
 function back(){if(done())return tidy();if(gave&&!document.hidden)restart()}
-v.addEventListener("play",function(){if(A)A.pause()});
-v.addEventListener("timeupdate",function(){if(v.currentTime)at=v.currentTime;if(at>from+5)n=0});
-v.addEventListener("loadedmetadata",function(){gave=false;note.hidden=true;if(at&&!v.currentTime)v.currentTime=at});
-v.addEventListener("error",function(e){if(e.target.tagName!="TRACK")fail()},true);
+function wire(){var me=v;function on(k,f,c){me.addEventListener(k,function(e){if(me==v)f(e)},c)}
+on("play",function(){want=true;if(A)A.pause()});
+on("pause",function(){if(!v.error)want=false});
+on("timeupdate",function(){if(v.currentTime)at=v.currentTime;if(at>from+5)n=0});
+on("loadedmetadata",function(){gave=false;note.hidden=true;if(at&&!v.currentTime)v.currentTime=at;if(want&&v.paused){var p=v.play();if(p)p.catch(function(){})}});
+on("error",function(e){if(e.target.tagName!="TRACK")fail()},true)}
+wire();
 note.querySelector("button").addEventListener("click",restart);
 document.addEventListener("visibilitychange",back);window.addEventListener("online",back)}
 /* how many people are in the gallery now. Only shown from three people up */
@@ -456,7 +461,7 @@ function show(){var fam=FAM[decodeURIComponent(location.hash).replace(/^#f-/,"")
  else if(/^room-/.test(pg)&&BLOCK[pg.slice(5)]){main.innerHTML=room(pg.slice(5));title=M.rooms.filter(function(r){return"room-"+r.id==pg})[0].name;walk=null;if(pg=="room-game"){O=O||newGame("G",false);draw();if(O.t&&!O.two)comp()}}
  else if(/^region-/.test(pg)&&(t=REG.filter(function(g){return"region-"+slug(g)==pg})[0])){walk=null;title=t;main.innerHTML=list(t,all().filter(function(p){return p.region==t}))}
  else if(pg=="family"||/^f-/.test(pg)){walk=null;title="Family Trees";main.innerHTML=familyPage()}
- else if(pg=="film"){walk=null;title="Watch the Film";main.innerHTML='<div class="wrap page filmp"><h1>Watch the Film</h1><p class="lead">What UNU is and how to get around it, in about three minutes. Turn your sound on. There are captions too.</p><video controls playsinline preload="metadata" width="1920" height="1080" poster="film/poster.webp" aria-label="The UNU launch film"><source src="'+filmSrc()+'" type="video/mp4"><track kind="captions" src="film/captions.vtt?v='+FILMV+'" srclang="en" label="English"></video><p class="small fbad" role="status" hidden>The film didn\'t load. <button type="button">Try again</button> or <a href="'+filmSrc()+'" target="_blank" rel="noopener">open it on its own</a></p><p class="small">Narrated by an AI voice from ElevenLabs. Binta is voiced by <a href="https://aethexai.com" target="_blank" rel="noopener">Aethex</a>.</p><p class="acts"><a class="btn" href="#home">Explore the gallery</a></p>'+filmCredits()+"</div>"+foot();filmUI(main.querySelector("video"))}
+ else if(pg=="film"){walk=null;title="Watch the Film";main.innerHTML='<div class="wrap page filmp"><h1>Watch the Film</h1><p class="lead">What UNU is and how to get around it, in about three minutes. Turn your sound on. There are captions too.</p><video controls playsinline preload="metadata" width="1920" height="1080" poster="film/poster.webp" aria-label="The UNU launch film"><source src="'+(IOS?filmHls()+'" type="application/vnd.apple.mpegurl':filmSrc()+'" type="video/mp4')+'"><track kind="captions" src="film/captions.vtt?v='+FILMV+'" srclang="en" label="English"></video><p class="small fbad" role="status" hidden>The film didn\'t load. <button type="button">Try again</button></p><p class="small">Narrated by an AI voice from ElevenLabs. Binta is voiced by <a href="https://aethexai.com" target="_blank" rel="noopener">Aethex</a>.</p><p class="acts"><a class="btn" href="#home">Explore the gallery</a></p>'+filmCredits()+"</div>"+foot();filmUI(main.querySelector("video"))}
  else if(pg=="listen"){walk=null;title="Listen";main.innerHTML=lpPage();lpPaint()}
  else if(pg=="looted"){walk=null;title="Looted Treasures";main.innerHTML=lootPage()}
  else if(pg=="compare"){walk=null;title="Connect";main.innerHTML=weaveUI();weave(false);VX.map()}
