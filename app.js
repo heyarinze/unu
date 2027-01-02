@@ -32,7 +32,7 @@ function itp(p,s){return ital(s,works("pieces",p.id))}
 function its(s,k){return ital(s,works("sources",k||s))}
 function cite(p,t){return itp(p,t).replace(/\[([\d,]+)\]/g,function(_,k){return k.split(",").map(function(n){var s=p.src.filter(function(q){return q.k==n})[0];return s?!s.u?'<span class="src" title="'+esc(s.a+": "+s.t)+'">'+n+"</span>":'<a class="src" href="'+http(s.u)+'" target="_blank" rel="noopener" title="'+esc(s.a+": "+s.t)+'" aria-label="Source '+n+": "+esc(s.t)+'">'+n+"</a>":""}).join("")})}
 /* the film. Each new version gets its own address, so a phone never joins part of an old file to part of a new one. Small screens get a lighter copy */
-var FILMV="56";function filmSrc(x){return"film/"+(Math.min(screen.width,screen.height)<=600?"unu-phone":"unu")+".mp4?v="+FILMV+(x||"")}
+var FILMV="57";function filmSrc(x){return"film/"+(Math.min(screen.width,screen.height)<=600?"unu-phone":"unu")+".mp4?v="+FILMV+(x||"")}
 /* when the film fails to load, try again after a pause, since a phone's connection often drops for a moment. The third try downloads the whole file plainly, for phones whose player can't stream it. After that, try again when the phone is back online, the page is opened again, or someone presses Try again */
 function filmUI(v){var n=0,at=0,from=0,run=0,timer=0,busy=false,gave=false,blob="",note=main.querySelector(".fbad"),WAIT=[1000,3000,6000];
 function done(){return!v.isConnected}
