@@ -32,7 +32,7 @@ function itp(p,s){return ital(s,works("pieces",p.id))}
 function its(s,k){return ital(s,works("sources",k||s))}
 function cite(p,t){return itp(p,t).replace(/\[([\d,]+)\]/g,function(_,k){return k.split(",").map(function(n){var s=p.src.filter(function(q){return q.k==n})[0];return s?!s.u?'<span class="src" title="'+esc(s.a+": "+s.t)+'">'+n+"</span>":'<a class="src" href="'+http(s.u)+'" target="_blank" rel="noopener" title="'+esc(s.a+": "+s.t)+'" aria-label="Source '+n+": "+esc(s.t)+'">'+n+"</a>":""}).join("")})}
 /* the film. Each new version gets its own address, so a phone never joins part of an old file to part of a new one. Small screens get a lighter copy */
-var FILMV="60";function filmSrc(x){return"film/"+(Math.min(screen.width,screen.height)<=600?"unu-phone":"unu")+".mp4?v="+FILMV+(x||"")}
+var FILMV="61";function filmSrc(x){return"film/"+(Math.min(screen.width,screen.height)<=600?"unu-phone":"unu")+".mp4?v="+FILMV+(x||"")}
 /* on phones and iPads the film opens as a file of its own, in the device's player, because the one on the page didn't play there */
 var FILMOUT=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)||Math.min(screen.width,screen.height)<=600;
 function filmLinks(){if(FILMOUT)main.querySelectorAll('a[href="#film"]').forEach(function(a){a.href=filmSrc();a.target="_blank";a.rel="noopener"})}
