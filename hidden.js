@@ -140,21 +140,23 @@ A.split("|").forEach(function(r){r=r.split(":");r[1].split(" ").forEach(function
 L.split("|").forEach(function(r){r=r.split(":");r[1].split(" ").forEach(function(i){CT[i]=r[0]})});
 T.split("|").forEach(function(r){r=r.split(":");var q=r[1].split("/");TT.push([q[0],q[1],r[0]])});
 window.HIDDEN={art:AT,land:CT,tabs:TT,draw:D};
-var main=document.getElementById("main"),root=document.documentElement,tm=0,key="";
+var main=document.getElementById("main"),root=document.documentElement,tm=0,key=null,done=false,busy=0;
 function calm(){return root.classList.contains("calm")}
 /* would it touch anything written nearby? */
 function hits(w,b){return[].some.call(main.querySelectorAll("h1,h2,p,a,button,summary"),function(x){if(x.contains(w)||!x.offsetParent)return false;var r=document.createRange();r.selectNodeContents(x);return[].some.call(r.getClientRects(),function(c){return c.width&&Math.min(c.right,b.right)-Math.max(c.left,b.left)>2&&Math.min(c.bottom,b.bottom)-Math.max(c.top,b.top)>2})})}
 function put(el,d){if(!el||el.querySelector(".hid"))return false;
  var w=document.createElement("span");w.className="hid";w.setAttribute("aria-hidden","true");w.innerHTML='<svg viewBox="0 0 48 48">'+D[d]+"</svg>";el.appendChild(w);
  var v=w.firstChild,b=v.getBoundingClientRect();if(b.right>root.clientWidth-8||hits(w,b)){w.remove();return false}
- var act=function(){if(calm()||w.classList.contains("go"))return;w.classList.add("go");setTimeout(function(){w.classList.remove("go")},2300)};
- v.addEventListener("pointerenter",act);v.addEventListener("pointerdown",act);
- var io=new IntersectionObserver(function(E){if(!E[0].isIntersecting||w.classList.contains("in"))return;setTimeout(function(){if(!w.isConnected)return;w.classList.add("in");setTimeout(act,900);var t=setInterval(function(){if(!w.isConnected)return clearInterval(t);if(!document.hidden)act()},9000)},1200);io.disconnect()});io.observe(v);return true}
+ /* once, a moment after you reach it: it turns up, moves once and goes, and never while another is showing */
+ var tick=0,io=new IntersectionObserver(function(E){clearTimeout(tick);if(E[E.length-1].isIntersecting)tick=setTimeout(go,1200)});
+ function go(){if(!w.isConnected)return io.disconnect();if(document.hidden||Date.now()<busy){tick=setTimeout(go,1500);return}
+  io.disconnect();busy=Date.now()+6000;w.classList.add("in");setTimeout(function(){if(!calm())w.classList.add("go")},600);setTimeout(function(){w.classList.remove("in")},2800);setTimeout(function(){w.remove()},3700)}
+ io.observe(v);return true}
 function heads(n){return[].filter.call(main.querySelectorAll("h1,h2"),function(h){return h.textContent.trim().indexOf(n)==0&&h.getBoundingClientRect().width>2})}
 function look(){var h=decodeURIComponent(location.hash.slice(1))||"home",m;
  if(m=/^s-([^~]+)$/.exec(h)){var d=AT[m[1]];if(d){var i=Object.keys(AT).indexOf(m[1]),S=main.querySelectorAll(".srcs h2"),ac=main.querySelector(".acts .line");ac=ac&&ac.parentNode;[i%3==0?ac:S[i%3==1?0:S.length-1],ac,S[0]].some(function(q){return put(q,d)})}}
  else if(m=/^in-(\w\w)$/.exec(h)){if(CT[m[1].toUpperCase()])put(main.querySelector("h1"),CT[m[1].toUpperCase()])}
  else{if(h=="ludi")h="play";TT.forEach(function(q){if(q[0]!=h)return;var E=/^\d?$/.test(q[1])?[].filter.call(main.querySelectorAll("h1,h2"),function(e){return e.getBoundingClientRect().width>2}):heads(q[1]);put(E[q[1]=="2"?1:0],q[2])})}}
-function wait(){var k=location.hash;if(k==key&&main.querySelector(".hid"))return;key=k;clearTimeout(tm);tm=setTimeout(look,6500)}
+function wait(){var k=location.hash;if(k!=key)done=false;key=k;clearTimeout(tm);if(!done)tm=setTimeout(function(){done=true;look()},6500)}
 new MutationObserver(wait).observe(main,{childList:true});window.addEventListener("hashchange",wait);wait();
 })();

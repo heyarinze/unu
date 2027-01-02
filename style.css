@@ -1182,3 +1182,4 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 .pit.can::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 3px #ffd95a,0 0 20px 7px rgba(255,208,62,.8),inset 0 0 20px 3px rgba(255,208,62,.5);animation:pitglow 1.5s ease-in-out infinite alternate}
 @keyframes pitglow{from{opacity:.25}to{opacity:1}}
 .calm .pit.can::after{animation:none;opacity:.75}
+.fout{position:relative;display:block;max-width:min(100%,calc(78vh*16/9));margin:28px 0 34px;border-radius:16px;overflow:hidden;box-shadow:var(--lift)}.fout img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.fout i{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--go);color:var(--goi)}.fout svg{width:34px;height:34px}@media(max-width:720px){.fout{border-radius:12px}}

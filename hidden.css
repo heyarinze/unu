@@ -1,7 +1,7 @@
 /* the small hidden drawings (hidden.js). They hang off the end of a heading and take up no room */
 .hid{position:relative;display:inline-block;width:0;height:0;vertical-align:baseline}
 .acts{position:relative}.acts>.hid{position:absolute;right:42px;bottom:2px}
-.hid svg{position:absolute;left:12px;bottom:-3px;width:34px;height:34px;max-width:none;overflow:visible;color:#1f7a4d;opacity:0;transform:translateY(7px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1);touch-action:manipulation}
+.hid svg{position:absolute;left:12px;bottom:-3px;width:34px;height:34px;max-width:none;overflow:visible;color:#1f7a4d;opacity:0;transform:translateY(7px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 h1 .hid svg{width:40px;height:40px;left:14px}.hid.in svg{opacity:1;transform:none}
 .acts>.hid svg{left:0;bottom:0}
 /* the sun under the logo: out of the layout, so the page doesn't move when it turns up */
@@ -74,6 +74,6 @@ h1 .hid svg{width:40px;height:40px;left:14px}.hid.in svg{opacity:1;transform:non
 @keyframes hflipx{0%,100%{transform:none}25%,75%{transform:scaleX(.08)}50%{transform:scaleX(-1)}}
 @keyframes hdoor{0%,90%,100%{transform:none}35%,62%{transform:scaleX(.3)}}
 @keyframes hstep{0%,60%,100%{transform:none}25%{transform:translateY(-5px)}}
-.calm .hid g{animation:none!important}.calm .hid svg{transition:none}
-@media (prefers-reduced-motion:reduce){.hid g{animation:none!important}.hid svg{transition:none}}
+.calm .hid g{animation:none!important}.calm .hid svg{transform:none;transition:opacity .7s}
+@media (prefers-reduced-motion:reduce){.hid g{animation:none!important}.hid svg{transform:none;transition:opacity .7s}}
 @media print{.hid{display:none}}
