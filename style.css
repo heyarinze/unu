@@ -1188,9 +1188,9 @@ footer{margin-top:64px;padding:44px 0 40px}.fgr{gap:26px}.ftl{margin-bottom:10px
 @media(max-width:720px){.search,.away .search{flex:1;width:auto;min-width:0;height:50px;gap:2px;margin:0 0 0 12px}.search input{height:44px}
  .dm{width:44px;height:44px;border:0;background:none}.dm svg{width:25px;height:25px}}
 @media(min-width:1100px){:root{--sw:min(720px,calc(100vw - 815px))}}
-/* the bar is a pill of glass: no border, light along the top edge and a soft shadow under it */
-.search input{border:0;border-radius:22px;padding:0 20px;background:linear-gradient(105deg,transparent 12%,rgba(255,255,255,.9) 50%,transparent 88%) -200px 0/180px 100% no-repeat,linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.4) 55%,rgba(255,255,255,.52));-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(90,65,35,.13),0 1px 2px rgba(70,50,25,.16),0 5px 16px rgba(70,50,25,.13);transition:box-shadow .2s ease-out}
-.dk .search input{background:linear-gradient(105deg,transparent 12%,rgba(255,255,255,.22) 50%,transparent 88%) -200px 0/180px 100% no-repeat,linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.08) 55%,rgba(255,255,255,.11));box-shadow:inset 0 1px 1px rgba(255,255,255,.3),inset 0 -1px 2px rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.4),0 5px 16px rgba(0,0,0,.3)}
+/* the bar is a pill of glass: no border, nearly flat, with a faint edge and shadow */
+.search input{border:0;border-radius:22px;padding:0 20px;background:linear-gradient(105deg,transparent 12%,rgba(255,255,255,.45) 50%,transparent 88%) -200px 0/180px 100% no-repeat,linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5));-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 1px 3px rgba(70,50,25,.1);transition:box-shadow .2s ease-out}
+.dk .search input{background:linear-gradient(105deg,transparent 12%,rgba(255,255,255,.1) 50%,transparent 88%) -200px 0/180px 100% no-repeat,linear-gradient(rgba(255,255,255,.11),rgba(255,255,255,.11));box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 1px 3px rgba(0,0,0,.25)}
 .search input:focus-visible{outline:1.5px solid #7d6d57;outline-offset:0}.dk .search input:focus-visible{outline-color:#9a92b3}
 /* a band of light crosses the glass now and then, but not while someone is using it or has motion paused */
 @keyframes shim{0%,86%{background-position:-200px 0,0 0}100%{background-position:calc(100% + 200px) 0,0 0}}
