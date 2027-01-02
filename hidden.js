@@ -150,7 +150,7 @@ function put(el,d){if(!el||el.querySelector(".hid"))return false;
  /* once, a moment after you reach it: it turns up, moves once and goes, and never while another is showing */
  var tick=0,io=new IntersectionObserver(function(E){clearTimeout(tick);if(E[E.length-1].isIntersecting)tick=setTimeout(go,1200)});
  function go(){if(!w.isConnected)return io.disconnect();if(document.hidden||Date.now()<busy){tick=setTimeout(go,1500);return}
-  io.disconnect();busy=Date.now()+6000;w.classList.add("in");setTimeout(function(){if(!calm())w.classList.add("go")},600);setTimeout(function(){w.classList.remove("in")},2800);setTimeout(function(){w.remove()},3700)}
+  io.disconnect();busy=Date.now()+6000;w.classList.add("in");setTimeout(function(){if(!calm())w.classList.add("hmv")},600);setTimeout(function(){w.classList.remove("in")},2800);setTimeout(function(){w.remove()},3700)}
  io.observe(v);return true}
 function heads(n){return[].filter.call(main.querySelectorAll("h1,h2"),function(h){return h.textContent.trim().indexOf(n)==0&&h.getBoundingClientRect().width>2})}
 function look(){var h=decodeURIComponent(location.hash.slice(1))||"home",m;

@@ -10,16 +10,16 @@ h1 .hid svg{width:40px;height:40px;left:14px}.hid.in svg{opacity:1;transform:non
 [data-room=game] h2 .hid svg{width:22px;height:22px;left:9px;bottom:1px}
 :root.dk .hid svg{color:#3fae76}
 .hid g{transform-box:view-box}
-.hid.go g{animation-duration:2s;animation-timing-function:ease-in-out}.hid.go .hd1{animation-delay:.18s}.hid.go .hd2{animation-delay:.36s}
-.go .h-tap{animation-name:htap}.go .h-hop{animation-name:hhop}.go .h-swing{animation-name:hswing}.go .h-rise{animation-name:hrise}.go .h-glint{animation-name:hglint}.go .h-pluck{animation-name:hpluck}
-.go .h-press{animation-name:hpress}.go .h-spin{animation-name:hspin}.go .h-pulse{animation-name:hpulse}.go .h-toe{animation-name:htoe}.go .h-nod,.go .h-trunk{animation-name:hnod}.go .h-dip{animation-name:hdip}
-.go .h-twirl{animation-name:htwirl}.go .h-pour{animation-name:hpour}.go .h-pound{animation-name:hpound}.go .h-rock{animation-name:hrock}.go .h-open{animation-name:hopen}.go .h-sway{animation-name:hsway}
-.go .h-flip{animation-name:hflip}.go .h-pop{animation-name:hpop}.go .h-drip{animation-name:hdrip}.go .h-drop{animation-name:hdrop}.go .h-peek{animation-name:hpeek}.go .h-tint{animation-name:htint}
-.go .h-slide,.go .h-swim{animation-name:hslide}.go .h-back{animation-name:hback}.go .h-peck{animation-name:hpeck}.go .h-hover{animation-name:hhover}.go .h-flap{animation-name:hflap}.go .h-ear{animation-name:hear}
-.go .h-ripple{animation-name:hripple}.go .h-comb{animation-name:hcomb}.go .h-sweep{animation-name:hsweep}.go .h-lid{animation-name:hlid}.go .h-stamp{animation-name:hstamp}.go .h-tip{animation-name:htip}
-.go .h-tumble{animation-name:htumble}.go .h-fall{animation-name:hfall}.go .h-bat{animation-name:hbat}.go .h-roll{animation-name:hroll}.go .h-jab{animation-name:hjab}.go .h-flame{animation-name:hflame}
-.go .h-page{animation-name:hpage}.go .h-write{animation-name:hwrite}.go .h-search{animation-name:hsearch}.go .h-turn{animation-name:hturn}.go .h-sail{animation-name:hsail}.go .h-fly{animation-name:hfly}
-.go .h-look{animation-name:hlook}.go .h-wave{animation-name:hwave}.go .h-twinkle{animation-name:htwinkle}.go .h-flipx{animation-name:hflipx}.go .h-door{animation-name:hdoor}.go .h-step{animation-name:hstep}
+.hid.hmv g{animation-duration:2s;animation-timing-function:ease-in-out}.hid.hmv .hd1{animation-delay:.18s}.hid.hmv .hd2{animation-delay:.36s}
+.hmv .h-tap{animation-name:htap}.hmv .h-hop{animation-name:hhop}.hmv .h-swing{animation-name:hswing}.hmv .h-rise{animation-name:hrise}.hmv .h-glint{animation-name:hglint}.hmv .h-pluck{animation-name:hpluck}
+.hmv .h-press{animation-name:hpress}.hmv .h-spin{animation-name:hspin}.hmv .h-pulse{animation-name:hpulse}.hmv .h-toe{animation-name:htoe}.hmv .h-nod,.hmv .h-trunk{animation-name:hnod}.hmv .h-dip{animation-name:hdip}
+.hmv .h-twirl{animation-name:htwirl}.hmv .h-pour{animation-name:hpour}.hmv .h-pound{animation-name:hpound}.hmv .h-rock{animation-name:hrock}.hmv .h-open{animation-name:hopen}.hmv .h-sway{animation-name:hsway}
+.hmv .h-flip{animation-name:hflip}.hmv .h-pop{animation-name:hpop}.hmv .h-drip{animation-name:hdrip}.hmv .h-drop{animation-name:hdrop}.hmv .h-peek{animation-name:hpeek}.hmv .h-tint{animation-name:htint}
+.hmv .h-slide,.hmv .h-swim{animation-name:hslide}.hmv .h-back{animation-name:hback}.hmv .h-peck{animation-name:hpeck}.hmv .h-hover{animation-name:hhover}.hmv .h-flap{animation-name:hflap}.hmv .h-ear{animation-name:hear}
+.hmv .h-ripple{animation-name:hripple}.hmv .h-comb{animation-name:hcomb}.hmv .h-sweep{animation-name:hsweep}.hmv .h-lid{animation-name:hlid}.hmv .h-stamp{animation-name:hstamp}.hmv .h-tip{animation-name:htip}
+.hmv .h-tumble{animation-name:htumble}.hmv .h-fall{animation-name:hfall}.hmv .h-bat{animation-name:hbat}.hmv .h-roll{animation-name:hroll}.hmv .h-jab{animation-name:hjab}.hmv .h-flame{animation-name:hflame}
+.hmv .h-page{animation-name:hpage}.hmv .h-write{animation-name:hwrite}.hmv .h-search{animation-name:hsearch}.hmv .h-turn{animation-name:hturn}.hmv .h-sail{animation-name:hsail}.hmv .h-fly{animation-name:hfly}
+.hmv .h-look{animation-name:hlook}.hmv .h-wave{animation-name:hwave}.hmv .h-twinkle{animation-name:htwinkle}.hmv .h-flipx{animation-name:hflipx}.hmv .h-door{animation-name:hdoor}.hmv .h-step{animation-name:hstep}
 @keyframes htap{0%,50%,100%{transform:none}12%,36%{transform:rotate(9deg)}24%{transform:rotate(-7deg)}}
 @keyframes hhop{0%,50%,100%{transform:none}22%{transform:translateY(-5px)}}
 @keyframes hswing{0%,100%{transform:none}20%{transform:rotate(11deg)}45%{transform:rotate(-8deg)}70%{transform:rotate(4deg)}}
